@@ -58,7 +58,8 @@
 | 지역 | 게시판 | 상태 |
 |---|---|---|
 | 전국 | 농림축산식품부 공지·공고 (RSS) | 수집 중 |
-| 전북 | 군산(공지·지원사업)·익산·정읍·남원·김제·완주·무주·장수·임실·순창·고창·부안 농업기술센터 공지 | 수집 중 (13개 게시판) |
+| 전북 | 군산(공지·지원사업)·익산·정읍·김제·완주·무주·장수·임실·순창·고창·부안 농업기술센터 공지 | 수집 중 (12개 게시판) |
+| 전북 | 남원시 농업기술센터 공지 | 로컬에서는 수집되나 GitHub 서버(해외 IP)에서는 400 응답. 이전에 모은 공고만 유지 |
 | 전북 | 전주시 (농업기술센터 전용 게시판 없음, 시 누리집 웹방화벽 차단) · 진안군 (웹방화벽 403) | 비활성 |
 | 제주 | 농업기술원 공지·공고, 제주·서귀포·동부·서부 농업기술센터 공지 (모두 RSS) | 수집 중 (6개 게시판) |
 | 제주 | 도청 새소식 · 서귀포시 공지 (웹방화벽 차단) | 비활성 |
@@ -67,16 +68,21 @@
 
 ## 자동 갱신 설정 (GitHub Actions + GitHub Pages)
 
-한 번만 설정하면 매일 아침 6시에 게시판을 읽어 사이트가 갱신됩니다.
+2026-12-01에 설정을 마쳤습니다. 매일 아침 6시(KST)에 게시판을 읽어 사이트가 갱신됩니다.
 
-1. GitHub에 새 저장소(예: `farm-support-guide`)를 만들고 이 폴더를 올립니다.
-   ```powershell
-   git init; git add .; git commit -m "농정나침반 초기 버전"; git branch -M main
-   git remote add origin https://github.com/<계정>/farm-support-guide.git; git push -u origin main
-   ```
-2. 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다.
-3. **Actions** 탭에서 "공고 수집 및 배포" 워크플로를 열고 **Run workflow** 를 한 번 눌러 첫 수집·배포를 확인합니다.
-4. 이후 주소는 `https://<계정>.github.io/farm-support-guide/` 입니다. 커스텀 도메인은 Settings → Pages 에서 연결합니다.
+- 저장소: https://github.com/JWLeeCEP/farm-support-guide
+- 사이트: https://jwleecep.github.io/farm-support-guide/
+- 수동 실행: 저장소 **Actions** 탭 → "공고 수집 및 배포" → **Run workflow**
+- 커스텀 도메인: 저장소 Settings → Pages 에서 연결
+
+다른 계정으로 다시 설정하려면: 새 저장소를 만들어 이 폴더를 올리고, Settings → Pages → Source 를 **GitHub Actions** 로 바꾼 뒤 워크플로를 한 번 실행합니다. 푸시에 쓰는 토큰에는 `repo`와 `workflow` 범위가 모두 있어야 합니다.
+
+### 이 폴더가 Google Drive 안에 있을 때
+
+Drive가 `.git` 폴더 안에도 `desktop.ini`를 만들어 `fatal: bad object refs/desktop.ini` 오류가 날 수 있습니다. pull·push 전에 한 번 지웁니다.
+```powershell
+Get-ChildItem .git -Recurse -Force -Filter desktop.ini | Remove-Item -Force
+```
 
 ### 로컬에서 수집기 돌려 보기
 ```powershell
