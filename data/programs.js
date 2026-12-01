@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
 window.PROGRAMS_UPDATED = "2026-12-01";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": []};
+window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -94,6 +94,14 @@ window.PROGRAMS = [
     "region": "전북",
     "deadline": "2026-12-16",
     "posted": "2026-11-20"
+   },
+   {
+    "title": "2026년 하반기 후계농업경영인 육성자금 배정액 연장 신청 안내",
+    "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1423440",
+    "sigungu": "정읍시",
+    "region": "전북",
+    "deadline": "2026-12-16",
+    "posted": "2026-12-01"
    },
    {
     "title": "후계농, 우수후계농 육성자금 대출기한 연장 신청",

@@ -2229,6 +2229,34 @@
    "facility": true,
    "last_seen": "2026-12-01",
    "hidden": true
+  },
+  "n_87e6c4958a": {
+   "id": "n_87e6c4958a",
+   "source": "jeongeup_atc",
+   "title": "2026년 하반기 후계농업경영인 육성자금 배정액 연장 신청 안내",
+   "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1423440",
+   "posted": "2026-12-01",
+   "first_seen": "2026-12-01",
+   "region": "전북",
+   "sigungu": "정읍시",
+   "agency": "정읍시 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2026-12-16",
+   "summary": "1. 신청대상 : '25·'26 년도 청년농업인영농정착지원사업 및 후계농업경영인 육성사업 선정자 중 2026 년 하반기 후계농업경영인 육성자금 신규 · 재배정자 ※ ’ 2 6 년 하반기 연장 배정 대상자 , 추가배정 대상자는 연장 신청 대상자가 아님 에 유의 2. 신청기간 : '26 년 11 월 19 일 ( 목 ) ~ 12 월 16 일 ( 수 ), 18:00 까지 3. 신청 방법 : 연장 신청서 ( 붙임 1) 를 작성하여 이메",
+   "fields": [
+    "fund",
+    "settle",
+    "crop"
+   ],
+   "stages": [
+    "start",
+    "settle"
+   ],
+   "type": "융자",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-01",
+   "hidden": false
   }
  }
 }
