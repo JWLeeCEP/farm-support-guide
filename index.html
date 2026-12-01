@@ -1,0 +1,688 @@
+<title>농정나침반</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 상단 고정 탭 + 넓은 흰 종이 위의 '영농 일지' 느낌. 왼쪽 조건 패널(끈적), 오른쪽 사업 카드 흐름. */
+:root{
+  --bg:#F4F6EF; --paper:#FFFFFF; --fg:#18261C; --muted:#5B6A5E; --line:#D8DFD1; --line-2:#E9EEE3;
+  --accent:#1E5A33; --accent-ink:#FFFFFF; --soil:#8A5A2B; --straw:#E9D9A6; --chip:#E6EEE1;
+  --warn:#B4451B; --warn-bg:#FBEDE4; --ok:#2C7A47; --ok-bg:#E4F1E7; --info:#355F8C; --info-bg:#E6EEF6;
+  --shadow:0 1px 2px rgba(24,38,28,.06),0 6px 20px rgba(24,38,28,.06);
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111913; --paper:#19231B; --fg:#E8EFE5; --muted:#A4B2A6; --line:#2B3A2F; --line-2:#223026;
+  --accent:#7FC893; --accent-ink:#0F1A12; --soil:#D2A268; --straw:#6B5A2E; --chip:#213025;
+  --warn:#F19463; --warn-bg:#3A2418; --ok:#7FC893; --ok-bg:#1D3324; --info:#8FB6E0; --info-bg:#1C2A3A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111913; --paper:#19231B; --fg:#E8EFE5; --muted:#A4B2A6; --line:#2B3A2F; --line-2:#223026;
+  --accent:#7FC893; --accent-ink:#0F1A12; --soil:#D2A268; --straw:#6B5A2E; --chip:#213025;
+  --warn:#F19463; --warn-bg:#3A2418; --ok:#7FC893; --ok-bg:#1D3324; --info:#8FB6E0; --info-bg:#1C2A3A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35); color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.3}
+h2{font-size:24px;font-weight:900}
+h3{font-size:17px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+
+/* 헤더 */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand svg{flex:none}
+.brand b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.brand small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.2}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tabs a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:500}
+.tabs a:hover{background:var(--chip);color:var(--fg)}
+.tabs a.on{color:var(--accent);background:var(--chip);font-weight:700}
+.updated{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* 공통 */
+.view{display:none}
+.view.on{display:block}
+section.block{padding-block:36px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;font-weight:500;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--chip);color:var(--accent);font-weight:700;white-space:nowrap}
+.tag.soil{color:var(--soil);background:color-mix(in srgb,var(--soil) 12%,var(--paper))}
+.tag.warn{color:var(--warn);background:var(--warn-bg)}
+.tag.ok{color:var(--ok);background:var(--ok-bg)}
+.tag.info{color:var(--info);background:var(--info-bg)}
+.tag.plain{color:var(--muted);background:var(--line-2);font-weight:500}
+
+/* 찾기 화면 */
+.hero{padding-block:40px 20px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -.35em 0 var(--straw)}
+.hero p.lead{font-size:16px;color:var(--muted);max-width:34em;margin:16px 0 0}
+.hero .diff{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:36em}
+.hero .diff li{position:relative;padding-left:18px;font-size:14px}
+.hero .diff li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.finder{padding:20px;box-shadow:var(--shadow)}
+.finder h2{font-size:18px;display:flex;align-items:baseline;gap:8px}
+.finder h2 small{font-size:12px;color:var(--muted);font-weight:500}
+.fld{margin-top:14px}
+.fld label.l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.finder select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 10px}
+.finder .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.finder .actions{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.finder .actions .cnt{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+.results{padding-block:12px 48px}
+.res-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.res-h h2{font-size:20px}
+.res-h .n{font-family:var(--mono);color:var(--muted);font-size:13px}
+.res-h .sort{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.res-h .sort button{border:0;background:none;padding:4px 8px;border-radius:6px;color:var(--muted)}
+.res-h .sort button.on{color:var(--accent);background:var(--chip);font-weight:700}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 6px 0 12px;min-height:40px;width:min(100%,320px)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent}
+.search button{border:0;background:none;color:var(--muted);padding:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.card.closed{opacity:.62}
+.card .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card .top .dday{margin-left:auto;font-family:var(--mono);font-size:12.5px;font-weight:500;padding:4px 8px;border-radius:6px}
+.card h3{font-size:16.5px;line-height:1.35}
+.card h3 button{all:unset;cursor:pointer;color:inherit}
+.card h3 button:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.card .agency{font-size:13px;color:var(--muted);margin-top:-6px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+.card dt{color:var(--muted);font-weight:500;white-space:nowrap}
+.card dd{margin:0;min-width:0}
+.card dd.lim{font-weight:700}
+.card .foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.card .foot .per{font-family:var(--mono);font-size:12px;color:var(--muted);flex:1;min-width:0}
+.star{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:34px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.star[aria-pressed="true"]{color:var(--soil);border-color:var(--soil)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+
+/* 상세 */
+.detail{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(10,18,12,.45)}
+.detail .sheet{width:min(100%,560px);height:100%;background:var(--paper);overflow:auto;padding:24px max(20px,env(safe-area-inset-right,0px)) 40px 20px;padding-top:calc(24px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:16px}
+.detail .close{align-self:flex-end;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 10px}
+.detail h2{font-size:22px}
+.detail .kv{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:14px}
+.detail .kv dt{color:var(--muted);font-weight:500}
+.detail .kv dd{margin:0;min-width:0}
+.detail ul{margin:6px 0 0;padding-left:18px}
+.detail .basis{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:8px;padding:10px 12px;font-family:var(--mono)}
+
+/* 달력 */
+.cal-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.cal-h h2{min-width:9em}
+.cal-h .nav{display:flex;gap:4px}
+.cal-h .legend{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.cal-h .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .dow{background:var(--bg);font-family:var(--mono);font-size:11px;text-align:center;padding:8px 0;color:var(--muted)}
+.cal .d{background:var(--paper);min-height:78px;padding:6px 8px;display:flex;flex-direction:column;gap:3px;border:0;text-align:left;font:inherit}
+.cal .d.out{background:var(--bg);color:var(--muted)}
+.cal .d.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal .d.sel{background:var(--chip)}
+.cal .d .n{font-family:var(--mono);font-size:12px}
+.cal .d .ev{font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:4px;background:var(--chip);color:var(--accent);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.cal .d .ev.local{background:color-mix(in srgb,var(--soil) 14%,var(--paper));color:var(--soil)}
+.cal .d .more{font-size:11px;color:var(--muted)}
+.day-list{padding:16px;display:flex;flex-direction:column;gap:12px}
+.day-list h3 span{font-family:var(--mono);font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.mini{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:8px}
+.mini b{font-size:14px}
+.mini span{font-size:12.5px;color:var(--muted)}
+.always{margin-top:24px}
+.always .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:900px){.cal-wrap{grid-template-columns:1fr}.cal .d{min-height:62px}.cal .d .ev{display:none}.cal .d .dot{display:flex;gap:3px;flex-wrap:wrap}.cal .d .dot i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}.cal .d .dot i.local{background:var(--soil)}}
+@media (min-width:901px){.cal .d .dot{display:none}}
+
+/* 로드맵 */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line);z-index:0}
+.stage{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage .head{display:flex;flex-direction:column;gap:6px}
+.stage .dot{width:44px;height:44px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;color:var(--accent)}
+.stage h3{font-size:16px}
+.stage .sub{font-size:12.5px;color:var(--muted);line-height:1.45}
+.stage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stage li button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}
+.stage li button:hover{border-color:var(--accent)}
+.stage li button small{display:block;color:var(--muted);font-size:11.5px;font-family:var(--mono);margin-top:2px}
+.road-note{margin-top:20px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+@media (max-width:980px){.road{grid-template-columns:1fr;gap:20px}.road::before{display:none}}
+
+/* 체크리스트 */
+.check-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.checklist{padding:18px;display:flex;flex-direction:column;gap:8px}
+.checklist h3{display:flex;justify-content:space-between;align-items:baseline}
+.checklist h3 span{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:500}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line-2);border-radius:8px}
+.ck input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent)}
+.ck b{font-size:14px;display:block}
+.ck span{font-size:12.5px;color:var(--muted)}
+.ck.done b{text-decoration:line-through;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px}
+.steps b{display:block;font-size:14.5px}
+.steps span{font-size:13px;color:var(--muted)}
+.saved-list{display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.check-wrap{grid-template-columns:1fr}}
+
+/* 데이터 안내 */
+.about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.about p{max-width:65ch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.flow div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;min-width:0}
+.flow div b{display:block;font-size:14px;margin-bottom:4px}
+.flow div small{display:block;color:var(--muted);font-family:var(--mono);font-size:11px;margin-bottom:6px}
+.cmp{margin-top:20px}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:900px){.about .cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:24px 36px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;box-shadow:var(--shadow)}
+
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.finder .row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.card,.btn,.seg button{transition:border-color .15s,background .15s}}
+</style>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#find" aria-label="농정나침반 홈">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M17 5 L21 17 L17 29 L13 17 Z" fill="var(--accent)"/><path d="M5 17 L17 13 L29 17 L17 21 Z" fill="var(--soil)" opacity=".85"/><circle cx="17" cy="17" r="2.2" fill="var(--paper)"/></svg>
+      <span><b>농정나침반</b><small>농업지원사업 길잡이</small></span>
+    </a>
+    <nav class="tabs" aria-label="주 메뉴">
+      <a href="#find" data-view="find">사업 찾기</a>
+      <a href="#calendar" data-view="calendar">마감 달력</a>
+      <a href="#roadmap" data-view="roadmap">단계별 로드맵</a>
+      <a href="#checklist" data-view="checklist">준비 체크리스트</a>
+      <a href="#about" data-view="about">데이터 안내</a>
+    </nav>
+    <span class="updated" id="updated"></span>
+  </div>
+</header>
+
+<main>
+<!-- ===== 사업 찾기 ===== -->
+<section class="view" id="view-find">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Farm Support Navigator · 2026/27</div>
+        <h1 style="margin-top:10px">공고 제목만 늘어놓지 않습니다.<br><em>내가 받을 수 있는 사업</em>을 먼저 보여 드립니다.</h1>
+        <p class="lead">전국 농업지원사업을 지원 대상·내용·한도·마감까지 한 장의 카드로 정리했습니다. 지역과 영농 단계, 나이만 고르면 해당되는 사업만 남습니다.</p>
+        <ul class="diff">
+          <li>모든 사업 카드에 <b>지원 대상 · 지원 내용 · 한도/보조율 · 접수처</b>를 적어 두어 원문을 열기 전에 해당 여부를 판단할 수 있습니다.</li>
+          <li>중앙사업과 시·군 시행공고를 구분해 표시하고, 마감일은 <b>달력</b>에서 함께 봅니다.</li>
+          <li>귀농 준비부터 승계·은퇴까지 <b>영농 단계별 로드맵</b>으로 다음에 받을 사업을 미리 압니다.</li>
+        </ul>
+      </div>
+      <form class="finder panel" id="finder" aria-label="내 상황 맞춤 찾기">
+        <h2>내 상황 맞춤 찾기 <small>로그인 없이 이 기기에만 저장</small></h2>
+        <div class="fld row2">
+          <div>
+            <label class="l" for="f-region">우리 지역</label>
+            <select id="f-region" name="region"><option value="all">전국 (전체 보기)</option></select>
+          </div>
+          <div>
+            <label class="l" for="f-age">만 나이</label>
+            <select id="f-age" name="age">
+              <option value="">선택 안 함</option>
+              <option value="30">39세 이하 (청년)</option>
+              <option value="45">40~49세</option>
+              <option value="55">50~59세</option>
+              <option value="62">60~64세</option>
+              <option value="70">65세 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="fld">
+          <span class="l" id="l-stage" style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px">영농 단계</span>
+          <div class="seg" role="group" aria-labelledby="l-stage" id="f-stage">
+            <button type="button" data-v="" aria-pressed="true">전체</button>
+            <button type="button" data-v="pre" aria-pressed="false">귀농 준비</button>
+            <button type="button" data-v="start" aria-pressed="false">창업 0~3년</button>
+            <button type="button" data-v="settle" aria-pressed="false">정착 3~10년</button>
+            <button type="button" data-v="grow" aria-pressed="false">성장·규모화</button>
+            <button type="button" data-v="hand" aria-pressed="false">승계·은퇴</button>
+          </div>
+        </div>
+        <div class="fld">
+          <span id="l-field" style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px">관심 분야 <span style="font-weight:500">(여러 개 선택)</span></span>
+          <div class="seg" role="group" aria-labelledby="l-field" id="f-field"></div>
+        </div>
+        <div class="fld">
+          <label class="ck" style="border:0;padding:4px 0" for="f-facility"><input type="checkbox" id="f-facility"><span style="color:var(--fg);font-size:14px">시설(하우스·축사)을 보유하거나 임차 중입니다 <span style="color:var(--muted)">· 시설이 필요한 사업만 포함</span></span></label>
+          <label class="ck" style="border:0;padding:4px 0" for="f-auto"><input type="checkbox" id="f-auto" checked><span style="color:var(--fg);font-size:14px">게시판에서 자동 수집한 공고도 보기 <span style="color:var(--muted)">· 검수 전, 원문 확인 필요</span></span></label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="f-reset">초기화</button>
+          <button type="button" class="btn primary" id="f-save">이 조건 저장</button>
+          <span class="cnt" id="f-cnt"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="results">
+    <div class="wrap">
+      <div class="res-h">
+        <h2>해당 사업</h2><span class="n" id="res-n"></span>
+        <div class="search" role="search"><input id="q" type="search" placeholder="사업명·기관·내용 검색" aria-label="사업 검색"><button type="button" id="q-x" aria-label="검색어 지우기" hidden>✕</button></div>
+        <div class="sort" aria-label="정렬"><span>정렬</span>
+          <button type="button" data-sort="deadline" class="on">마감순</button>
+          <button type="button" data-sort="name">이름순</button>
+          <button type="button" data-sort="saved">관심</button>
+        </div>
+      </div>
+      <div class="grid" id="results"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 마감 달력 ===== -->
+<section class="view" id="view-calendar">
+  <div class="wrap"><section class="block">
+    <div class="eyebrow">Deadline calendar</div>
+    <div class="cal-h" style="margin-top:8px">
+      <h2 id="cal-title"></h2>
+      <div class="nav"><button type="button" class="btn sm" id="cal-prev" aria-label="이전 달">‹</button><button type="button" class="btn sm" id="cal-today">오늘</button><button type="button" class="btn sm" id="cal-next" aria-label="다음 달">›</button></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>중앙·시도 사업</span><span><i style="background:var(--soil)"></i>시·군 시행공고</span></div>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal" id="cal" role="grid" aria-label="마감 달력"></div>
+      <aside class="panel day-list" id="day-list"></aside>
+    </div>
+    <div class="always">
+      <h3>상시 접수 · 수시 공고</h3>
+      <p style="color:var(--muted);font-size:14px;margin:4px 0 12px">마감일이 따로 없는 사업입니다. 예산 소진이나 재해 발생 등 조건에 따라 열리고 닫히므로 접수처에 먼저 확인하세요.</p>
+      <div class="grid" id="always-grid"></div>
+    </div>
+  </section></div>
+</section>
+
+<!-- ===== 로드맵 ===== -->
+<section class="view" id="view-roadmap">
+  <div class="wrap"><section class="block">
+    <div class="eyebrow">Farming life-cycle roadmap</div>
+    <h2 style="margin:8px 0 6px">영농 단계별로 받을 수 있는 사업</h2>
+    <p style="color:var(--muted);max-width:60ch;margin:0 0 24px">지원사업은 영농 경력과 나이에 따라 문이 열리고 닫힙니다. 지금 단계에서 놓치면 안 되는 사업과, 다음 단계에 준비해 둘 사업을 한 줄로 이어 봤습니다. 사업명을 누르면 상세가 열립니다.</p>
+    <div class="road" id="road"></div>
+    <div class="road-note"><span class="tag soil">주의</span><div>청년 대상 사업(영농정착지원, 후계농 육성자금)은 <b>독립경영 3년 이하 · 만 39세(49세) 이하</b> 두 조건이 동시에 맞을 때만 신청할 수 있어 시기를 놓치기 쉽습니다. 귀농 창업자금은 전입 5년 이내, 은퇴직불은 65~79세처럼 단계마다 나이·경력 창이 있으니 달력과 함께 확인하세요.</div></div>
+  </section></div>
+</section>
+
+<!-- ===== 체크리스트 ===== -->
+<section class="view" id="view-checklist">
+  <div class="wrap"><section class="block">
+    <div class="eyebrow">Preparation checklist</div>
+    <h2 style="margin:8px 0 6px">신청 전에 갖춰 둘 것</h2>
+    <p style="color:var(--muted);max-width:60ch;margin:0 0 24px">대부분의 지원사업이 같은 서류를 요구합니다. 한 번 갖춰 두면 여러 사업에 그대로 씁니다. 체크 상태는 이 기기에만 저장됩니다.</p>
+    <div class="check-wrap">
+      <div class="panel checklist">
+        <h3>공통 준비 서류 <span id="ck-prog"></span></h3>
+        <div id="ck-list"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="panel checklist">
+          <h3>신청 절차 (일반적인 흐름)</h3>
+          <ol class="steps">
+            <li><b>농업경영체 등록</b><span>국립농산물품질관리원 지원(사무소)에서 등록. 거의 모든 사업의 선행 조건이며, 등록 후 '등록확인서'를 발급받습니다.</span></li>
+            <li><b>공고 확인 · 자격 대조</b><span>중앙사업은 농식품부·AgriX, 시·군 시행공고는 농업기술센터·농정부서 게시판. 나이·경력·면적·거주 요건을 카드와 원문에서 대조합니다.</span></li>
+            <li><b>사업계획서 작성</b><span>보조·융자 사업은 영농 계획과 자금 사용 계획을 요구합니다. 농업기술센터 컨설팅과 멘토 농가 조언을 받으면 선정률이 올라갑니다.</span></li>
+            <li><b>접수 (온라인 또는 방문)</b><span>AgriX 온라인 접수와 읍·면·동 방문 접수가 혼용됩니다. 마감일 18:00 전 접수 완료 여부를 확인하세요.</span></li>
+            <li><b>심사 · 선정 · 교육 이수</b><span>선정 후 의무 교육(직불제 준수사항 교육, 귀농 교육 등)을 기한 안에 이수해야 지급이 확정됩니다.</span></li>
+          </ol>
+        </div>
+        <div class="panel checklist">
+          <h3>관심 사업 <span id="saved-n"></span></h3>
+          <div class="saved-list" id="saved-list"></div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+</section>
+
+<!-- ===== 데이터 안내 ===== -->
+<section class="view about" id="view-about">
+  <div class="wrap"><section class="block">
+    <div class="eyebrow">How the data is collected</div>
+    <h2 style="margin:8px 0 6px">정보를 어디서 가져오고, 어떻게 보여 주는가</h2>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p>농정나침반은 공고를 그대로 긁어 나열하는 대신, <b>사업 단위</b>로 정보를 묶습니다. 하나의 중앙사업(예: 유기질비료 지원)이 전국 수백 개 시·군 공고로 흩어져 있어도, 농가에게 필요한 것은 "이 사업이 무엇이고 우리 시·군에서는 언제 마감인가"입니다. 그래서 중앙 사업 지침에서 대상·내용·한도를 적고, 시·군 공고에서는 마감일과 접수처만 덧붙입니다.</p>
+        <p>수집은 네 단계로 돌아갑니다. 화면(이 페이지)과 데이터(<code>data/programs.js</code>)를 분리해 두었기 때문에 수집기가 데이터 파일만 다시 쓰면 사이트 전체가 갱신됩니다.</p>
+        <div class="flow">
+          <div><small>01 · 수집</small><b>원천 읽기</b>농식품부 사업 시행지침, AgriX 공고, 보조금24, 시·군 농업기술센터 게시판(RSS·HTML)을 매일 아침 한 번 읽습니다.</div>
+          <div><small>02 · 정규화</small><b>사업 카드로 묶기</b>제목·기관·마감일만 뽑는 대신 대상·내용·한도·접수처·근거 필드를 채우고, 같은 사업의 시·군 공고는 하나로 합칩니다.</div>
+          <div><small>03 · 분류·검수</small><b>단계·분야 태그</b>영농 단계(5)·분야(11)·나이 조건을 규칙으로 1차 분류하고, 애매한 건은 사람이 확인한 뒤 공개합니다.</div>
+          <div><small>04 · 공개</small><b>데이터 파일 갱신</b>programs.js를 다시 쓰고 기준일을 표시합니다. 원문 링크는 각 기관 누리집으로 직접 연결합니다.</div>
+        </div>
+        <div class="cmp tbl">
+          <table>
+            <thead><tr><th>항목</th><th>공고 나열형 사이트(일반)</th><th>농정나침반</th></tr></thead>
+            <tbody>
+              <tr><td>단위</td><td>공고 1건 = 1행 (제목·기관·마감)</td><td>사업 1건 = 1카드 (대상·내용·한도·접수처·서류)</td></tr>
+              <tr><td>해당 여부</td><td>원문을 열어야 알 수 있음</td><td>지역·단계·나이·시설로 먼저 걸러 보임</td></tr>
+              <tr><td>분류</td><td>제목 키워드 자동 분류, '기타'가 절반 이상</td><td>영농 단계 × 분야 태그, 애매한 건은 사람이 확인</td></tr>
+              <tr><td>일정</td><td>마감 임박순 목록</td><td>마감순 목록 + 월별 달력 + 상시 접수 분리</td></tr>
+              <tr><td>개인화</td><td>지역 저장(쿠키·카카오 로그인)</td><td>조건·관심 사업·체크리스트를 기기에만 저장, 로그인 없음</td></tr>
+              <tr><td>관점</td><td>마감 공고 알림</td><td>영농 생애주기 로드맵과 준비 절차 안내</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>원천</th><th>가져오는 것</th><th>주기</th></tr></thead>
+            <tbody>
+              <tr><td>농림축산식품부 사업 시행지침</td><td>사업명, 대상, 지원 내용, 보조율·한도, 근거</td><td>연 1회 + 개정 시</td></tr>
+              <tr><td>농림사업정보시스템(AgriX)</td><td>중앙사업 모집 공고, 접수 기간, 온라인 접수 여부</td><td>매일</td></tr>
+              <tr><td>보조금24 (정부24)</td><td>개인 맞춤 보조금 목록, 담당 기관</td><td>매일</td></tr>
+              <tr><td>시·군 농업기술센터·농정부서 게시판</td><td>시행공고 마감일, 접수처, 지역 자체 사업</td><td>매일</td></tr>
+              <tr><td>농지은행 · 농업정책보험금융원 · aT</td><td>농지·연금·보험·판로 사업 조건</td><td>주 1회</td></tr>
+              <tr><td>농사로 · 농업교육포털</td><td>교육 과정, 농업인대학 모집</td><td>주 1회</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" style="padding:16px;margin-top:14px;font-size:13.5px">
+          <b>알아 두세요</b>
+          <p style="margin:6px 0 0;color:var(--muted)">지금 담긴 사업 카드의 수치와 일정은 2026년 공고·지침을 바탕으로 정리한 것이고, 마감일 가운데 일부는 전년도 일정으로 추정한 값입니다. 각 카드의 <b>근거</b> 줄과 원문 링크를 꼭 확인하세요. 지원 자격은 해당 기관의 공고 원문이 우선합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>농정나침반 · 농업지원사업 길잡이. 지원사업 정보는 각 기관 공고 원문이 우선합니다.</span>
+  <span class="mono" id="foot-updated"></span>
+</div></footer>
+
+<div id="detail-root"></div>
+<script src="data/programs.js"></script>
+<script>
+(function(){
+  'use strict';
+  var P = window.PROGRAMS || [];
+  var UPDATED = window.PROGRAMS_UPDATED || '';
+  var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+
+  var FIELDS = {fund:'자금·융자',settle:'정착·귀농',land:'농지',facility:'시설·스마트팜',crop:'재배·생산',livestock:'축산',market:'판로·가공',risk:'재해·보험',income:'직불·소득',edu:'교육',retire:'은퇴·승계'};
+  var STAGES = [
+    {k:'pre',  n:'귀농 준비',   s:'도시 거주 · 교육 이수 · 지역 탐색'},
+    {k:'start',n:'창업 0~3년',  s:'경영체 등록 · 농지·자금 확보 · 청년 사업 창'},
+    {k:'settle',n:'정착 3~10년',s:'재배 안정 · 보험·직불 · 시설 개선'},
+    {k:'grow', n:'성장·규모화', s:'스마트팜 · 가공·판로 · 인증'},
+    {k:'hand', n:'승계·은퇴',   s:'농지 이양 · 연금 · 고령농 지원'}
+  ];
+  var STAGE_NAME = {}; STAGES.forEach(function(s){STAGE_NAME[s.k]=s.n;});
+  var REGIONS = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+  var DOCS = [
+    {k:'biz', t:'농업경영체 등록확인서', d:'농관원 지원(사무소) 또는 정부24 발급. 발급일 기준 유효 기간을 공고에서 확인'},
+    {k:'id',  t:'주민등록등본·초본', d:'거주지·전입일(귀농 5년 이내 확인)·세대 구성 확인용'},
+    {k:'plan',t:'사업계획서(영농·자금 계획)', d:'재배 품목·면적·연차별 소득 목표·자금 사용 계획. 보조·융자 사업 공통'},
+    {k:'land',t:'농지 소유·임차 증빙', d:'등기부등본 또는 임대차 계약서(농지은행 임대 확인서)'},
+    {k:'edu', t:'교육 이수 확인서', d:'귀농 교육 100시간, 직불제 의무교육, 농기계 안전교육 등 사업별 요구 시간 확인'},
+    {k:'inc', t:'소득·재산 증빙', d:'건강보험 자격득실 확인서, 소득금액증명(청년 영농정착 등 소득 기준 사업)'},
+    {k:'biz2',t:'사업자등록증(가공·판매 시)', d:'농촌융복합산업 인증, 온라인 판로 지원 등 판매 실적이 필요한 사업'},
+    {k:'bank',t:'농협 계좌 · 신분증', d:'보조금 지급 계좌, 보험 가입·융자 실행 시 필요'}
+  ];
+
+  /* ---- 저장 (기기 전용) ---- */
+  function load(k, d){ try{ var v = localStorage.getItem('nn:'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem('nn:'+k, JSON.stringify(v)); }catch(e){} }
+  var saved = load('saved', []);
+  var checks = load('checks', {});
+  var cond = load('cond', null);
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(msg){ var t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function fmt(d){ return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate()); }
+  function parse(iso){ if(!iso) return null; var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  /* 사업 카드에 묶인 시·군 공고 중 (선택 지역에 해당하는) 앞으로의 마감 */
+  function regionNotices(p){
+    return (p.notices||[]).filter(function(n){ return state.region==='all' || !n.region || n.region===state.region; });
+  }
+  function effDeadline(p){
+    var up = regionNotices(p).filter(function(n){ return n.deadline && parse(n.deadline)>=TODAY; }).map(function(n){ return n.deadline; }).sort();
+    return up.length ? up[0] : p.deadline;
+  }
+  function dday(p){ var d = effDeadline(p); if(!d) return p.always ? null : null; return Math.round((parse(d) - TODAY)/86400000); }
+  function ddayTag(p){
+    var d = dday(p);
+    if(d===null) return p.always ? '<span class="dday tag ok">상시</span>' : '<span class="dday tag plain">마감 미확인</span>';
+    if(d<0) return '<span class="dday tag plain">마감</span>';
+    if(d===0) return '<span class="dday tag warn">오늘 마감</span>';
+    if(d<=14) return '<span class="dday tag warn">D-'+d+'</span>';
+    return '<span class="dday tag info">D-'+d+'</span>';
+  }
+  function agencyTag(p){
+    if(p.agencyType==='local') return '<span class="tag soil">'+(p.sigungu? esc(p.sigungu)+' 공고' : '시·군 공고')+'</span>';
+    if(p.agencyType==='regional') return '<span class="tag soil">시·도</span>';
+    return '<span class="tag">중앙사업</span>';
+  }
+  function isSaved(id){ return saved.indexOf(id)>=0; }
+  function toggleSave(id){
+    var i = saved.indexOf(id);
+    if(i>=0){ saved.splice(i,1); toast('관심 사업에서 뺐습니다'); } else { saved.push(id); toast('관심 사업에 담았습니다'); }
+    save('saved', saved); render(); renderSaved();
+  }
+
+  /* ---- 라우팅 ---- */
+  var VIEWS = ['find','calendar','roadmap','checklist','about'];
+  function route(){
+    var h = (location.hash||'#find').slice(1);
+    if(VIEWS.indexOf(h)<0) h = 'find';
+    VIEWS.forEach(function(v){ $('#view-'+v).classList.toggle('on', v===h); });
+    $$('.tabs a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-view')===h); });
+    if(h==='calendar') renderCal();
+    if(h==='checklist') renderSaved();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---- 찾기 조건 ---- */
+  var state = {region:'all', age:'', stage:'', fields:[], facility:false, q:'', sort:'deadline', showAuto:true};
+  if(cond){ ['region','age','stage','fields','facility'].forEach(function(k){ if(cond[k]!==undefined) state[k]=cond[k]; }); }
+
+  var regSel = $('#f-region');
+  REGIONS.forEach(function(r){ var o=document.createElement('option'); o.value=r; o.textContent=r; regSel.appendChild(o); });
+  var fieldBox = $('#f-field');
+  Object.keys(FIELDS).forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-v',k); b.textContent=FIELDS[k]; b.id='ff-'+k; fieldBox.appendChild(b);
+  });
+  function syncForm(){
+    regSel.value = state.region; $('#f-age').value = state.age; $('#f-facility').checked = !!state.facility;
+    $$('#f-stage button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v')===state.stage)); });
+    $$('#f-field button').forEach(function(b){ b.setAttribute('aria-pressed', String(state.fields.indexOf(b.getAttribute('data-v'))>=0)); });
+  }
+  regSel.addEventListener('change', function(){ state.region=this.value; render(); });
+  $('#f-age').addEventListener('change', function(){ state.age=this.value; render(); });
+  $('#f-facility').addEventListener('change', function(){ state.facility=this.checked; render(); });
+  $('#f-auto').addEventListener('change', function(){ state.showAuto=this.checked; render(); });
+  $('#f-stage').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; state.stage=b.getAttribute('data-v'); syncForm(); render(); });
+  fieldBox.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; var v=b.getAttribute('data-v'); var i=state.fields.indexOf(v); if(i>=0) state.fields.splice(i,1); else state.fields.push(v); syncForm(); render(); });
+  $('#f-reset').addEventListener('click', function(){ state.region='all'; state.age=''; state.stage=''; state.fields=[]; state.facility=false; syncForm(); render(); });
+  $('#f-save').addEventListener('click', function(){ save('cond', {region:state.region,age:state.age,stage:state.stage,fields:state.fields,facility:state.facility}); toast('조건을 이 기기에 저장했습니다'); });
+  var qIn = $('#q'), qX = $('#q-x'), qT=null;
+  qIn.addEventListener('input', function(){ qX.hidden=!qIn.value; clearTimeout(qT); qT=setTimeout(function(){ state.q=qIn.value.trim(); render(); }, 250); });
+  qX.addEventListener('click', function(){ qIn.value=''; qX.hidden=true; state.q=''; render(); qIn.focus(); });
+  $$('.res-h .sort button').forEach(function(b){ b.addEventListener('click', function(){ state.sort=b.getAttribute('data-sort'); $$('.res-h .sort button').forEach(function(x){ x.classList.toggle('on', x===b); }); render(); }); });
+
+  function matches(p){
+    if(state.region!=='all' && p.region!=='전국' && p.region!=='시·군별' && p.region!==state.region) return false;
+    if(p.review && !state.showAuto) return false;
+    if(state.stage && p.stages.indexOf(state.stage)<0) return false;
+    if(state.age && p.age){ var a=+state.age; if(a<p.age.min || a>p.age.max) return false; }
+    if(state.fields.length && !p.fields.some(function(f){ return state.fields.indexOf(f)>=0; })) return false;
+    if(!state.facility && p.facility) return false;
+    if(state.q){ var q=state.q.toLowerCase(); var hay=(p.name+' '+p.agency+' '+p.target+' '+p.content+' '+p.type).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    return true;
+  }
+  function sortFn(a,b){
+    if(state.sort==='name') return a.name.localeCompare(b.name,'ko');
+    if(state.sort==='saved'){ var sa=isSaved(a.id)?0:1, sb=isSaved(b.id)?0:1; if(sa!==sb) return sa-sb; }
+    var da=dday(a), db=dday(b);
+    var ka = da===null? 1e6 : (da<0? 2e6-da : da), kb = db===null? 1e6 : (db<0? 2e6-db : db);
+    return ka-kb;
+  }
+  function card(p){
+    var d=dday(p), closed = d!==null && d<0, ed = effDeadline(p), rn = regionNotices(p);
+    var dl = p.review
+      ? '<dl><dt>내용</dt><dd>'+(p.content? esc(p.content)+'…' : '자동 수집된 공고입니다. 대상·내용은 원문에서 확인하세요.')+'</dd><dt>접수</dt><dd>'+esc(p.apply)+'</dd></dl>'
+      : '<dl><dt>대상</dt><dd>'+esc(p.target)+'</dd><dt>내용</dt><dd>'+esc(p.content)+'</dd><dt>한도</dt><dd class="lim">'+esc(p.limit)+'</dd><dt>접수</dt><dd>'+esc(p.apply)+'</dd>'+
+        (rn.length? '<dt>공고</dt><dd>시·군 시행공고 '+rn.length+'건'+(rn[0].sigungu? ' · '+esc(rn.map(function(n){return n.sigungu;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;}).slice(0,4).join(', ')):'')+'</dd>':'')+'</dl>';
+    return '<article class="card'+(closed?' closed':'')+'" data-id="'+p.id+'">'+
+      '<div class="top">'+agencyTag(p)+'<span class="tag plain">'+esc(p.type)+'</span>'+(p.review?'<span class="tag plain">검수 전</span>':'')+ddayTag(p)+'</div>'+
+      '<h3><button type="button" class="open" data-id="'+p.id+'">'+esc(p.name)+'</button></h3>'+
+      '<div class="agency">'+esc(p.agency)+' · '+esc(p.region)+'</div>'+ dl +
+      '<div class="foot"><span class="per">'+esc(p.period)+(ed?' · 마감 '+fmt(parse(ed)):'')+'</span>'+
+      '<button type="button" class="star" data-id="'+p.id+'" aria-pressed="'+isSaved(p.id)+'" aria-label="관심 사업 저장">'+(isSaved(p.id)?'★':'☆')+'</button>'+
+      '<a class="btn sm" href="'+esc(p.link)+'" target="_blank" rel="noopener">원문 ↗</a></div></article>';
+  }
+  function render(){
+    var list = P.filter(matches).sort(sortFn);
+    $('#results').innerHTML = list.length ? list.map(card).join('') : '<div class="empty" style="grid-column:1/-1">조건에 맞는 사업이 없습니다. 영농 단계나 분야를 넓혀 보세요.</div>';
+    $('#res-n').textContent = list.length+'건 / 전체 '+P.length+'건';
+    $('#f-cnt').textContent = '해당 '+list.length+'건';
+  }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('.open'); if(o){ openDetail(o.getAttribute('data-id')); return; }
+    var s = e.target.closest('.star'); if(s){ toggleSave(s.getAttribute('data-id')); return; }
+  });
+
+  /* ---- 상세 ---- */
+  var lastFocus=null;
+  function openDetail(id){
+    var p = P.filter(function(x){return x.id===id;})[0]; if(!p) return;
+    lastFocus = document.activeElement;
+    var root = $('#detail-root');
+    root.innerHTML = '<div class="detail" role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="sheet">'+
+      '<button type="button" class="close" id="d-close">닫기 ✕</button>'+
+      '<div class="top" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+agencyTag(p)+'<span class="tag plain">'+esc(p.type)+'</span>'+ddayTag(p)+'</div>'+
+      '<h2 id="d-title">'+esc(p.name)+'</h2><div style="color:var(--muted);font-size:14px">'+esc(p.agency)+'</div>'+
+      '<dl class="kv"><dt>지원 대상</dt><dd>'+esc(p.target)+'</dd><dt>지원 내용</dt><dd>'+esc(p.content)+'</dd><dt>한도·보조율</dt><dd><b>'+esc(p.limit)+'</b></dd><dt>신청 기간</dt><dd>'+esc(p.period)+(p.deadline?'<br><span class="mono">마감 '+fmt(parse(p.deadline))+'</span>':'')+'</dd><dt>접수처</dt><dd>'+esc(p.apply)+'</dd><dt>영농 단계</dt><dd>'+p.stages.map(function(s){return '<span class="tag plain">'+STAGE_NAME[s]+'</span>';}).join(' ')+'</dd><dt>분야</dt><dd>'+p.fields.map(function(f){return '<span class="tag plain">'+FIELDS[f]+'</span>';}).join(' ')+'</dd>'+(p.age?'<dt>나이</dt><dd>만 '+p.age.min+'~'+(p.age.max>=99?'':p.age.max)+'세</dd>':'')+'</dl>'+
+      ((p.docs||[]).length? '<div><b>준비 서류</b><ul>'+p.docs.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul></div>' : '')+
+      ((p.notices||[]).length? '<div><b>시·군 시행공고</b> <span style="color:var(--muted);font-size:13px">(자동 수집, 마감순)</span><ul>'+p.notices.map(function(n){ return '<li><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.sigungu||n.region||'')+' · '+esc(n.title)+'</a>'+(n.deadline?' <span class="mono" style="color:var(--muted);font-size:12px">마감 '+esc(n.deadline.slice(5).replace('-','.'))+'</span>':'')+'</li>'; }).join('')+'</ul></div>' : '')+
+      '<div class="basis">근거: '+esc(p.basis)+'</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="'+esc(p.link)+'" target="_blank" rel="noopener">기관 누리집에서 원문 보기 ↗</a><button type="button" class="btn" id="d-save">'+(isSaved(p.id)?'★ 관심 사업에서 빼기':'☆ 관심 사업에 담기')+'</button></div>'+
+      '</div></div>';
+    function close(){ root.innerHTML=''; document.removeEventListener('keydown', onKey); if(lastFocus) lastFocus.focus(); }
+    function onKey(e){ if(e.key==='Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    $('#d-close').addEventListener('click', close);
+    $('#d-save').addEventListener('click', function(){ toggleSave(p.id); this.textContent = isSaved(p.id)?'★ 관심 사업에서 빼기':'☆ 관심 사업에 담기'; });
+    root.firstChild.addEventListener('click', function(e){ if(e.target===this) close(); });
+    $('#d-close').focus();
+  }
+
+  /* ---- 달력 ---- */
+  var calY = TODAY.getFullYear(), calM = TODAY.getMonth(), selDay = null;
+  function byDay(){
+    var m={};
+    P.forEach(function(p){
+      if(p.deadline){ (m[p.deadline]=m[p.deadline]||[]).push(p); }
+      (p.notices||[]).forEach(function(n){ if(n.deadline){ (m[n.deadline]=m[n.deadline]||[]).push(Object.assign({}, p, {name:p.name+' ('+(n.sigungu||n.region||'')+')', agencyType:'local', agency:n.title, deadline:n.deadline, notices:[]})); } });
+    });
+    return m;
+  }
+  function renderCal(){
+    var map = byDay();
+    $('#cal-title').textContent = calY+'년 '+(calM+1)+'월';
+    var first = new Date(calY, calM, 1), start = first.getDay(), days = new Date(calY, calM+1, 0).getDate();
+    var html = ['일','월','화','수','목','금','토'].map(function(d){return '<div class="dow">'+d+'</div>';}).join('');
+    var prevDays = new Date(calY, calM, 0).getDate();
+    var cells = [];
+    for(var i=start-1;i>=0;i--) cells.push({d:prevDays-i, out:true});
+    for(var d=1; d<=days; d++) cells.push({d:d, out:false});
+    while(cells.length%7) cells.push({d:cells.length-start-days+1, out:true});
+    cells.forEach(function(c){
+      if(c.out){ html += '<div class="d out"><span class="n">'+c.d+'</span></div>'; return; }
+      var iso = calY+'-'+pad(calM+1)+'-'+pad(c.d), evs = map[iso]||[];
+      var isT = new Date(calY,calM,c.d).getTime()===TODAY.getTime();
+      html += '<button type="button" class="d'+(isT?' today':'')+(selDay===iso?' sel':'')+'" data-iso="'+iso+'" aria-label="'+iso+' 마감 '+evs.length+'건"><span class="n">'+c.d+'</span>'+
+        evs.slice(0,2).map(function(p){return '<span class="ev'+(p.agencyType==='local'?' local':'')+'">'+esc(p.name)+'</span>';}).join('')+
+        (evs.length>2?'<span class="more">+'+(evs.length-2)+'건</span>':'')+
+        (evs.length?'<span class="dot">'+evs.map(function(p){return '<i class="'+(p.agencyType==='local'?'local':'')+'"></i>';}).join('')+'</span>':'')+
+        '</button>';
+    });
+    $('#cal').innerHTML = html;
+    var ym = calY+'-'+pad(calM+1), monthList = [];
+    Object.keys(map).sort().forEach(function(k){ if(k.slice(0,7)===ym) monthList = monthList.concat(map[k]); });
+    var side = $('#day-list');
+    if(selDay && map[selDay]){
+      side.innerHTML = '<h3>'+selDay.replace(/-/g,'.')+' 마감<span>'+map[selDay].length+'건</span></h3>'+map[selDay].map(mini).join('');
+    } else {
+      side.innerHTML = '<h3>이달의 마감<span>'+monthList.length+'건</span></h3>'+(monthList.length? monthList.map(mini).join('') : '<p style="color:var(--muted);font-size:14px;margin:0">이달에 마감하는 사업이 없습니다. 상시 접수 사업은 아래에 있습니다.</p>');
+    }
+    $('#always-grid').innerHTML = P.filter(function(p){return p.always;}).map(function(p){ return '<div class="mini panel" style="border:1px solid var(--line)"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+agencyTag(p)+'<span class="tag plain">'+esc(p.type)+'</span></div><b><button type="button" class="open" data-id="'+p.id+'" style="all:unset;cursor:pointer">'+esc(p.name)+'</button></b><span>'+esc(p.period)+'</span></div>'; }).join('');
+  }
+  function mini(p){ return '<div class="mini"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+agencyTag(p)+ddayTag(p)+'</div><b><button type="button" class="open" data-id="'+p.id+'" style="all:unset;cursor:pointer">'+esc(p.name)+'</button></b><span>'+esc(p.agency)+'</span></div>'; }
+  $('#cal').addEventListener('click', function(e){ var b=e.target.closest('.d[data-iso]'); if(!b) return; selDay = (selDay===b.getAttribute('data-iso'))? null : b.getAttribute('data-iso'); renderCal(); });
+  $('#cal-prev').addEventListener('click', function(){ calM--; if(calM<0){calM=11;calY--;} selDay=null; renderCal(); });
+  $('#cal-next').addEventListener('click', function(){ calM++; if(calM>11){calM=0;calY++;} selDay=null; renderCal(); });
+  $('#cal-today').addEventListener('click', function(){ calY=TODAY.getFullYear(); calM=TODAY.getMonth(); selDay=null; renderCal(); });
+
+  /* ---- 로드맵 ---- */
+  function renderRoad(){
+    $('#road').innerHTML = STAGES.map(function(s, i){
+      var list = P.filter(function(p){ return p.stages.indexOf(s.k)>=0; }).sort(function(a,b){ return (a.stages.length-b.stages.length) || a.name.localeCompare(b.name,'ko'); }).slice(0,8);
+      return '<div class="stage"><div class="head"><div class="dot">'+pad(i+1)+'</div><h3>'+s.n+'</h3><div class="sub">'+s.s+'</div></div><ul>'+
+        list.map(function(p){ var a = p.age? '만 '+p.age.min+'~'+(p.age.max>=99?'':p.age.max)+'세' : ''; return '<li><button type="button" class="open" data-id="'+p.id+'">'+esc(p.name)+'<small>'+esc(p.type)+(a?' · '+a:'')+(p.always?' · 상시':'')+'</small></button></li>'; }).join('')+'</ul></div>';
+    }).join('');
+  }
+
+  /* ---- 체크리스트 ---- */
+  function renderChecks(){
+    var done = 0;
+    $('#ck-list').innerHTML = DOCS.map(function(d){ var on=!!checks[d.k]; if(on) done++; return '<label class="ck'+(on?' done':'')+'" for="ck-'+d.k+'"><input type="checkbox" id="ck-'+d.k+'" data-k="'+d.k+'"'+(on?' checked':'')+'><span><b>'+esc(d.t)+'</b><span>'+esc(d.d)+'</span></span></label>'; }).join('');
+    $('#ck-prog').textContent = done+' / '+DOCS.length;
+  }
+  $('#ck-list').addEventListener('change', function(e){ var i=e.target.closest('input'); if(!i) return; checks[i.getAttribute('data-k')] = i.checked; save('checks', checks); renderChecks(); });
+  function renderSaved(){
+    var list = P.filter(function(p){ return isSaved(p.id); }).sort(sortFn);
+    $('#saved-n').textContent = list.length+'건';
+    $('#saved-list').innerHTML = list.length ? list.map(mini).join('') : '<p style="color:var(--muted);font-size:14px;margin:0">사업 카드의 ☆를 누르면 여기에 모입니다.</p>';
+  }
+
+  /* ---- 시작 ---- */
+  var upd = UPDATED ? UPDATED.replace(/-/g,'.')+' 기준' : '';
+  var st = window.PROGRAMS_STATS;
+  $('#updated').textContent = upd; $('#foot-updated').textContent = '데이터 '+upd+' · 카드 '+P.length+'건'+(st? ' · 게시판 '+st.sources+'곳 수집 공고 '+st.notices+'건'+(st.failed&&st.failed.length? ' · 읽기 실패 '+st.failed.length+'곳':'') : '');
+  syncForm(); render(); renderRoad(); renderChecks(); renderSaved(); route();
+})();
+</script>

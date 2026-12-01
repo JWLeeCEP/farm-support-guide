@@ -1,0 +1,1917 @@
+/* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
+window.PROGRAMS_UPDATED = "2026-12-01";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": []};
+window.PROGRAMS = [
+ {
+  "id": "p01",
+  "name": "청년농업인 영농정착지원사업",
+  "agency": "농림축산식품부 · 한국농어촌공사(농지은행)",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조",
+  "fields": [
+   "fund",
+   "settle"
+  ],
+  "stages": [
+   "pre",
+   "start"
+  ],
+  "age": {
+   "min": 18,
+   "max": 39
+  },
+  "target": "만 18~39세, 독립경영 3년 이하이거나 영농 예정인 청년 (소득·재산 기준 있음)",
+  "content": "영농정착지원금 월 최대 110만 원을 최장 3년 지급(1년차 110 · 2년차 100 · 3년차 90만 원). 후계농 육성자금, 농지은행 농지 임대 우선 지원과 연계.",
+  "limit": "월 최대 110만 원 × 최장 36개월",
+  "period": "매년 12월~1월 중순 (농림사업정보시스템 온라인 접수)",
+  "deadline": "2027-01-15",
+  "always": false,
+  "apply": "농림사업정보시스템(AgriX) 온라인 → 주소지 시·군 농정부서 심사",
+  "link": "https://www.agrix.go.kr",
+  "basis": "2026년 선발 공고 기준 일정, 2027년 공고 확인 필요",
+  "docs": [
+   "사업계획서(영농정착 계획)",
+   "농업경영체 등록확인서 또는 예정 농지 증빙",
+   "주민등록등본",
+   "소득·재산 증빙(건강보험 자격득실 등)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p02",
+  "name": "후계농업경영인 육성자금",
+  "agency": "농림축산식품부 · 농협",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "융자",
+  "fields": [
+   "fund"
+  ],
+  "stages": [
+   "start",
+   "settle"
+  ],
+  "age": {
+   "min": 18,
+   "max": 49
+  },
+  "target": "만 18~49세, 영농 경력 10년 이하 (영농정착지원 선정자는 자동 포함)",
+  "content": "농지 구입, 시설 설치, 농기계 구입 등 영농 기반 조성 자금을 장기 저리로 융자.",
+  "limit": "최대 5억 원 · 연 1.5% 고정(또는 변동) · 5년 거치 20년 상환",
+  "period": "매년 12월~1월 중순 (영농정착지원과 동시 모집)",
+  "deadline": "2027-01-15",
+  "always": false,
+  "apply": "농림사업정보시스템(AgriX) → 시·군 선정 → 지역농협 대출 심사",
+  "link": "https://www.agrix.go.kr",
+  "basis": "2026년 선발 공고 기준 조건",
+  "docs": [
+   "사업계획서",
+   "농업경영체 등록확인서",
+   "담보 또는 농신보 보증 서류"
+  ],
+  "notices": [
+   {
+    "title": "●22년도(청년)후계농업경영인/25년 우수후계농 육성자금 농지,시설자금 대출기간 연장 신청알림",
+    "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372102",
+    "sigungu": "부안군",
+    "region": "전북",
+    "deadline": "2026-12-03",
+    "posted": "2026-11-20"
+   },
+   {
+    "title": "2027년 상반기 후계농업경영인 육성자금 배정액 연장 운영",
+    "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372147",
+    "sigungu": "부안군",
+    "region": "전북",
+    "deadline": "2026-12-15",
+    "posted": "2026-11-23"
+   },
+   {
+    "title": "2027년 상반기 후계농업경영인 육성자금 배정액 연장 운영 계획 안내",
+    "url": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=375975",
+    "sigungu": "김제시",
+    "region": "전북",
+    "deadline": "2026-12-16",
+    "posted": "2026-11-20"
+   },
+   {
+    "title": "후계농, 우수후계농 육성자금 대출기한 연장 신청",
+    "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580312",
+    "sigungu": "장수군",
+    "region": "전북",
+    "deadline": "2026-12-31",
+    "posted": "2026-12-02"
+   },
+   {
+    "title": "후계농업경영인 육상자금 대출 연장 신청(22년 청창농, 22년 후계농, 25년 우수후계농)",
+    "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1423152",
+    "sigungu": "정읍시",
+    "region": "전북",
+    "deadline": "2027-03-31",
+    "posted": "2026-11-25"
+   },
+   {
+    "title": "2027년 상반기 후계농업경영인 육성자금 연장 신청 알림",
+    "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580319",
+    "sigungu": "장수군",
+    "region": "전북",
+    "deadline": null,
+    "posted": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "p03",
+  "name": "귀농 농업창업 및 주택구입 지원사업",
+  "agency": "농림축산식품부 · 시·군 농정부서",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "융자",
+  "fields": [
+   "fund",
+   "settle"
+  ],
+  "stages": [
+   "pre",
+   "start"
+  ],
+  "age": {
+   "min": 18,
+   "max": 64
+  },
+  "target": "농촌 전입 5년 이내(또는 전입 예정) 귀농인으로 귀농교육 100시간 이상 이수한 세대주",
+  "content": "농지·시설 등 영농 기반 마련 창업자금과 주택 구입·신축·증개축 자금을 융자.",
+  "limit": "창업자금 최대 3억 원 · 주택자금 최대 7,500만 원 · 연 1.5~2.0% · 5년 거치 10년 상환",
+  "period": "연중 접수 (시·군 예산 소진 시 조기 마감)",
+  "deadline": null,
+  "always": true,
+  "apply": "주소지 시·군 농정부서(귀농귀촌 담당) 방문 또는 AgriX",
+  "link": "https://www.returnfarm.com",
+  "basis": "2026년 사업 시행지침 기준",
+  "docs": [
+   "귀농 교육 이수 확인서(100시간)",
+   "사업계획서",
+   "주민등록초본(전입 이력)",
+   "농업경영체 등록확인서(또는 예정 증빙)"
+  ],
+  "notices": [
+   {
+    "title": "2026 하반기 귀농 농업창업 및 주택구입 대출 이차보전 지원사업 모집",
+    "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=836510",
+    "sigungu": "고창군",
+    "region": "전북",
+    "deadline": "2026-11-20",
+    "posted": "2026-10-22"
+   }
+  ]
+ },
+ {
+  "id": "p04",
+  "name": "스마트팜 ICT 융복합 확산사업 (시설원예)",
+  "agency": "농림축산식품부 · 시·도/시·군",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조",
+  "fields": [
+   "facility"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "시설원예(비닐·유리온실) 운영 농가 및 법인. 기존 하우스에 환경제어·관수·원격제어 장비를 도입하려는 경우",
+  "content": "복합환경제어기, 센서, 자동 개폐·관수·양액 장치, 원격 모니터링 등 ICT 장비 설치비 지원.",
+  "limit": "보조 50% (국비 20 + 지방비 30) · 융자 30% · 자부담 20%",
+  "period": "전년도 하반기 시·군 수요조사 → 익년 사업 시행",
+  "deadline": "2026-12-15",
+  "always": false,
+  "apply": "시·군 농업기술센터 또는 농정부서 (수요조사 공고 확인)",
+  "link": "https://www.smartfarmkorea.net",
+  "basis": "2026년 사업 지침 기준, 수요조사 마감일은 시·군마다 다름",
+  "docs": [
+   "사업 신청서 및 설치 계획서",
+   "시설 소유·임차 증빙",
+   "농업경영체 등록확인서",
+   "장비 견적서"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p05",
+  "name": "농작물재해보험",
+  "agency": "농림축산식품부 · 농업정책보험금융원 · NH농협손해보험",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보험",
+  "fields": [
+   "risk",
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "보험 대상 품목(70여 개)을 재배하는 농업경영체 등록 농가",
+  "content": "태풍·우박·동상해·집중호우 등 자연재해와 조수해, 화재로 인한 수확량 감소를 보상. 품목별로 가입 시기가 다름.",
+  "limit": "보험료 국고 50% + 지방비 30~40% 지원 → 농가 부담 10~20%",
+  "period": "품목별 상이 (과수 2~3월, 벼·밭작물 4~6월, 시설작물 연 2회 등)",
+  "deadline": "2027-02-28",
+  "always": false,
+  "apply": "지역농협 · 품목농협 창구",
+  "link": "https://www.apfs.kr",
+  "basis": "2026년 품목별 판매 일정 기준, 2027년 일정 확인 필요",
+  "docs": [
+   "농업경영체 등록확인서",
+   "재배 필지 정보(지번·면적)",
+   "과수는 나무 수령·주수"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p06",
+  "name": "유기질비료 지원사업",
+  "agency": "시·군 (지방 이양 사업)",
+  "agencyType": "local",
+  "region": "시·군별",
+  "type": "보조",
+  "fields": [
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "농업경영체 등록 농가 (경작 면적 기준으로 물량 배정)",
+  "content": "유기질비료(혼합유박·혼합유기질·유기복합)와 부숙유기질비료(가축분퇴비 등) 구입비를 포당 보조. 토양검정 결과에 따라 등급별 차등.",
+  "limit": "20kg 1포당 등급별 보조 (시·군 조례·공고에 따라 다름)",
+  "period": "전년도 10~12월 이장·농협 통해 신청 → 익년 공급",
+  "deadline": "2026-12-10",
+  "always": false,
+  "apply": "마을 이장 또는 지역농협 (시·군 농정부서 공고)",
+  "link": "https://www.nongsaro.go.kr",
+  "basis": "지자체 공고 예시(마감일은 시·군마다 다름)",
+  "docs": [
+   "농업경영체 등록확인서",
+   "신청서(이장·농협 비치)",
+   "토양검정 결과(있을 경우)"
+  ],
+  "notices": [
+   {
+    "title": "2027년 유기질비료 지원사업 추가·변경 신청 접수 알림",
+    "url": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1bf72b0044a55&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+    "sigungu": "완주군",
+    "region": "전북",
+    "deadline": "2026-12-04",
+    "posted": "2026-11-09"
+   }
+  ]
+ },
+ {
+  "id": "p07",
+  "name": "기본형 공익직접지불금 (소농·면적직불)",
+  "agency": "농림축산식품부 · 시·군 · 읍면동",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "직불",
+  "fields": [
+   "income"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "target": "농업경영체 등록 농가로 농지·농업인 요건을 갖춘 자. 소농직불은 영농 종사 3년 이상, 0.5ha 이하 등 요건 충족 농가",
+  "content": "소농직불금은 농가 단위 정액, 면적직불금은 농지 면적·구간별 단가로 지급. 교육 이수·영농폐기물 처리 등 17개 준수사항 이행 필요.",
+  "limit": "소농직불 농가당 연 130만 원 · 면적직불 ha당 100~205만 원(구간별)",
+  "period": "매년 2월(비대면) ~ 4월(방문) 신청, 11~12월 지급",
+  "deadline": "2027-04-30",
+  "always": false,
+  "apply": "읍·면·동 주민센터 또는 비대면(ARS·온라인) 신청",
+  "link": "https://www.mafra.go.kr",
+  "basis": "2026년 신청 안내 기준",
+  "docs": [
+   "농업경영체 등록확인서",
+   "경작 사실 확인(임차 시 임대차 계약서)",
+   "의무교육 이수"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p08",
+  "name": "전략작물직불제",
+  "agency": "농림축산식품부 · 시·군",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "직불",
+  "fields": [
+   "income",
+   "crop"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "논에 밀·콩·가루쌀·조사료·하계 조사료 등 전략작물을 재배하는 농가·법인",
+  "content": "쌀 과잉 완화와 식량 자급을 위해 논에 전략작물을 재배하면 ha당 직불금 지급. 이모작(밀+콩 등) 시 추가.",
+  "limit": "ha당 50~480만 원 (작물·이모작 여부별)",
+  "period": "매년 2월~3월 신청",
+  "deadline": "2027-03-31",
+  "always": false,
+  "apply": "읍·면·동 주민센터",
+  "link": "https://www.mafra.go.kr",
+  "basis": "2026년 시행 지침 기준",
+  "docs": [
+   "농업경영체 등록확인서",
+   "재배 필지 정보",
+   "출하·판매 계획(일부 작물)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p09",
+  "name": "농지은행 맞춤형 농지지원 (청년농 장기임대·매입지원)",
+  "agency": "한국농어촌공사 농지은행",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "임대",
+  "fields": [
+   "land"
+  ],
+  "stages": [
+   "pre",
+   "start",
+   "settle"
+  ],
+  "age": null,
+  "target": "청년농·후계농·귀농인 등 농지가 필요한 농업인 (청년농은 우선 배정)",
+  "content": "공사가 매입·비축한 농지를 장기 임대(5~10년)하거나, 농지 매입 자금을 저리로 지원. 임대료는 시세 이하.",
+  "limit": "임대 최대 10년 · 매입지원 ha당 한도 및 연 1~1.5% 융자",
+  "period": "연중 (농지은행 포털 상시 접수)",
+  "deadline": null,
+  "always": true,
+  "apply": "농지은행 포털 또는 농어촌공사 지사",
+  "link": "https://www.fbo.or.kr",
+  "basis": "농지은행 사업 안내 기준",
+  "docs": [
+   "농업경영체 등록확인서 또는 영농 계획",
+   "신분증",
+   "후계농·청년농 선정 확인서(해당 시)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p10",
+  "name": "농기계 임대사업",
+  "agency": "시·군 농업기술센터 농기계임대사업소",
+  "agencyType": "local",
+  "region": "시·군별",
+  "type": "임대",
+  "fields": [
+   "crop",
+   "facility"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "target": "해당 시·군 농업경영체 등록 농가 (소규모·고령 농가 우대)",
+  "content": "트랙터 부속 작업기, 관리기, 파종기, 수확기 등 농기계를 1일 단위 저렴하게 임대. 농번기 연장 근무·주말 운영 시·군 많음.",
+  "limit": "기종별 1일 1~5만 원 수준 (시·군 조례)",
+  "period": "연중 (예약제, 시·군 공고)",
+  "deadline": null,
+  "always": true,
+  "apply": "시·군 농기계임대사업소 방문·전화·온라인 예약",
+  "link": "https://www.nongsaro.go.kr",
+  "basis": "지자체 운영 공고 예시",
+  "docs": [
+   "농업경영체 등록확인서",
+   "신분증",
+   "농기계 안전교육 이수(일부 기종)"
+  ],
+  "notices": [
+   {
+    "title": "2026년 농기계 임대장비 지원사업 4차 신청접수 안내",
+    "url": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1be1d8caf6783&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+    "sigungu": "완주군",
+    "region": "전북",
+    "deadline": "2026-11-10",
+    "posted": "2026-11-09"
+   },
+   {
+    "title": "2027년 농기계임대사업(주산지 일관기계화 지원) 2차 신청접수 안내",
+    "url": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1f2cdf6ad426d&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+    "sigungu": "완주군",
+    "region": "전북",
+    "deadline": "2026-11-25",
+    "posted": "2026-11-19"
+   }
+  ]
+ },
+ {
+  "id": "p11",
+  "name": "농업인 안전보험 · 농기계종합보험",
+  "agency": "농림축산식품부 · NH농협생명 · NH농협손해보험",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보험",
+  "fields": [
+   "risk"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": {
+   "min": 15,
+   "max": 87
+  },
+  "target": "만 15~87세 농업인(안전보험) · 농기계 소유 농가(농기계보험)",
+  "content": "농작업 중 사고·질병에 대한 치료·휴업·장해 급여(안전보험), 농기계 사고 대인·대물·자기 손해(종합보험)를 보장.",
+  "limit": "보험료 50~70% 국고·지방비 지원",
+  "period": "연중 가입",
+  "deadline": null,
+  "always": true,
+  "apply": "지역농협 창구",
+  "link": "https://www.apfs.kr",
+  "basis": "2026년 상품 안내 기준",
+  "docs": [
+   "농업경영체 등록확인서",
+   "신분증",
+   "농기계 등록 정보(농기계보험)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p12",
+  "name": "농촌에서 살아보기",
+  "agency": "농림축산식품부 · 귀농귀촌종합센터 · 운영 마을",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "체류",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "pre"
+  ],
+  "age": {
+   "min": 18,
+   "max": 99
+  },
+  "target": "도시 거주 예비 귀농·귀촌인 (가족 참여 가능)",
+  "content": "1~6개월 농촌 마을에 거주하며 영농 실습·지역 탐색·일자리 체험. 임시 주거와 연수 프로그램 제공, 참여비 무료 또는 소액.",
+  "limit": "주거·프로그램 무료, 월 30만 원 내외 연수비 지급(마을별)",
+  "period": "연중 마을별 모집 (3~10월 운영 중심)",
+  "deadline": null,
+  "always": true,
+  "apply": "귀농귀촌종합센터 누리집에서 마을 선택 후 신청",
+  "link": "https://www.returnfarm.com",
+  "basis": "2026년 운영 안내 기준",
+  "docs": [
+   "신청서(온라인)",
+   "주민등록초본(도시 거주 확인)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p13",
+  "name": "신규농업인 현장실습교육 (선도농가 멘토링)",
+  "agency": "농촌진흥청 · 시·군 농업기술센터",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "교육",
+  "fields": [
+   "edu",
+   "settle"
+  ],
+  "stages": [
+   "pre",
+   "start"
+  ],
+  "age": null,
+  "target": "귀농 5년 이내 또는 영농 예정자(연수생), 영농 경력 10년 이상 선도농가(멘토)",
+  "content": "선도농가 현장에서 3~7개월 실습하며 재배 기술·경영을 배움. 연수생과 멘토 농가 모두에게 교육비 지원.",
+  "limit": "연수생 월 80만 원 · 선도농가 월 40만 원 내외(지침 기준)",
+  "period": "매년 1~2월 시·군 모집",
+  "deadline": "2027-02-15",
+  "always": false,
+  "apply": "주소지 시·군 농업기술센터",
+  "link": "https://www.nongsaro.go.kr",
+  "basis": "2026년 지침 기준, 모집일은 시·군마다 다름",
+  "docs": [
+   "신청서",
+   "주민등록초본",
+   "영농 계획서"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p14",
+  "name": "농업마이스터대학 · 농업인대학",
+  "agency": "농림축산식품부 · 농정원 · 도 농업기술원 · 시·군 농업기술센터",
+  "agencyType": "regional",
+  "region": "전국",
+  "type": "교육",
+  "fields": [
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "품목별 전문 농업인 양성 과정(마이스터대학, 2년) · 지역 농업인 교양·기술 과정(농업인대학, 1년)",
+  "content": "품목 전문 기술, 경영·마케팅, 가공·유통 등 체계적 교육. 마이스터대학 수료 시 농업마이스터 지정 응시 자격.",
+  "limit": "교육비 대부분 지원 (자부담 10~20만 원 수준)",
+  "period": "매년 11~12월 신입생 모집 (3월 개강)",
+  "deadline": "2026-12-12",
+  "always": false,
+  "apply": "도 농업기술원(마이스터대학) · 시·군 농업기술센터(농업인대학)",
+  "link": "https://agriedu.net",
+  "basis": "2026년 모집 공고 예시",
+  "docs": [
+   "입학원서",
+   "농업경영체 등록확인서",
+   "영농 경력 증빙"
+  ],
+  "notices": [
+   {
+    "title": "제 10기(`27~`28) 전북농업마이스터대학(청년농과정 포함) 신입생 모집 홍보",
+    "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1422911",
+    "sigungu": "정읍시",
+    "region": "전북",
+    "deadline": "2026-11-30",
+    "posted": "2026-11-20"
+   },
+   {
+    "title": "제10기 전북농업마이스터대학(청년농과정 포함) 신입생 모집 신입생",
+    "url": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=376277",
+    "sigungu": "김제시",
+    "region": "전북",
+    "deadline": "2026-11-30",
+    "posted": "2026-11-24"
+   },
+   {
+    "title": "2027년 임실군농업인대학 교육과정 수요조사 계획",
+    "url": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=154333",
+    "sigungu": "임실군",
+    "region": "전북",
+    "deadline": "2026-12-24",
+    "posted": "2026-11-27"
+   },
+   {
+    "title": "2027학년도 제주농업마이스터대학 신입생(10기) 모집",
+    "url": "http://agri.jeju.go.kr/seogwipo/notice/notice.htm?act=view&seq=62202",
+    "sigungu": "서귀포시",
+    "region": "제주",
+    "deadline": null,
+    "posted": "2026-11-10"
+   },
+   {
+    "title": "2027학년도 제주농업마이스터대학 신입생(10기) 모집요강",
+    "url": "http://agri.jeju.go.kr/dongbu/notice/notice.htm?act=view&seq=62215",
+    "sigungu": "제주 동부",
+    "region": "제주",
+    "deadline": null,
+    "posted": "2026-11-12"
+   }
+  ]
+ },
+ {
+  "id": "p15",
+  "name": "농촌융복합산업(6차산업) 사업자 인증",
+  "agency": "농림축산식품부 · 도 농촌융복합산업지원센터",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "인증",
+  "fields": [
+   "market"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "target": "농산물 생산 + 가공·유통·체험·관광을 결합해 운영하는 농업인·법인·단체",
+  "content": "인증 시 전문가 컨설팅, 판로 지원(안테나숍·온라인몰 입점), 자금 융자 우대, 홍보 지원.",
+  "limit": "인증 자체는 무료 · 연계 자금 융자 한도 별도",
+  "period": "연 2회 (상반기 3~4월 · 하반기 8~9월)",
+  "deadline": "2027-04-15",
+  "always": false,
+  "apply": "도별 농촌융복합산업지원센터 온라인 접수",
+  "link": "https://www.epis.or.kr",
+  "basis": "2026년 인증 공고 기준",
+  "docs": [
+   "사업계획서",
+   "사업자등록증",
+   "농업경영체 등록확인서",
+   "가공·판매 실적 증빙"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p16",
+  "name": "농식품 온라인 판로지원 (온라인몰 입점·라이브커머스)",
+  "agency": "한국농수산식품유통공사(aT)",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조",
+  "fields": [
+   "market"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "target": "온라인 판매를 시작·확대하려는 농가, 법인, 농식품 중소기업",
+  "content": "대형 온라인몰 입점·기획전, 라이브커머스 방송 제작, 상세페이지·콘텐츠 제작, 물류비 지원.",
+  "limit": "콘텐츠 제작비 등 사업별 50~100% 지원",
+  "period": "연초 사업 공고 후 수시 모집",
+  "deadline": "2027-02-27",
+  "always": false,
+  "apply": "aT 온라인 판로지원 누리집 공고 확인",
+  "link": "https://www.at.or.kr",
+  "basis": "2026년 사업 공고 기준",
+  "docs": [
+   "사업자등록증",
+   "농업경영체 등록확인서",
+   "판매 품목·실적 자료"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p17",
+  "name": "축산 ICT 융복합 확산사업",
+  "agency": "농림축산식품부 · 시·군",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조",
+  "fields": [
+   "livestock",
+   "facility"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "축산업 허가·등록 농가 (한우·양돈·양계·낙농 등)",
+  "content": "사양관리 자동급이기, 환경제어기, 로봇착유기, CCTV·환경 센서 등 스마트 축사 장비 설치 지원.",
+  "limit": "보조 30% · 융자 50% · 자부담 20%",
+  "period": "전년도 하반기 시·군 수요조사",
+  "deadline": "2026-12-20",
+  "always": false,
+  "apply": "시·군 축산부서",
+  "link": "https://www.smartfarmkorea.net",
+  "basis": "2026년 사업 지침 기준",
+  "docs": [
+   "축산업 허가(등록)증",
+   "설치 계획서·견적서",
+   "농업경영체 등록확인서"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p18",
+  "name": "가축재해보험",
+  "agency": "농림축산식품부 · NH농협손해보험 등",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보험",
+  "fields": [
+   "livestock",
+   "risk"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "소·돼지·가금·말·꿀벌 등 16개 축종 사육 농가",
+  "content": "폭염·화재·풍수해·질병(일부) 등으로 인한 가축 폐사와 축사 피해 보상.",
+  "limit": "보험료 50% 국고 + 지방비 추가 지원",
+  "period": "연중 가입",
+  "deadline": null,
+  "always": true,
+  "apply": "지역농협 · 축협 창구",
+  "link": "https://www.apfs.kr",
+  "basis": "2026년 상품 안내 기준",
+  "docs": [
+   "축산업 허가(등록)증",
+   "사육 두수 자료"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p19",
+  "name": "농지연금",
+  "agency": "한국농어촌공사 농지은행",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "연금",
+  "fields": [
+   "retire",
+   "land"
+  ],
+  "stages": [
+   "hand"
+  ],
+  "age": {
+   "min": 60,
+   "max": 120
+  },
+  "target": "만 60세 이상, 영농 경력 5년 이상 농업인으로 소유 농지(전·답·과수원) 보유",
+  "content": "소유 농지를 담보로 매월 연금을 받으면서 농지를 계속 경작하거나 임대 가능. 종신형·기간형·경영이양형 선택.",
+  "limit": "월 최대 300만 원 (농지 가격·연령에 따라 산정)",
+  "period": "연중 신청",
+  "deadline": null,
+  "always": true,
+  "apply": "농어촌공사 지사 · 농지은행 포털",
+  "link": "https://www.fbo.or.kr",
+  "basis": "농지은행 상품 안내 기준",
+  "docs": [
+   "농지 등기부등본",
+   "농업경영체 등록확인서",
+   "영농 경력 증빙"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p20",
+  "name": "농지이양 은퇴직불제",
+  "agency": "농림축산식품부 · 한국농어촌공사",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "직불",
+  "fields": [
+   "retire",
+   "income"
+  ],
+  "stages": [
+   "hand"
+  ],
+  "age": {
+   "min": 65,
+   "max": 79
+  },
+  "target": "만 65~79세, 영농 경력 10년 이상이면서 농지를 청년농 등에게 매도·임대하는 농업인",
+  "content": "은퇴하며 농지를 농지은행에 매도하거나 장기 임대하면 최대 10년간(84세까지) 직불금 지급.",
+  "limit": "ha당 월 50만 원(매도) · 40만 원(임대) · 최대 4ha",
+  "period": "연중 신청",
+  "deadline": null,
+  "always": true,
+  "apply": "농어촌공사 지사",
+  "link": "https://www.fbo.or.kr",
+  "basis": "2026년 시행 지침 기준",
+  "docs": [
+   "농지 등기부등본",
+   "농업경영체 등록확인서",
+   "영농 경력 증빙(10년)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p21",
+  "name": "고령농업인 과수 전정 지원",
+  "agency": "시·군 농업기술센터 (자체 사업)",
+  "agencyType": "local",
+  "region": "시·군별",
+  "type": "보조",
+  "fields": [
+   "crop"
+  ],
+  "stages": [
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": {
+   "min": 65,
+   "max": 120
+  },
+  "target": "만 65세 이상 고령 과수 농가 (시·군 거주, 소규모 우대)",
+  "content": "겨울철 과수 전정(가지치기) 인력 지원 또는 작업비 보조. 시·군마다 운영 여부·조건이 다름.",
+  "limit": "농가당 일정 면적까지 작업비 50~100% 보조",
+  "period": "매년 11~12월 신청, 1~2월 작업",
+  "deadline": "2026-12-05",
+  "always": false,
+  "apply": "시·군 농업기술센터 또는 읍·면사무소",
+  "link": "https://www.nongsaro.go.kr",
+  "basis": "지자체 공고 예시",
+  "docs": [
+   "신청서",
+   "농업경영체 등록확인서",
+   "과수원 필지 정보"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p22",
+  "name": "농업재해 피해 복구비 · 재해대책경영자금",
+  "agency": "농림축산식품부 · 시·군",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조·융자",
+  "fields": [
+   "risk"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "target": "자연재해로 농작물·시설·가축 피해를 입어 피해 신고·조사를 거친 농가",
+  "content": "농약대·대파대·시설 복구비 보조, 생계비 지원, 재해대책경영자금 저리 융자. 재해 발생 후 10일 내 피해 신고가 출발점.",
+  "limit": "피해율·항목별 복구 단가 적용 · 경영자금 연 1.8% 1년(연장 가능)",
+  "period": "재해 발생 시 수시 (읍·면 피해 신고 → 시·군 공고)",
+  "deadline": null,
+  "always": true,
+  "apply": "읍·면·동 주민센터 피해 신고 → 시·군 농정부서",
+  "link": "https://www.mafra.go.kr",
+  "basis": "농어업재해대책법 시행 기준",
+  "docs": [
+   "피해 신고서(읍·면)",
+   "농업경영체 등록확인서",
+   "피해 사진·현장 확인"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p23",
+  "name": "농업인 국민연금·건강보험료 지원",
+  "agency": "농림축산식품부 · 국민연금공단 · 건강보험공단",
+  "agencyType": "national",
+  "region": "전국",
+  "type": "보조",
+  "fields": [
+   "income"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "target": "농업경영체 등록 농업인으로 지역가입자(연금) · 농어촌 거주 지역가입자(건보)",
+  "content": "국민연금 보험료의 50%(월 상한 있음)와 건강보험료 일부(농어촌 22% + 농업인 28%)를 지원.",
+  "limit": "연금 보험료 50% (월 상한) · 건강보험료 최대 50%",
+  "period": "연중 신청 (한 번 신청하면 자격 유지 시 계속)",
+  "deadline": null,
+  "always": true,
+  "apply": "지역농협 또는 국민연금공단·건강보험공단 지사",
+  "link": "https://www.mafra.go.kr",
+  "basis": "2026년 지원 기준",
+  "docs": [
+   "농업경영체 등록확인서",
+   "농업인 확인서(농협)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "p24",
+  "name": "농산물종합가공센터 이용 · 소규모 창업 지원",
+  "agency": "시·군 농업기술센터 농산물종합가공센터",
+  "agencyType": "local",
+  "region": "시·군별",
+  "type": "교육·시설이용",
+  "fields": [
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "target": "농산물 가공 창업을 준비하거나 소량 시험 생산이 필요한 농가",
+  "content": "HACCP 수준의 공용 가공 설비(분말·즙·잼·건조 등)를 저렴하게 이용하고 상품화·식품위생 교육, 시제품 개발 지원.",
+  "limit": "설비 이용료 시간당 소액 · 교육 무료",
+  "period": "연중 (이용 교육 이수 후 예약)",
+  "deadline": null,
+  "always": true,
+  "apply": "시·군 농업기술센터 가공센터",
+  "link": "https://www.nongsaro.go.kr",
+  "basis": "지자체 운영 안내 예시",
+  "docs": [
+   "농업경영체 등록확인서",
+   "가공센터 이용자 교육 이수",
+   "식품 제조·가공업 신고(판매 시)"
+  ],
+  "notices": []
+ },
+ {
+  "id": "n_5c8f99e68c",
+  "name": "보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호)",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호) 김세현 축산환경자원과 2026.11.23 1772 보조사료로 사용가능한 물질 등 추가등록 공고합니다. 보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호).hwpx 791 / 3C915960-B21D-F18B-5B73-5FF8B6ADECD8.hwpx (파일 용량 : 227 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-23",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582353/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_ea169fe12d",
+  "name": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고 박다움 푸드테크정책과 2026.11.13 8320 농림축산식품부 공고 제2026-583호 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고 농림축산식품부는 국산 농산물 활용 확대, 농업·농촌 발전 등에 기여할 수 있는 상생 협력모델을 발굴·확산하기 위하여 「모두의 상생 프로젝트」 지원대상자를 다음과 같이 모집합니다. 2026년 11월 13일 농림축산식품부장관 ★(",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-13",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582272/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_696f5ee228",
+  "name": "2027년 농업농촌 현장애로 단기해결 기술개발사업(지역주도 문제해결) 공모",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농업농촌 현장애로 단기해결 기술개발사업(지역주도 문제해결) 공모 임재영 과학기술정책과 2026.11.02 7080 2027년 농업농촌 현장애로 단기해결 기술개발사업(R&D)의 지역주도 문제해결사업 공모 계획을 붙임과 같이 알려드립니다. 현장애로 단기해결 지역주도 문제해결 추진계획_공고(2026-567호).hwpx 791 / F8266142-1C29-33F2-56F3-0161BDF02B51.hwpx (파일 용량 : 2",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-02",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582118/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_5e4e03266e",
+  "name": "2027년 농식품 소비정보 분석사업 보조사업자 선정 공모 재공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농식품 소비정보 분석사업 보조사업자 선정 공모 재공고 이유리 식생활소비정책과 2026.10.14 6149 [농림축산식품부 공고 제2026-536호] 2027년 '농식품 소비정보 분석사업' 수행기관(보조사업자) 공모(재공고) 공고문을 게시합니다. * 공모기간 : '26.10.14(수) ~ '26.10.21(수) 18:00까지 2027년 농식품 소비정보 분석사업 보조사업자 선정 공모 공고문(재공고).hwpx 791 / ",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-10-14",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/579438/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_ae42c7338a",
+  "name": "27년 농어촌 기본소득 시범사업 공모 계획 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [
+   "income"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "'27년 농어촌 기본소득 시범사업 공모 계획 공고 현선경 농촌소득정책과 2026.10.08 9901 '27년 농어촌 기본소득 시범사업 공모계획을 붙임과 같이 공고합니다. 끝. '27년 농어촌 기본소득 시범사업 공모 계획 공고.hwpx 791 / 2EE3748A-A941-1B95-51C9-D65690A484BD.hwpx (파일 용량 : 122 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-10-08",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/579387/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_9c1e85d974",
+  "name": "2027년 원예농산물 시설장비 지원사업 대상자 공모",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "공모",
+  "fields": [
+   "facility",
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 원예농산물 시설장비 지원사업 대상자를 아래와 같이 공모하오니 많은 관심바랍니다. ○ 사업개요 1. 사 업 명 : 2027년 원예농산물 시설·장비 지원사업 2. 사업대상 : 영농조합법인, 농업회사법인, 농협협동조합, 조합공동사업법인, 김치가공업체, 지자체(공공·학교급식지원센터 운영) - 원예농산물 취급액(전년 또는 전전년)이 연간 5억원 이상인 법인 3. 지원내용 : 산지저온시설 및 저온수송차량, 선별장 신규 설치 및",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-10-26",
+  "deadline": "2026-11-02",
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2500/view/9835777",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_7eb3ffec1d",
+  "name": "2026년 농업인 안전실천 역량강화교육(2기) 신청 안내",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "교육",
+  "fields": [
+   "risk",
+   "edu",
+   "retire"
+  ],
+  "stages": [
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "❍ 교육기간 : 2026. 11. 23.( 월 ) / 14:00 ~ 16:00 ❍ 계획인원 : 50 명 ( 교육수요에 따라 변경 가능 ) ❍ 교육대상 : 농업인 및 여성 · 고령 농업인 등 ❍ 교육장소 : 농업인평생학습센터 대강당 ❍ 교육내용 - 농작업 재해 현황 , 근골격계질환 , 넘어짐 · 추락사고 예방 교육 - 개인보호구 착용 및 올바른 사용법 등 참여형 실습 교육",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-11-13",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9836364",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_2a974d74a7",
+  "name": "2026년 농기계 현장이용 및 안전교육(3기) 신청 안내",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "교육",
+  "fields": [
+   "crop",
+   "risk",
+   "edu"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "❍ 교육일시 : 2026. 11. 24.( 화 ) 14:00~17:00 ❍ 계획인원 : 30 명 ( 교육수요에 따라 변경 가능 ) ❍ 교육대상 : 농기계임대사업소 이용 농업인 및 여성 농업인 ❍ 교육장소 : 농업인평생학습센터 대강당 ( 개정면 운회길 30) ❍ 교육내용 - 이론 · 실습 교육 운영으로 농업인의 안전관리 역량 강화 - 운전 · 조작이 쉬운 중대형 농업기계 실습 ❍ 신청서 접수 방법 - 농촌지원과 농기계지원계 혹은",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-11-13",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9836361",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_2dbade85b9",
+  "name": "2026년도 발달장애인 대상 귀농귀촌 교육 신청 공고",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026 년 발달장애인 대상 귀농귀촌 교육 신청에 대하여 아래와 같이 공고합니다. 1. 교 육 명 : 2026 년 발달장애인 귀농귀촌 교육 ‘ 초록마을 농부되기 ’ 2. 교육대상 : 귀농 · 귀촌 및 농업활동에 관심 있는 발달장애인 3. 교육인원 : 12 명 ( 보호자 미포함, 보호자는 반드시 동행해야 하며 1 명당 장애인 3 명까지 신청 가능 ) 4. 신청기간 : 2026. 10. 27.( 화 ) ~ 11. 1.( 일 ) 까",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-10-27",
+  "deadline": "2026-11-01",
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9835840",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_17b3806a35",
+  "name": "2027년 모두의 상생 프로젝트 지원대상자 모집 공고",
+  "agency": "완주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "완주군",
+  "type": "보조",
+  "fields": [
+   "fund",
+   "market"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "제목 2027년 모두의 상생 프로젝트 지원대상자 모집 공고 작성자 사업소 등록일 2026-11-20 연락처 063-290-2688 첨부파일 ★(공고) 모두의상생프로젝트(농업과 기업간 연계강화사업).hwpx(129KB) (129KB / 다운로드:131회 ) 미리보기 ★(별첨) 모두의상생프로젝트(농업과 기업간 연계강화사업) 시행지침 및 서식.hwpx(178KB) (178KB / 다운로드:136회 ) 미리보기 2027년 모두의 상생",
+  "limit": "",
+  "apply": "완주군 농업기술센터",
+  "period": "게시 2026-11-20",
+  "deadline": "2026-12-10",
+  "always": false,
+  "link": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1f68ea0bf227b&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_b2f1b79652",
+  "name": "2027년 토양개량제 지원사업 추가·변경 신청 접수 알림",
+  "agency": "완주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "완주군",
+  "type": "보조",
+  "fields": [
+   "land",
+   "crop"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "제목 2027년 토양개량제 지원사업 추가·변경 신청 접수 알림 작성자 사업소 등록일 2026-11-09 연락처 063-290-3333 2027년 토양개량제 지원사업 추가·변경 신청 기간을 아래와 같이 알려드립니다. 가. 신청기간 : 2026. 11. 18.(수)까지 나. 주요내용 : 2027년도에 공급 예정인 읍면( 삼례읍, 고산면, 비봉면, 동상면 ) 농지 대상으로 추가 ·변경 신청 다. 신청대상 : 농업경영정보를 등록한 농",
+  "limit": "",
+  "apply": "완주군 농업기술센터",
+  "period": "게시 2026-11-09",
+  "deadline": "2026-11-18",
+  "always": false,
+  "link": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1bf83ea984e06&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_a27e2ce1b7",
+  "name": "2026년 시설원예 미세버블 양액 살균 기술시범 사업 신청 안내(최종)",
+  "agency": "완주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "완주군",
+  "type": "공고",
+  "fields": [
+   "facility",
+   "crop"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "제목 2026년 시설원예 미세버블 양액 살균 기술시범 사업 신청 안내(최종) 작성자 사업소 등록일 2026-09-17 연락처 063-290-3324 첨부파일 2026년 시설원예 미세버블 양액 살균 기술 시범사업 안내.hwpx(2,310KB) (2,310KB / 다운로드:98회 ) 미리보기 2026년 시설원예 미세버를 양액 살균 기술시범 사업 신청을 붙임과 같이 안내드리오니 붙임을 참고하여 신청하여 주시기 바랍니다. 1. 사 업",
+  "limit": "",
+  "apply": "완주군 농업기술센터",
+  "period": "게시 2026-09-17",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a6029dcd686101a0ae79b2204d8a&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_fc22839c2c",
+  "name": "'26년산 벼 보급종 일반·개별 신청 계획 알...",
+  "agency": "무주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "무주군",
+  "type": "공고",
+  "fields": [
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "공지사항 [농업기술] '26년산 벼 보급종 일반·개별 신청 계획 알림 조회수 : 262 작성자 : 기술연구과 작성일 : 2026-11-23 문의처 : 063-320-2858 첨부파일 '26년산 벼 보급종 일반·개별 신청 공급 계획.pdf 미리보기 본 공공저작물은 공공누리 \"출처표시\" 조건에 따라 이용할 수 있습니다. 본 공공저작물은 공공누리 \"출처표시+상업적이용금지\" 조건에 따라 이용할 수 있습니다. 본 공공저작물은 공공누리 ",
+  "limit": "",
+  "apply": "무주군 농업기술센터",
+  "period": "게시 2026-11-23",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.muju.go.kr/planweb/board/view.9is?dataUid=4028a6d2a1f14cc401a20832a85059da&page=1&contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a&searchType=&keyword=&categoryUid1=&categoryUid2=&categoryUid3=",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_fcd1632952",
+  "name": "2026년 농산물 가공교육(2차) 교육생 모집 안내",
+  "agency": "장수군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "장수군",
+  "type": "교육",
+  "fields": [
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 농산물 가공교육(2차) 교육생 모집 안내 작성부서 농촌지원과 조회수 163 작성자 농촌지원과 담당자 전화번호 063-350-2832 등록일 2026.11.12 첨부파일(1) 농산물 가공교육(2차) 추진계획.pdf (52 kb) 장수군농업기술센터에서는 지역 농산물을 활용한 가공기술 습득 및 농업인의 가공 역량 강화를 위해 「2026년 농산물 가공교육(2차)」 교육생을 다음과 같이 모집하오니 관심 있는 군민 여러분의 많",
+  "limit": "",
+  "apply": "장수군 농업기술센터",
+  "period": "게시 2026-11-10",
+  "deadline": "2026-11-20",
+  "always": false,
+  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580139",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_c44c63b847",
+  "name": "2027년 장수군 농군사관학교 교육생 모집 공고",
+  "agency": "장수군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "장수군",
+  "type": "교육",
+  "fields": [
+   "facility",
+   "edu"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "모두가 누리는 행복 · 내일이 더 기대되는 장수 실현에 필요한 전문농업인 양성을 위한 「 2027 년 장수군 농군사관학교 」 교육생을 다 음과 같이 모집하오니 , 실과 및 읍면에서는 관심있는 대상은 신청하여 주시기 바랍니다. 1. 모집개요 ○ 모집기간 : 2026. 11 . 2.( 월 ) ~ 11. 27.( 금 ) ○ 모집과정 : 3 과정 ( 스마트팜 토마토 중급 · 심화 , 장수사과 마이스터 양성 ) ○ 모집인원 : 120 ",
+  "limit": "",
+  "apply": "장수군 농업기술센터",
+  "period": "게시 2026-11-02",
+  "deadline": "2026-11-27",
+  "always": false,
+  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=579927",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_cdb32af50f",
+  "name": "2026년 농업인 가공창업 기술교육 「식품 마케팅」 교육생 모집",
+  "agency": "임실군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "임실군",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 농업인 가공창업 기술교육 「식품 마케팅」 교육생 모집 작성자 : 농업기술센터 작성일 : 2026.11.23 조회수 : 1371 <2026년 농업인 가공창업 기술교육(심화)「식품 마케팅」교육생 모집> 1. 교육일시: 2026. 12. 1.(화) 12. 2.(수) / 총 2회(4h X 2회), 8시간 교육 2. 교육장소: 농산물가공센터 (성수면 춘향로 2413) 3. 교육인원: 30명(가공센터 이용 농업인, 가공창업 기",
+  "limit": "",
+  "apply": "임실군 농업기술센터",
+  "period": "게시 2026-11-23",
+  "deadline": "2026-11-27",
+  "always": false,
+  "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=154080",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_3f94748da9",
+  "name": "청년농업인 생성형 ai활용 농산물 마케팅 교육생 모집",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "청년농업인 생성형 ai활용 농산물 마케팅 교육생 모집 작성자 : 농업기술센터 작성일 : 2026.11.09 조회수 : 570 신청기간 2026-11-09 ~ 2026-11-20 담당자번호 0635608834 고창군 청년농업인의 디지털 마케팅 역량 강화와 생성형 AI를 활용한 농산물 홍보 및 온라인 판로 확대를 위해 「청년농업인 생성형 AI활용 농산물 마케팅」교육을 다음과 같이 진행하고자 합니다. 1. 교육기간: 2026. 12",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-11-09",
+  "deadline": "2026-11-20",
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=837813",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_1784f2a5ae",
+  "name": "2026년 고창농촌개발대학 2차특강 교육안내",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "교육",
+  "fields": [
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 고창농촌개발대학 2차특강 교육안내 작성자 : 농업기술센터 작성일 : 2026.10.12 조회수 : 716 담당자번호 0635608822 고창농촌개발대학 2차특강",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-10-12",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=835743",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_758640dc0c",
+  "name": "2026년 하반기 도시민 귀농체험학교 모집",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "pre",
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 하반기 도시민 귀농체험학교 모집 작성자 : 농업기술센터 작성일 : 2026.10.12 조회수 : 595 신청기간 2026-10-12 ~ 2026-11-04 담당자번호 063-560-8826 귀농귀촌을 희망하는 도시민에게 고창군을 소개하고 농업·농촌을 미리 체험할 수 있도록 지원하는 2026년 하반기 도시민 귀농체험학교를 진행할 예정이오니, 아래 내용을 확인하시어 기간 내 신청해 주시기 바랍니다. 1. 교 육 명: 2",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-10-12",
+  "deadline": "2026-11-04",
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=835721",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_4191224e70",
+  "name": "농촌창업 경진대회 참여자 모집 공고문",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "모집",
+  "fields": [
+   "settle",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "농촌창업 경진대회 참여자 모집 공고문 작성자 : 농업기술센터 작성일 : 2026.11.25 조회수 : 318 제목 농촌창업 경진대회 참여자 모집 공고문 작성자 농업기술센터 □ 사업명 : 2027년 농촌창업 경진대회 □ 사업목적 ○ 농촌의 다양한 유·무형 자원을 이용하여 경제적 가치를 창출하거나, 부가가치를 높이는 우수한 사업 모델을 발굴․시상하여 농촌창업 활성화 분위기 확산 및 관심 제고 □ 모집기간 : '26. 11. 13.",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-11-25",
+  "deadline": "2026-12-10",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372232",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_72f0a3a354",
+  "name": "2026 하반기 소규모 가공창업장 판촉지원(홍보물) 대상자 모집",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026 하반기 소규모 가공창업장 판촉지원(홍보물) 대상자 모집 작성자 : 농업기술센터 작성일 : 2026.11.04 조회수 : 705 제목 2026 하반기 소규모 가공창업장 판촉지원(홍보물) 대상자 모집 작성자 농업기술센터 2026 하반기 소규모 가공창업장 판촉지원(홍보물) 대상자를 모집합니다 첨부파일 바로보기 2026하반기소규모가공창업장판촉지원계획(홍보물).hwpx(60 kb)",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-11-04",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=371525",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_d59ba05250",
+  "name": "소규모 가공창업장 판촉 지원사업(상세페이지 제작지원) 대상자 모집 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "소규모 가공창업장 판촉 지원사업(상세페이지 제작지원) 대상자 모집 공고 작성자 : 농업기술센터 작성일 : 2026.09.17 조회수 : 899 제목 소규모 가공창업장 판촉 지원사업(상세페이지 제작지원) 대상자 모집 공고 작성자 농업기술센터 소규모 가공창업장 판촉 지원사업(상세페이지 제작지원) 대상자를 모집합니다. 첨부파일 바로보기 소규모가공창업장판촉지원계획(상세페이지).hwpx(62 kb)",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-09-17",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=368796",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_487e28b345",
+  "name": "2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(홍보물)",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(홍보물) 작성자 : 농업기술센터 작성일 : 2026.05.27 조회수 : 1932 제목 2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(홍보물) 작성자 농업기술센터 2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(홍보물) 첨부파일 바로보기 소규모가공창업장판촉지원계획(홍보물)_최종.hwpx(59 kb)",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-05-27",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=363630",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_5a6809a383",
+  "name": "전북농업기술원 우수 여왕벌 보급 수요조사 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "수요조사",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "전북농업기술원 우수 여왕벌 보급 수요조사 공고 작성자 : 농업기술센터 작성일 : 2026.05.26 조회수 : 1615 제목 전북농업기술원 우수 여왕벌 보급 수요조사 공고 작성자 농업기술센터 전북농업기술원 우수 여왕벌 보급 수요조사를 붙임과 같이 실시합니다. 담당자 연락처: 063-580-3846 첨부파일 바로보기 2026년전북특별자치도농업기술원우수여왕벌보급수요조사.hwpx(78 kb)",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-05-26",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=363572",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_ccc66d29e3",
+  "name": "부안군 체재형가족실습농장 입주 모집 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "모집",
+  "fields": [
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "부안군 체재형가족실습농장 입주 모집 공고 작성자 : 농업기술센터 작성일 : 2026.05.19 조회수 : 1608 제목 부안군 체재형가족실습농장 입주 모집 공고 작성자 농업기술센터 부안군 체재형 가족실습농장 입주 모집을 붙임과 같이 공고합니다. 문의 전화 : 063-580-3830 첨부파일 바로보기 2026년부안군체재형가족실습농장입주모집공고.hwpx(82 kb)",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-05-19",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=363335",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_ea0a3192fd",
+  "name": "2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(오프라인 행사지원)-변경",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(오프라인 행사지원)-변경 작성자 : 농업기술센터 작성일 : 2026.04.13 조회수 : 2465 제목 2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(오프라인 행사지원)-변경 작성자 농업기술센터 2026년 소규모 가공창업장 판촉지원 사업 대상자 모집 공고(오프라인 행사지원)-변경 첨부파일 바로보기 소규모가공창업장판촉지원계획(오프라인행사지원)-변경.hwp",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-04-13",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=361853",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_752f363375",
+  "name": "제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고 작성자 : 농업기술센터 작성일 : 2026.11.19 조회수 : 379 제목 제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고 작성자 농업기술센터 부안군 농업기술센터 농촌지원과 공고 제2026-17호 청년농업인 R&D 기술창업 통합관리 지원사업 제3차 모집공고 공공연구기관의 농업 R&D 기술성과를 청년농업인의 창업 자원으로 활용하여 연구성과 기반의 기술창업",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-11-19",
+  "deadline": "2026-11-27",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372046",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_0d9655f4dd",
+  "name": "(재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "보조",
+  "fields": [
+   "settle"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "(재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집 작성자 : 농업기술센터 작성일 : 2026.10.27 조회수 : 558 제목 (재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집 작성자 농업기술센터 부안군 농업기술센터 농촌지원과 공고 제2026-15호 청년농업인 R&D 기술창업 통합관리 지원사업 모집(재공고) 공공연구기관의 농업 R&D 기술성과를 청년농업인의 창업 자원으로 활용하여 연구성과",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-10-27",
+  "deadline": "2026-11-11",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=371110",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_eead3b04e9",
+  "name": "2027년 청년 농산업 아이디어 사업 공모 추천대상자 선발 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "공모",
+  "fields": [
+   "settle"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 청년 농산업 아이디어 사업 공모 추천대상자 선발 공고 작성자 : 농업기술센터 작성일 : 2026.06.12 조회수 : 745 제목 2027년 청년 농산업 아이디어 사업 공모 추천대상자 선발 공고 작성자 농업기술센터 부안군농업기술센터 농촌지원과 공고 제2026-11호 2027년 청년 농산업 아이디어 사업 공모 추천대상자 선발 공고 2027년 청년 농산업 아이디어 사업 공모 추천대상자 선발을 아래와 같이 공고하오니, 공",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-06-12",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=364552",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_23ef9244d3",
+  "name": "2026년 하반기 생활과학기술교육 및 지역농산물 가공교육 교육생모집 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "교육",
+  "fields": [
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 하반기 생활과학기술교육 및 지역농산물 가공교육 교육생모집 공고 작성자 : 농업기술센터 작성일 : 2026.06.01 조회수 : 778 제목 2026년 하반기 생활과학기술교육 및 지역농산물 가공교육 교육생모집 공고 작성자 농업기술센터 부안군 공고 제2026-1004호 **2026년 생활과학기술교육 및 지역농산물 가공교육생 모집 공고** o 모집기간 및 신청접수 : 2026. 6. 11(목) ~ 12(금) 10시~17시",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-06-01",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=363805",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_b8bdc9ba15",
+  "name": "제주농업 AX도우미 육성 과정 대상자 모집 공고",
+  "agency": "제주특별자치도 농업기술원",
+  "agencyType": "regional",
+  "region": "제주",
+  "sigungu": null,
+  "type": "교육",
+  "fields": [
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "제주농업 AX도우미 육성 과정 대상자 모집 공고 작성자 농업디지털센터 작성일 2026-10-01 17:30:45 조회수 516 담당부서 농업디지털센터 연락처 064-760-7252",
+  "limit": "",
+  "apply": "제주특별자치도 농업기술원",
+  "period": "게시 2026-10-01",
+  "deadline": null,
+  "always": false,
+  "link": "http://agri.jeju.go.kr/agri/notice/job/2023.htm?act=view&seq=62064",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_c018a76605",
+  "name": "2026년 농업기술보급 시범사업 6차 신청 공고",
+  "agency": "제주특별자치도 농업기술원",
+  "agencyType": "regional",
+  "region": "제주",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "market"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 농업기술보급 시범사업 6차 신청 공고 작성자 기술지원조정과 작성일 2026-09-18 09:14:05 조회수 458 담당부서 기술지원조정과 연락처 064-760-7532",
+  "limit": "",
+  "apply": "제주특별자치도 농업기술원",
+  "period": "게시 2026-09-18",
+  "deadline": null,
+  "always": false,
+  "link": "http://agri.jeju.go.kr/agri/notice/job/2023.htm?act=view&seq=62002",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-01"
+ }
+];

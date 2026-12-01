@@ -1,0 +1,13 @@
+# Windows / Google Drive
+desktop.ini
+Thumbs.db
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local preview
+preview_tmp.html

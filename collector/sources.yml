@@ -1,0 +1,293 @@
+# 수집할 게시판 목록. 항목 설명은 README "게시판 추가하기" 참조.
+# 2026-12-01 조사 기준. 게시판 개편으로 선택자가 바뀌면 collector/probe.py 로 구조를 다시 확인하세요.
+sources:
+  # ---------------- 중앙 ----------------
+  - id: mafra_notice
+    name: 농림축산식품부 공지·공고
+    agency: 농림축산식품부
+    region: 전국
+    agencyType: national
+    type: rss
+    rss: https://www.mafra.go.kr/bbs/home/791/rssList.do?row=50
+    url: https://www.mafra.go.kr/bbs/home/791/artclList.do
+    body: "._contentBuilder .view, .artclView"
+
+  # ---------------- 전북 시·군 농업기술센터 ----------------
+  - id: gunsan_atc_support
+    name: 군산시 농업기술센터 지원사업
+    agency: 군산시 농업기술센터
+    region: 전북
+    sigungu: 군산시
+    type: html
+    url: https://www.gunsan.go.kr/farm/m2500/list
+    row: "table tbody tr"
+    title: "td.subject a, td.title a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".bbsview-con, .bbstxt"
+
+  - id: gunsan_atc
+    name: 군산시 농업기술센터 공지사항
+    agency: 군산시 농업기술센터
+    region: 전북
+    sigungu: 군산시
+    type: html
+    url: https://www.gunsan.go.kr/farm/m2435/list
+    row: "table tbody tr"
+    title: "td.subject a, td.title a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".bbsview-con, .bbstxt"
+
+  - id: iksan_atc
+    name: 익산시 농업기술센터 공지사항
+    agency: 익산시 농업기술센터
+    region: 전북
+    sigungu: 익산시
+    type: html
+    url: https://www.iksan.go.kr/farm/board/post/list.do?boardUid=ff80808197387a4f01975cc17fc010e3&menuUid=ff80808197387a4f019753b876160bf6
+    row: "table tbody tr"
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".view_table, .view_con"
+
+  - id: jeongeup_atc
+    name: 정읍시 농업기술센터 공지사항
+    agency: 정읍시 농업기술센터
+    region: 전북
+    sigungu: 정읍시
+    type: html
+    url: https://www.jeongeup.go.kr/agri/board/list.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok
+    row: "table tbody tr"
+    title: "td.subject a, td.title a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  - id: namwon_atc
+    name: 남원시 농업기술센터 공지사항
+    agency: 남원시 농업기술센터
+    region: 전북
+    sigungu: 남원시
+    type: html
+    url: https://www.namwon.go.kr/depart/board/post/list.do?boardUid=ff8080818f13ecb7018f145ebedb0078&menuUid=ff8080818ec227cc018eca9580180083
+    row: "table tbody tr"
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".view_table, .view_con"
+
+  - id: gimje_atc
+    name: 김제시 농업기술센터 공지사항
+    agency: 김제시 농업기술센터
+    region: 전북
+    sigungu: 김제시
+    type: html
+    url: https://www.gimje.go.kr/agro/board/list.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&paging=ok
+    row: "li:has(> a[href*='view.'])"
+    title: "a"
+    summary: "span.txt"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  - id: wanju_atc
+    name: 완주군 농업기술센터 공지사항
+    agency: 완주군 농업기술센터
+    region: 전북
+    sigungu: 완주군
+    type: html
+    url: https://www.wanju.go.kr/planweb/board/list.9is?contentUid=ff808081898ba9ba0189f1c964a2014d&boardUid=ff8080818a49961a018ab011af3543bc&categoryUid1=ff8080818bc7fa7c018bd69c596z9021
+    row: "table tbody tr"
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".view-group .view-con, .view-con, .view-contents, .view-group"
+
+  - id: muju_atc
+    name: 무주군 공지사항 (농업기술)
+    agency: 무주군 농업기술센터
+    region: 전북
+    sigungu: 무주군
+    type: html
+    url: https://www.muju.go.kr/planweb/board/list.9is?contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a
+    row: "table tbody tr:has(strong.cate)"
+    row_must: '\[농업기술\]'
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".view-group .view-con, .view-con, .view-contents, .view-group"
+
+  - id: jangsu_atc
+    name: 장수군 농업기술센터 공지사항
+    agency: 장수군 농업기술센터
+    region: 전북
+    sigungu: 장수군
+    type: html
+    url: https://www.jangsu.go.kr/farming/board/list.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok
+    row: "div.rightCon:has(> a[href*='view.'])"
+    title: "a"
+    summary: "p.txt"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  - id: imsil_atc
+    name: 임실군 농업기술센터 공지사항
+    agency: 임실군 농업기술센터
+    region: 전북
+    sigungu: 임실군
+    type: html
+    url: https://www.imsil.go.kr/agri/board/list.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&paging=ok
+    row: "table tbody tr"
+    title: "td.subject a, td.title a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  - id: sunchang_atc
+    name: 순창군 농업기술센터 공지사항
+    agency: 순창군 농업기술센터
+    region: 전북
+    sigungu: 순창군
+    type: html
+    url: https://www.sunchang.go.kr/farm/board/post/list.do?boardUid=ff8080819a2f0e3b019a6c0c17ba1fd9&menuUid=ff8080819a2f0e3b019a3807a0b80650&codeUids=ff8080819c303f7a019c50cd28b73cdd
+    row: "table tbody tr"
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".view_table, .view_con"
+
+  - id: gochang_atc
+    name: 고창군 농업기술센터 공지사항
+    agency: 고창군 농업기술센터
+    region: 전북
+    sigungu: 고창군
+    type: html
+    url: https://www.gochang.go.kr/farm/board/list.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&paging=ok
+    row: "li:has(> a[href*='view.'])"
+    title: "a"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  - id: buan_atc
+    name: 부안군 농업기술센터 공지사항
+    agency: 부안군 농업기술센터
+    region: 전북
+    sigungu: 부안군
+    type: html
+    url: https://www.buan.go.kr/jbares/board/list.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok
+    row: "table tbody tr"
+    title: "td.subject a, td.title a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    body: ".bbs_view, .bbs_con, td.bbs_content, .bbs_content"
+
+  # 봇 차단(403). 브라우저 UA로도 안 되면 비활성 유지
+  - id: jinan_atc
+    name: 진안군 농업기술센터 공지사항
+    agency: 진안군 농업기술센터
+    region: 전북
+    sigungu: 진안군
+    type: html
+    url: https://www.jinan.go.kr/agro/index.jinan
+    row: "table tbody tr"
+    title: "td.subject a, td a"
+    date: "td.date"
+    link_mode: relative
+    enabled: false
+
+  # 전주시는 농업기술센터 전용 게시판이 없고, 시 누리집 웹방화벽이 자동 수집 요청을 차단함(2026-12-01). 비활성.
+  - id: jeonju_notice
+    name: 전주시 고시·공고
+    agency: 전주시
+    region: 전북
+    sigungu: 전주시
+    type: html
+    url: https://www.jeonju.go.kr/planweb/board/list.9is?contentUid=ff8080818990c349018b041a879f395a&boardUid=9be517a7914528ce01930aa3ddc26cf0
+    row: "table tbody tr"
+    title: "td.title a, td.subject a, td a"
+    date: "td.date, td[data-cell-header=\"작성일\"], td[data-cell-header=\"등록일\"]"
+    link_mode: relative
+    enabled: false
+
+  # ---------------- 제주 (agri.jeju.go.kr 계열은 ?act=rss 로 RSS 제공) ----------------
+  - id: jeju_agri_notice
+    name: 제주특별자치도 농업기술원 공지사항
+    agency: 제주특별자치도 농업기술원
+    region: 제주
+    agencyType: regional
+    type: rss
+    rss: https://agri.jeju.go.kr/agri/notice/notice.htm?act=rss
+    url: https://agri.jeju.go.kr/agri/notice/notice.htm
+
+  - id: jeju_agri_gonggo
+    name: 제주특별자치도 농업기술원 공고
+    agency: 제주특별자치도 농업기술원
+    region: 제주
+    agencyType: regional
+    type: rss
+    rss: https://agri.jeju.go.kr/agri/notice/job/2023.htm?act=rss
+    url: https://agri.jeju.go.kr/agri/notice/job/2023.htm
+
+  - id: jeju_atc_jeju
+    name: 제주농업기술센터 공지사항
+    agency: 제주농업기술센터
+    region: 제주
+    sigungu: 제주시
+    type: rss
+    rss: https://agri.jeju.go.kr/jeju/notice/notice.htm?act=rss
+    url: https://agri.jeju.go.kr/jeju/notice/notice.htm
+
+  - id: jeju_atc_seogwipo
+    name: 서귀포농업기술센터 공지사항
+    agency: 서귀포농업기술센터
+    region: 제주
+    sigungu: 서귀포시
+    type: rss
+    rss: https://agri.jeju.go.kr/seogwipo/notice/notice.htm?act=rss
+    url: https://agri.jeju.go.kr/seogwipo/notice/notice.htm
+
+  - id: jeju_atc_dongbu
+    name: 동부농업기술센터 공지사항 (구좌·조천·성산·표선·남원)
+    agency: 동부농업기술센터
+    region: 제주
+    sigungu: 제주 동부
+    type: rss
+    rss: https://agri.jeju.go.kr/dongbu/notice/notice.htm?act=rss
+    url: https://agri.jeju.go.kr/dongbu/notice/notice.htm
+
+  - id: jeju_atc_seobu
+    name: 서부농업기술센터 공지사항 (애월·한림·한경·대정·안덕)
+    agency: 서부농업기술센터
+    region: 제주
+    sigungu: 제주 서부
+    type: rss
+    rss: https://agri.jeju.go.kr/seobu/notice/notice.htm?act=rss
+    url: https://agri.jeju.go.kr/seobu/notice/notice.htm
+
+  # 도청 통합 새소식: 웹방화벽이 자동 수집을 차단(2026-12-01). 비활성
+  - id: jeju_do_news
+    name: 제주특별자치도 새소식
+    agency: 제주특별자치도
+    region: 제주
+    agencyType: regional
+    type: rss
+    rss: https://www.jeju.go.kr/news/news/news.htm?act=rss
+    url: https://www.jeju.go.kr/news/news/news.htm
+    title_must: [농업, 농가, 농촌, 귀농, 영농, 축산, 농지, 농기계, 비료, 직불, 스마트팜, 감귤, 월동채소, 농산물]
+    enabled: false
+
+  # 서귀포시 공지: 웹방화벽이 자동 수집을 차단(2026-12-01). 비활성
+  - id: seogwipo_city_notice
+    name: 서귀포시 공지사항
+    agency: 서귀포시
+    region: 제주
+    sigungu: 서귀포시
+    type: html
+    url: https://www.seogwipo.go.kr/info/news/notice.htm
+    row: "table tbody tr"
+    title: "td a"
+    date: "td:nth-child(5)"
+    link_mode: relative
+    title_must: [농업, 농가, 농촌, 귀농, 영농, 축산, 농지, 농기계, 비료, 직불, 스마트팜, 감귤, 월동채소, 농산물]
+    enabled: false
