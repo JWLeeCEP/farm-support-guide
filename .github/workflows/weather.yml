@@ -27,6 +27,10 @@ jobs:
           python-version: "3.12"
       - name: 기상청 관측값 → data/obs.js
         run: python collector/weather.py
+      - name: 읍면 예측 파일 가져오기 (fc-data 브랜치 → data/fc/)
+        run: |
+          mkdir -p data/fc
+          if git fetch --depth 1 origin fc-data 2>/dev/null; then git archive origin/fc-data | tar -x -C data/fc; echo "$(ls data/fc | wc -l)개 파일"; else echo "fc-data 브랜치 없음"; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

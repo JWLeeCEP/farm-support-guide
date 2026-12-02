@@ -132,6 +132,9 @@ section.block+section.block{border-top:1px solid var(--line-2)}
 .chart .h h3{font-size:14.5px}
 .chart .h .u{color:var(--muted);font-size:12.5px}
 .chart .h .legend{margin-left:auto;display:flex;gap:12px;font-size:12.5px;color:var(--muted)}
+.chart .h .seg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.chart .h .seg button{font:inherit;font-size:12px;line-height:1;padding:5px 10px;border:0;background:none;color:var(--muted);cursor:pointer}
+.chart .h .seg button.on{background:var(--fg);color:var(--paper)}
 .chart .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--temp);vertical-align:middle;margin-right:5px}
 .chart .legend i.bar{height:10px;width:10px;border:0;background:var(--rain);border-radius:2px}
 .chart .sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
@@ -258,6 +261,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   var OBS = window.OBS || null;          // 기상청 ASOS 관측 (collector/weather.py)
   var SUPPLEMENT = true;                 // 플랫폼 예측에 없는 강수·바람을 Open-Meteo(국제 수치모델)로 보조. false 면 끔
   var CHART_HOURS = 72;                  // 시간별 그래프 길이 (표는 전체)
+  var PPFD_PER_W = 2.06;                 // 전천 일사 W/m² → PPFD µmol/m²·s. PAR 비율 약 45% × 4.57 µmol/J (맑은 날 기준 근사값)
+  // 플랫폼의 일사량은 '1시간 누적 Wh/m²' 인데, 1시간 누적 Wh/m² 는 그 시간의 평균 W/m² 와 숫자가 같습니다.
+  var ppfd = function(w){ return w==null? null : w*PPFD_PER_W; };                 // W/m² → µmol/m²·s
+  var dli  = function(sumWh){ return sumWh==null? null : sumWh*PPFD_PER_W*3600/1e6; }; // 하루 Wh/m² 합 → DLI mol/m²·일
+  var MJ   = function(sumWh){ return sumWh==null? null : sumWh/277.78; };             // Wh/m² 합 → MJ/m²
   var $ = function(s, el){ return (el||document).querySelector(s); };
   var $$ = function(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
   var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -434,7 +442,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     S.times.forEach(function(iso,i){ var d=iso.slice(0,10); if(!days[d]){ days[d]={date:d, idx:[]}; order.push(d); } days[d].idx.push(i); });
     return order.map(function(d){ var o=days[d]; var ta=o.idx.map(function(i){return S.ta[i];}), si=o.idx.map(function(i){return S.si[i];}), hm=o.idx.map(function(i){return S.hm[i];});
       var dayIdx=o.idx.filter(function(i){ return S.day[i]; }); var tcDay=dayIdx.length? avg(dayIdx.map(function(i){return S.tc[i];})) : avg(o.idx.map(function(i){return S.tc[i];}));
-      return {date:d, hours:o.idx.length, full:o.idx.length>=22, tmax:Math.max.apply(null,ta.filter(nn)), tmin:Math.min.apply(null,ta.filter(nn)), mj: sum(si)/277.78, hm:avg(hm), tc:tcDay, firstHour: kst(S.times[o.idx[0]]).h}; });
+      var siDay = si.filter(nn), peak = siDay.length? Math.max.apply(null, siDay) : null;
+      return {date:d, hours:o.idx.length, full:o.idx.length>=22, tmax:Math.max.apply(null,ta.filter(nn)), tmin:Math.min.apply(null,ta.filter(nn)), mj: MJ(sum(si)), dli: dli(sum(si)), peakW: peak, hm:avg(hm), tc:tcDay, firstHour: kst(S.times[o.idx[0]]).h}; });
   }
 
   /* ---- 농작업 주의 ---- */
@@ -455,8 +464,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     var days = dailyAgg(S).filter(function(d){ return d.full; });
     var tomorrow = days.filter(function(d){ return d.date > S.times[i0].slice(0,10); })[0];
     var bestMj = Math.max.apply(null, days.map(function(d){ return d.mj; }));
-    if(tomorrow && tomorrow.mj < 6 && tomorrow.mj < bestMj*0.5) out.push({c:'info',ic:'🌥️',t:'내일 일사량 적음 ('+fmt1(tomorrow.mj)+' MJ/m²)',d:'흐린 날 · 시설 작물 보광·난방 부담 증가, 수확·건조 작업은 미루세요'});
-    else if(tomorrow && tomorrow.mj >= 12 && tomorrow.tc!=null && tomorrow.tc<=3) out.push({c:'ok',ic:'☀️',t:'내일 맑고 일사량 많음 ('+fmt1(tomorrow.mj)+' MJ/m²)',d:'건조·수확·시설 환기에 좋은 날. 한낮 하우스 고온 주의'});
+    if(tomorrow && tomorrow.mj < 6 && tomorrow.mj < bestMj*0.5) out.push({c:'info',ic:'🌥️',t:'내일 일사량 적음 ('+fmt1(tomorrow.mj)+' MJ/m² · DLI '+fmt1(tomorrow.dli)+' mol)',d:'흐린 날 · 시설 작물 보광·난방 부담 증가, 수확·건조 작업은 미루세요'});
+    else if(tomorrow && tomorrow.mj >= 12 && tomorrow.tc!=null && tomorrow.tc<=3) out.push({c:'ok',ic:'☀️',t:'내일 맑고 일사량 많음 ('+fmt1(tomorrow.mj)+' MJ/m² · DLI '+fmt1(tomorrow.dli)+' mol)',d:'건조·수확·시설 환기에 좋은 날. 한낮 하우스 고온 주의'});
     // 보조 예보 (강수·바람)
     if(supp){
       var H = supp.hourly, k0 = H.time.indexOf(S.times[i0]); if(k0<0) k0 = 0;
@@ -510,7 +519,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       + '<div class="kv"><div><b>'+fmt0(o.hm)+'<small>%</small></b><span>습도</span></div>'
       + '<div><b>'+(o.wd==null?'':'<span style="display:inline-block;transform:rotate('+(o.wd+180)+'deg)" aria-hidden="true">↑</span> ')+fmt1(o.ws)+'<small>m/s</small></b><span>'+windDir(o.wd)+'풍</span></div>'
       + '<div><b>'+(o.tca==null?'–':fmt0(o.tca)+'<small>/10</small>')+'</b><span>운량</span></div>'
-      + '<div><b>'+(o.si==null?'0':fmt0(o.si))+'<small>W/m²</small></b><span>일사'+(o.si==null?' (밤)':'')+'</span></div>'
+      + '<div><b>'+(o.si==null?'0':fmt0(o.si))+'<small>W/m²</small></b><span>일사'+(o.si==null?' (밤)':' · PPFD '+fmt0(ppfd(o.si))+' µmol/m²·s')+'</span></div>'
       + (o.ss!=null? '<div><b>'+fmt1(o.ss)+'<small>시간</small></b><span>일조 (지난 1시간)</span></div>' : '')+'</div>'
       + '<p class="note">기상청 ASOS 정시 관측값(재생에너지 기상정보 플랫폼). '+(age>3? '<b style="color:var(--warn)">'+fmt0(age)+'시간 전 값입니다.</b> ' : '')+(near.d>25? '관측소가 멀어 산간·해안은 차이가 클 수 있습니다.' : '')+'</p></div>';
   }
@@ -521,14 +530,15 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     $('#cur-card').innerHTML = '<div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3><span class="when">'+label+'</span></div>'
       + '<div class="hero-n"><div class="t">'+fmt1(ta)+'<small>℃</small></div><div class="d">'+skyIcon(tc, S.day[i])+' '+esc(skyText(tc))+'<small>'+esc(area.name)+(fallback? ' (시·군 중심값)':'')+' · '+esc(file.modelName)+'</small></div></div>'
       + '<div class="kv"><div><b>'+fmt0(S.hm[i])+'<small>%</small></b><span>습도</span></div>'
-      + '<div><b>'+fmt0(S.si[i])+'<small>Wh/m²</small></b><span>일사 (1시간)</span></div>'
+      + '<div><b>'+fmt0(S.si[i])+'<small>W/m²</small></b><span>일사 (1시간 평균)</span></div>'
+      + '<div><b>'+fmt0(ppfd(S.si[i]))+'<small>µmol/m²·s</small></b><span>광합성 광량 PPFD</span></div>'
       + '<div><b>'+(tc==null?'–':fmt0(tc)+'<small>/10</small>')+'</b><span>전운량</span></div>'
       + '<div><b>'+fmt0(S.cl[i])+'·'+fmt0(S.cm[i])+'·'+fmt0(S.ch[i])+'</b><span>하·중·상층 운량</span></div></div>'
       + '<p class="note">기상청 KIM 수치모델이 이 읍·면에 대해 낸 예측값(재생에너지 기상정보 플랫폼). 관측소 값과 '+(diff==null? '' : (Math.abs(diff)<0.05? '같습니다.' : (diff>0? fmt1(diff)+'℃ 높습니다.' : fmt1(-diff)+'℃ 낮습니다.')))+' 골짜기·고지대는 더 낮을 수 있습니다.</p>';
   }
 
   function renderNoForecast(file, code5){
-    $('#cur-card').innerHTML = '<div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3></div><div class="err">이 지역의 예측 파일(data/fc/'+esc(code5)+'.js)이 '+(file? '있지만 이 읍·면 코드가 없습니다' : '아직 없습니다')+'. 수집 지역은 <code>collector/forecast_regions.json</code> 의 sido 목록으로 정합니다.</div>';
+    $('#cur-card').innerHTML = '<div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3></div><div class="err">이 지역의 예측 파일(data/fc/'+esc(code5)+'.js)이 '+(file? '있지만 이 읍·면 코드가 없습니다' : '아직 없습니다')+'. 서버가 하루 4번 전국 읍·면 예측을 수집하므로 첫 수집이 끝나면 채워집니다. 계속 비어 있으면 <code>collector/forecast_regions.json</code> 의 수집 범위(sido)와 Actions 로그를 확인하세요.</div>';
     $('#fc').innerHTML = '';
   }
   function renderSupplementOnly(supp){
@@ -550,16 +560,17 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       + '<div id="hour-table" hidden style="margin-top:12px"></div></section>';
 
     var tkey = isoOf(new Date()).slice(0,10), days = dailyAgg(S).filter(function(d){ return d.date >= tkey; });
-    html += '<section class="block"><div class="sec-h"><h2>'+days.length+'일 예측</h2><span class="sub">일사량은 하루 합계(MJ/m²), 하늘은 낮 시간 평균 운량'+(supp? ' · 강수·바람은 보조 예보':'')+'</span></div><div class="days">'
+    html += '<section class="block"><div class="sec-h"><h2>'+days.length+'일 예측</h2><span class="sub">일사량은 하루 합계(MJ/m²)와 광합성 광량 DLI(mol/m²·일), 최대는 한낮 1시간 평균(W/m²) · 하늘은 낮 시간 평균 운량'+(supp? ' · 강수·바람은 보조 예보':'')+'</span></div><div class="days">'
       + days.map(function(d){ var dd=dateOf(d.date), sd=suppDay(supp, d.date), frost=d.tmin<=3;
           return '<div class="panel day'+(d.date===tkey?' today':'')+(frost?' frost':'')+'"><div class="dn">'+(d.date===tkey?'오늘':DOW[dd.getDay()]+'요일')+'<small>'+d.date.slice(5).replace('-','/')+(d.full?'':' · '+d.hours+'시간만')+'</small></div><div class="ic" aria-hidden="true">'+skyIcon(d.tc,true)+'</div><div class="wx">'+esc(skyText(d.tc))+'</div>'
           + '<div class="tt">'+fmt0(d.tmax)+'° <small>/ '+fmt0(d.tmin)+'°</small></div>'
-          + '<ul><li>일사량 <b>'+fmt1(d.mj)+'</b></li><li>평균 습도 <b>'+fmt0(d.hm)+'%</b></li><li>운량 <b>'+fmt0(d.tc)+'/10</b></li>'
+          + '<ul><li>일사량 <b>'+fmt1(d.mj)+' MJ</b></li><li>DLI <b>'+fmt1(d.dli)+' mol</b></li><li>최대 <b>'+fmt0(d.peakW)+' W/m²</b></li><li>평균 습도 <b>'+fmt0(d.hm)+'%</b></li><li>운량 <b>'+fmt0(d.tc)+'/10</b></li>'
           + (sd? '<li>강수확률 <b>'+fmt0(sd.pp)+'%</b></li><li>강수량 <b>'+fmt1(sd.pr)+' mm</b></li><li>돌풍 <b>'+fmt0(sd.gust)+' m/s</b></li><li>해 <b>'+sd.rise+'–'+sd.set+'</b></li>' : '')+'</ul></div>'; }).join('')
       + '</div></section>';
 
     html += '<section class="block"><div class="sec-h"><h2>이 정보는 이렇게 만들었습니다</h2></div><div class="about">'
       + '<div class="panel"><h3>읍·면 예측 (기상청)</h3><p>기상청 <a href="https://energy.kma.go.kr/kmaem/portal/map/solar-pre-map.do" target="_blank" rel="noopener">재생에너지 기상정보 플랫폼 · 기상 예측</a>이 읍·면·동마다 제공하는 KIM 수치모델 예측값(기온·습도·수평면일사량·하/중/상층 운량, 1시간 간격)입니다. 서버가 하루 4번 받아 <code>data/fc/</code>에 저장하고 화면은 그 파일을 읽습니다. 이번 자료: '+esc(file.fetched.slice(0,16).replace('T',' '))+' 수집, 예측 시작 '+esc(area.t0.replace('T',' '))+'.</p><p>전운량은 하·중·상층 운량을 겹쳐 계산한 값이고, 낮/밤은 일사량으로 구분했습니다.</p></div>'
+      + '<div class="panel"><h3>일사량 단위 환산</h3><p>플랫폼은 수평면 일사량을 <b>1시간 누적 Wh/m²</b>로 줍니다. 1시간 동안 쌓인 Wh/m² 는 그 시간의 <b>평균 W/m²</b>와 숫자가 같아서 그대로 W/m² 로 표시합니다.</p><p><b>PPFD</b>(광합성 유효 광량자속, µmol/m²·s) 는 전천 일사 중 광합성에 쓰이는 400~700 nm 비율을 약 45%, 그 에너지 1 J 당 광량자를 4.57 µmol 로 보아 <b>W/m² × '+PPFD_PER_W+'</b> 로 계산했습니다. 햇빛 기준 근사값이라 구름·시간대에 따라 ±10% 정도 차이가 날 수 있고, 하우스 안은 피복 투과율(보통 60~80%)을 곱해야 합니다.</p><p><b>DLI</b>(하루 광량, mol/m²·일) 는 PPFD 를 하루 동안 더한 값입니다. 하루 합계 MJ/m² 는 Wh/m² 합 ÷ 277.78 입니다.</p></div>'
       + '<div class="panel"><h3>지금 날씨 (관측)</h3><p>같은 플랫폼의 ASOS 정시 관측값입니다. 전국 약 100곳 관측소 중 가장 가까운 곳을 보여 주며 매시간 갱신됩니다. 관측소와 농장이 멀거나 지형이 다르면 기온이 2~4℃, 바람은 그 이상 다를 수 있습니다.</p></div>'
       + '<div class="panel"><h3>보조 예보 (강수·바람)</h3><p>플랫폼 예측에는 강수와 바람이 없어서, 그 두 가지만 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(국제 수치모델, 브라우저가 직접 호출)로 보충합니다. "(보조 예보)"라고 적힌 항목이 그것입니다. 공식 강수·바람 예보와 특보는 <a href="https://www.weather.go.kr/w/weather/forecast/short-term.do" target="_blank" rel="noopener">날씨누리 동네예보</a>를 확인하세요.</p></div>'
       + '<div class="panel"><h3>농작업 주의 기준</h3><ul><li>서리 가능: 48시간 최저 3℃ 이하 · 동해: 0℃ 이하</li><li>더위: 최고 30℃ 이상 · 폭염: 33℃ 이상</li><li>다습: 48시간 중 24시간 이상 습도 85% 이상 · 건조: 30% 미만 12시간 이상</li><li>일사량 적음: 내일 합계 6 MJ/m² 미만이고 5일 중 최대의 절반 미만</li><li>바람 강함/강풍: 돌풍 14/20 m/s 이상 · 호우: 하루 20/50 mm 이상 (보조)</li><li>살포 적기: 3일 안 06~18시, 강수확률 20% 미만·풍속 3 m/s 미만·30℃ 미만 (보조)</li></ul><p style="margin-top:8px">작목·시설에 맞게 바꾸려면 이 페이지의 <code>farmAlerts</code> 부분을 고치면 됩니다.</p></div>'
@@ -573,9 +584,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   function hourTable(S, supp){
     var rows='';
     for(var i=S.idxNow;i<S.n;i++){ var t=kst(S.times[i]); var sp=suppAt(supp, S.times[i]);
-      rows += '<tr><td>'+t.mo+'/'+t.d+' '+pad(t.h)+'시</td><td>'+skyIcon(S.tc[i],S.day[i])+' '+esc(skyText(S.tc[i]))+'</td><td>'+fmt1(S.ta[i])+'</td><td>'+fmt0(S.hm[i])+'</td><td>'+fmt0(S.si[i])+'</td><td>'+fmt0(S.cl[i])+'·'+fmt0(S.cm[i])+'·'+fmt0(S.ch[i])+'</td>'
+      rows += '<tr><td>'+t.mo+'/'+t.d+' '+pad(t.h)+'시</td><td>'+skyIcon(S.tc[i],S.day[i])+' '+esc(skyText(S.tc[i]))+'</td><td>'+fmt1(S.ta[i])+'</td><td>'+fmt0(S.hm[i])+'</td><td>'+fmt0(S.si[i])+'</td><td>'+fmt0(ppfd(S.si[i]))+'</td><td>'+fmt0(S.cl[i])+'·'+fmt0(S.cm[i])+'·'+fmt0(S.ch[i])+'</td>'
         + (supp? '<td>'+(sp?fmt0(sp.pp):'–')+'</td><td>'+(sp?fmt1(sp.pr):'–')+'</td><td>'+(sp?fmt1(sp.ws)+' / '+fmt1(sp.gust):'–')+'</td>' : '')+'</tr>'; }
-    return '<div class="tbl-wrap"><table class="hourtable"><thead><tr><th>시각</th><th>하늘</th><th>기온 ℃</th><th>습도 %</th><th>일사 Wh/m²</th><th>운량 하·중·상</th>'+(supp? '<th>강수확률 % (보조)</th><th>강수 mm (보조)</th><th>풍속/돌풍 m/s (보조)</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+    return '<div class="tbl-wrap"><table class="hourtable"><thead><tr><th>시각</th><th>하늘</th><th>기온 ℃</th><th>습도 %</th><th>일사 W/m²</th><th>PPFD µmol/m²·s</th><th>운량 하·중·상</th>'+(supp? '<th>강수확률 % (보조)</th><th>강수 mm (보조)</th><th>풍속/돌풍 m/s (보조)</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
 
   /* ---- 그래프 (SVG, 축 하나씩) ---- */
@@ -583,7 +594,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     var i0 = S.idxNow, N = Math.min(CHART_HOURS, S.n - i0);
     var times = S.times.slice(i0,i0+N), day = S.day.slice(i0,i0+N);
     lineChart($('#ch-temp'), {title:'기온', unit:'℃', times:times, isDay:day, values:S.ta.slice(i0,i0+N), color:'var(--temp)', zeroLine:true, extra:function(i){ return [['하늘', skyText(S.tc[i0+i])]]; }});
-    barChart($('#ch-si'), {title:'수평면 일사량', unit:'Wh/m² (1시간 누적)', times:times, isDay:day, values:S.si.slice(i0,i0+N), color:'var(--straw2)', extra:function(i){ return [['전운량', fmt0(S.tc[i0+i])+' /10']]; }, total:function(t){ return '합계 '+fmt1(t/277.78)+' MJ/m²'; }});
+    drawSi(S, times, day, i0, N);
     lineChart($('#ch-hm'), {title:'습도', unit:'%', times:times, isDay:day, values:S.hm.slice(i0,i0+N), color:'var(--info)', min0:true, max100:true, extra:function(i){ return [['운량 하·중·상', fmt0(S.cl[i0+i])+'·'+fmt0(S.cm[i0+i])+'·'+fmt0(S.ch[i0+i])]]; }});
     if(supp){
       var H = supp.hourly, vals = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.precipitation[k]; }), prob = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.precipitation_probability[k]; });
@@ -591,6 +602,18 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       var ws = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.wind_speed_10m[k]; });
       lineChart($('#ch-wind'), {title:'풍속 (보조 예보)', unit:'m/s', times:times, isDay:day, values:ws, color:'var(--soil)', min0:true, extra:function(i){ var k=H.time.indexOf(times[i]); return k<0? [] : [['돌풍', fmt1(H.wind_gusts_10m[k])+' m/s'],['풍향', windDir(H.wind_direction_10m[k])]]; }});
     }
+  }
+  /* 일사량 그래프: W/m² 와 PPFD 중 하나를 축으로 (축은 하나만, 단위는 버튼으로 바꿈) */
+  var SI_UNITS = {w:{label:'W/m²', f:1, unit:'W/m² (1시간 평균)'}, p:{label:'PPFD', f:PPFD_PER_W, unit:'µmol/m²·s PPFD (1시간 평균)'}};
+  var siUnit = SI_UNITS[load('siunit','w')] ? load('siunit','w') : 'w';
+  function drawSi(S, times, day, i0, N){
+    var el = $('#ch-si'); if(!el) return;
+    var u = SI_UNITS[siUnit], raw = S.si.slice(i0,i0+N), vals = raw.map(function(v){ return v==null? null : v*u.f; });
+    var tools = '<span class="seg" role="group" aria-label="일사량 단위">'+Object.keys(SI_UNITS).map(function(k){ return '<button type="button" data-u="'+k+'"'+(k===siUnit? ' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+SI_UNITS[k].label+'</button>'; }).join('')+'</span>';
+    barChart(el, {title:'수평면 일사량', unit:u.unit, times:times, isDay:day, values:vals, color:'var(--straw2)', tools:tools, fmt:fmt0,
+      rows:function(i){ return [['일사 (1시간 평균)', fmt0(raw[i])+' W/m²'], ['PPFD', fmt0(ppfd(raw[i]))+' µmol/m²·s'], ['전운량', fmt0(S.tc[i0+i])+' /10']]; },
+      total:function(){ var t=sum(raw); return '합계 '+fmt1(MJ(t))+' MJ/m² · DLI '+fmt1(dli(t))+' mol/m²'; }});
+    Array.prototype.forEach.call(el.querySelectorAll('.seg button'), function(b){ b.addEventListener('click', function(){ siUnit=b.getAttribute('data-u'); save('siunit', siUnit); drawSi(S, times, day, i0, N); }); });
   }
   var W=900, HH=200, PL=40, PR=16, PT=18, PB=34;
   function frame(o, yMin, yMax, yTicks){
@@ -633,8 +656,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     vals.forEach(function(v,i){ if(!v) return; var y=fr.y(v), h=fr.y(0)-y; s+='<rect x="'+(fr.x(i)-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="3" fill="'+o.color+'"/>'; });
     var total = sum(vals), totalTxt = o.total? o.total(total) : (o.times.length+'시간 합계 '+fmt1(total)+' mm');
     s+='<line class="cross" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+fr.ih)+'" visibility="hidden"/></svg>';
-    el.innerHTML='<div class="h"><h3>'+esc(o.title)+'</h3><span class="u">'+esc(o.unit)+' · '+esc(totalTxt)+'</span></div><div class="sc">'+s+'</div><div class="tip" hidden></div>';
-    hover(el, fr, o, function(i){ var rows=[[o.title, fmt1(vals[i])+' '+o.unit.split(' ')[0]]]; if(o.prob) rows.push(['강수확률', fmt0(o.prob[i])+' %']); return rows.concat(o.extra? o.extra(i):[]); }, null);
+    el.innerHTML='<div class="h"><h3>'+esc(o.title)+'</h3><span class="u">'+esc(o.unit)+' · '+esc(totalTxt)+'</span>'+(o.tools||'')+'</div><div class="sc">'+s+'</div><div class="tip" hidden></div>';
+    hover(el, fr, o, o.rows || function(i){ var rows=[[o.title, (o.fmt||fmt1)(vals[i])+' '+o.unit.split(' ')[0]]]; if(o.prob) rows.push(['강수확률', fmt0(o.prob[i])+' %']); return rows.concat(o.extra? o.extra(i):[]); }, null);
   }
   function hover(el, fr, o, rows, yOf){
     var svg=$('svg',el), tip=$('.tip',el), cross=$('.cross',el), cdot=$('.cdot',el);

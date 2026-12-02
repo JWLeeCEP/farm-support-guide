@@ -1,8 +1,11 @@
 name: 읍면 예측값 수집 및 배포
 
-# 기상청 재생에너지 기상정보 플랫폼의 읍·면·동 예측(KIM)을 하루 4번 받아 data/fc/ 에 커밋하고 사이트를 다시 배포합니다.
+# 기상청 재생에너지 기상정보 플랫폼의 전국 읍·면·동 예측(KIM)을 하루 4번 받아 사이트를 다시 배포합니다.
 # KIM 모델은 03·09·15·21시(KST)에 실행되고 플랫폼에는 몇 시간 뒤에 올라오므로 그 사이 시각에 돌립니다.
-# 수집 지역·요소는 collector/forecast_regions.json 에서 정합니다 (요청 수 = 지역 수 × 요소 수).
+# 수집 지역·요소·동시 요청 수는 collector/forecast_regions.json 에서 정합니다 (전국 6요소 ≈ 23,000요청, 1시간 남짓).
+#
+# 예측 파일(data/fc/, 10 MB 넘음)은 main 에 커밋하지 않습니다. 하루 4번 커밋하면 저장소가 금방 부풉니다.
+# 대신 'fc-data' 브랜치에 매번 통째로 덮어쓰고(force push, 이력 없음), 모든 배포 워크플로가 거기서 가져와 배포합니다.
 
 on:
   schedule:
@@ -21,23 +24,35 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 이전 예측 파일 복원 (fc-data 브랜치, 일부 지역 실패 시 옛 값 유지용)
+        run: |
+          mkdir -p data/fc
+          if git fetch --depth 1 origin fc-data 2>/dev/null; then git archive origin/fc-data | tar -x -C data/fc; echo "복원: $(ls data/fc | wc -l)개 파일"; else echo "fc-data 브랜치 없음 (첫 실행)"; fi
       - name: 플랫폼 예측값 → data/fc/*.js
         run: python collector/forecast.py
       - name: 관측값 → data/obs.js (실패해도 계속)
         run: python collector/weather.py
         continue-on-error: true
-      - name: 예측 파일 커밋
+      - name: 예측 파일을 fc-data 브랜치에 덮어쓰기
         run: |
+          set -e
+          tmp=$(mktemp -d)
+          cp data/fc/*.js "$tmp"/
+          cd "$tmp"
+          git init -q -b fc-data
           git config user.name "collector-bot"
           git config user.email "collector-bot@users.noreply.github.com"
-          git add data/fc
-          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: $(date -u -d '+9 hours' +%Y-%m-%d\ %H:%M) 읍면 예측 수집" && git push; fi
+          git add .
+          git commit -qm "data: $(date -u -d '+9 hours' +%Y-%m-%d\ %H:%M) 읍면 예측 ($(ls *.js | wc -l)개 시군구)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/fc-data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

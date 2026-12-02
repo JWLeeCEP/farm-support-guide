@@ -14,6 +14,8 @@ preview_tmp.html
 
 # 매시간 서버가 만드는 관측 파일 (collector/weather.py). 로컬에서는 직접 실행해 만듭니다
 data/obs.js
+# 하루 4번 서버가 만드는 읍면 예측 파일 (collector/forecast.py). GitHub 의 fc-data 브랜치에만 있고 main 엔 없습니다
+data/fc/
 
 # Claude 로컬 미리보기 설정
 .claude/
