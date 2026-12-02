@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
 window.PROGRAMS_UPDATED = "2026-12-02";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
+window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1890,5 +1890,38 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_8fda322544",
+  "name": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정)",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정) 주애진 푸드테크정책과 2026.12.02 45 농림축산식품부 공고 제2026-621호 (관련: 농림축산식품부 공고 제2026-583호) 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공모 내용 중 일부 수정 사항이 있어 변경 공고합니다. * (별첨) 자료는 수정 없음 1. 접수기간 (기존) □ 공고·신청기간: 2026.11.13.(금)∼12.15.(화)",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-02",
+  "deadline": "2026-12-15",
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582479/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-02"
  }
 ];

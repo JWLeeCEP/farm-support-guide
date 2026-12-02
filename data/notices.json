@@ -2257,6 +2257,35 @@
    "facility": false,
    "last_seen": "2026-12-02",
    "hidden": false
+  },
+  "n_8fda322544": {
+   "id": "n_8fda322544",
+   "source": "mafra_notice",
+   "title": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정)",
+   "url": "http://www.mafra.go.kr/bbs/home/791/582479/artclView.do",
+   "posted": "2026-12-02",
+   "first_seen": "2026-12-02",
+   "region": "전국",
+   "sigungu": null,
+   "agency": "농림축산식품부",
+   "agencyType": "national",
+   "deadline": "2026-12-15",
+   "summary": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정) 주애진 푸드테크정책과 2026.12.02 45 농림축산식품부 공고 제2026-621호 (관련: 농림축산식품부 공고 제2026-583호) 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공모 내용 중 일부 수정 사항이 있어 변경 공고합니다. * (별첨) 자료는 수정 없음 1. 접수기간 (기존) □ 공고·신청기간: 2026.11.13.(금)∼12.15.(화)",
+   "fields": [
+    "livestock",
+    "market"
+   ],
+   "stages": [
+    "start",
+    "settle",
+    "grow",
+    "hand"
+   ],
+   "type": "보조",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-02",
+   "hidden": false
   }
  }
 }
