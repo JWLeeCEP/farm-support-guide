@@ -1,0 +1,42 @@
+name: 기상 관측값 갱신 및 배포
+
+# 매시간 기상청 재생에너지 기상정보 플랫폼의 ASOS 관측값을 받아 data/obs.js 를 만들고 사이트를 다시 배포합니다.
+# 커밋은 하지 않습니다(저장소 이력이 매시간 늘어나지 않도록). 배포 산출물에만 obs.js 가 들어갑니다.
+
+on:
+  schedule:
+    - cron: "12 * * * *"      # 매시 12분 (관측값이 정시 후 몇 분 뒤에 올라옵니다)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 기상청 관측값 → data/obs.js
+        run: python collector/weather.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: weather
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -8,13 +8,22 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 화면 전체 (사업 찾기 · 마감 달력 · 단계별 로드맵 · 준비 체크리스트 · 데이터 안내). 외부 의존은 Google Fonts만 |
+| `weather.html` | **농가 날씨** 페이지. 읍·면을 고르면 기상청 에너지기상 플랫폼의 **읍·면 단위 예측**(기온·습도·일사량·운량, 5일) + 가까운 관측소의 지금 날씨 + 농작업 주의(서리·다습·일사 부족 등) |
+| `data/regions.js` | **자동 생성**. 전국 읍·면·동 3,563곳 + 시·군·구·시·도 중심 좌표와 행정구역코드. `collector/build_regions.py` 가 만듦 |
+| `data/fc/<시군구코드>.js` | **자동 생성, 커밋함**. 시·군·구 하나의 읍·면·동별 플랫폼 예측 시계열. `collector/forecast.py` 가 하루 4번 만듦 |
+| `data/obs.js` | **자동 생성, 커밋 안 함**. 기상청 ASOS 관측소 약 100곳의 최근 정시 관측값. `collector/weather.py` 가 매시간 만듦 |
+| `collector/forecast.py` · `collector/forecast_regions.json` | 플랫폼 '기상 예측' API에서 읍·면·동별 예측을 받아 `data/fc/` 생성. 수집 지역·모델·요소는 json 설정에서 |
+| `collector/weather.py` | 플랫폼 '기상 관측' API에서 관측소 목록·정시 관측값을 받아 `data/obs.js` 생성 |
+| `collector/build_regions.py` · `collector/kma_grid_latlon.csv` | 기상청 단기예보 격자·위경도 표(2025-10-27판)를 `data/regions.js` 로 변환 |
+| `.github/workflows/forecast.yml` | 하루 4번(08:40·14:40·20:40·02:40 KST) 읍·면 예측 수집 → 커밋 → GitHub Pages 재배포 |
+| `.github/workflows/weather.yml` | 매시 12분 관측값 갱신 → GitHub Pages 재배포 (커밋 없음) |
 | `data/programs.curated.json` | 손으로 관리하는 **사업 카드 원본** 24건 (대상·내용·한도·서류·근거). `match` 키워드로 시·군 공고와 연결 |
 | `data/programs.js` | **자동 생성** 파일. 수집기가 카드 원본 + 수집 공고를 합쳐 매일 다시 씀. 화면은 이 파일만 읽음 |
 | `data/notices.json` | 수집 상태(공고별 최초 수집일·마감일). 수집기가 관리 |
 | `collector/collect.py` | 수집기 본체 (Python). RSS·HTML 게시판 읽기 → 지원사업 선별 → 마감일·분야 추정 → 카드 매칭 → programs.js 생성 |
 | `collector/sources.yml` | 수집할 게시판 목록과 CSS 선택자. **게시판을 추가·수정하려면 이 파일만 고치면 됩니다** |
 | `collector/rules.yml` | 제목 키워드 규칙 (지원사업 선별, 분야·단계·유형 분류) |
-| `.github/workflows/collect.yml` | 매일 06:00 KST 수집 → 커밋 → GitHub Pages 배포 |
+| `.github/workflows/collect.yml` | 매일 06:00 KST 수집 → 커밋 → GitHub Pages 배포 (관측값도 함께 생성) |
 | `README.md` | 이 문서 |
 
 `index.html`을 더블클릭하면 브라우저에서 바로 열립니다(서버 불필요). 정적 호스팅(GitHub Pages, Netlify, 카페24 등)에 폴더째 올려도 됩니다.
@@ -65,6 +74,39 @@
 | 제주 | 도청 새소식 · 서귀포시 공지 (웹방화벽 차단) | 비활성 |
 
 웹방화벽이 막는 곳은 자동 수집 대상에서 뺐습니다. 우회하지 않고, 필요하면 해당 기관에 RSS·공공데이터 제공을 요청하는 편이 맞습니다.
+
+## 농가 날씨 (`weather.html`)
+
+기상 타워가 없는 농가가 읍·면 이름만 고르면, 기상청 [재생에너지 기상정보 플랫폼](https://energy.kma.go.kr/kmaem/portal/map/solar-pre-map.do)이 **그 읍·면에 대해 예측한 값**을 볼 수 있게 만든 페이지입니다. 검색창(예: "운봉읍", "남원 산내"), 시·도→시·군→읍·면 목록, 휴대전화 위치(가장 가까운 읍·면) 세 가지로 고를 수 있고, 최근 고른 곳 5개와 마지막 선택은 브라우저에만 저장됩니다. 주소창의 `#전북 남원시 운봉읍` 처럼 링크로도 공유할 수 있습니다.
+
+| 구역 | 내용 | 출처 |
+|---|---|---|
+| 우리 읍·면 · 지금 (기상청 예측) | 플랫폼 KIM 수치모델이 이 읍·면에 대해 낸 현재 시각 예측값: 기온·습도·수평면일사량(1시간 누적)·전운량·하/중/상층 운량, 관측소 값과의 차이 | 플랫폼 '태양광 > 기상 예측' (`data/fc/`, 하루 4번) |
+| 가까운 기상청 관측소 · 지금 | 읍·면 중심에서 가장 가까운 ASOS 관측소의 정시 관측값: 기온·습도·풍향풍속·운량·일사·일조·강수, 관측소 이름과 거리 | 플랫폼 '태양광 > 기상 관측' (`data/obs.js`, 매시간) |
+| 농작업 주의 | 플랫폼 예측 48시간으로 판단: 서리(최저 3℃↓)·동해(0℃↓)·더위/폭염·다습(습도 85% 이상 24시간↑)·건조·내일 일사량 적음/많음. 보조 예보가 있으면 강풍·호우·살포 적기도 "(보조 예보)" 표시로 추가 | 기준은 `weather.html` 의 `farmAlerts` |
+| 시간별 72시간 | 기온·수평면 일사량·습도 그래프(밤 구간 음영, 손을 올리면 시각별 값·운량). '표로 보기'로 120시간 전체 표 | 플랫폼 예측 |
+| 5일 예측 | 날짜별 하늘(낮 평균 운량)·최고/최저·일사량 합(MJ/m²)·평균 습도·운량 | 플랫폼 예측 |
+| 보조 예보 (강수·바람) | 플랫폼 예측에 없는 강수량·강수확률·풍속·돌풍만 Open-Meteo(국제 수치모델)로 채움. 그래프·카드·표에서 모두 "(보조)"로 구분. `weather.html` 의 `SUPPLEMENT = false` 로 끌 수 있음 | [Open-Meteo](https://open-meteo.com/) (브라우저 직접 호출, 키 없음) |
+
+### 플랫폼 예측 API 와 수집 방식
+- 플랫폼 '기상 예측' 지도는 읍·면·동 코드(`admdstCd`, 행정구역코드 10자리)마다 `solar/forecast/api/serial.do` 로 시계열을 줍니다. 모델은 `FOD_03` KIM-지역(5일, 1시간 간격)과 `FOD_05` KIM-국지(2일), 요소는 기온·습도·수평면일사량(순간/1시간누적)·법선면일사량·하/중/상층 운량(국지는 전운량도)입니다. 한 번에 요소 하나만 받을 수 있고, 강수·바람은 없습니다.
+- 이 API 는 다른 사이트의 브라우저에서 직접 부를 수 없습니다(CORS 미지원, Origin 이 다르면 403). 그래서 GitHub Actions 가 `collector/forecast.py` 로 받아 시·군·구별 `data/fc/<코드 5자리>.js` 에 저장·커밋하고, 화면은 그 파일을 `<script>` 로 읽습니다(더블클릭으로 연 파일에서도 됩니다).
+- 요청 수가 (읍·면·동 + 시·군·구 수) × 요소 수라서 수집 지역을 `collector/forecast_regions.json` 의 `sido` 로 제한합니다. 기본은 이 사이트가 다루는 **전북·제주**(약 300곳 × 6요소 ≈ 1,800요청, 약 30분). 지역을 늘리면 그만큼 늘어나니 전국(3,800곳)으로 넓히려면 요소를 줄이거나 수집 횟수를 줄이세요.
+- 수집하지 않은 지역을 고르면 "예측 파일이 없습니다" 안내가 뜨고, 보조 예보가 켜져 있으면 강수·바람만 보입니다. 읍·면 코드가 파일에 없고 시·군 코드만 있으면 시·군 중심값을 "(시·군 중심값)" 표시로 보여 줍니다.
+- 전운량은 플랫폼이 주는 하·중·상층 운량을 겹쳐(1−∏(1−c/10)) 계산한 값이고, 낮/밤은 일사량(5 Wh/m² 초과)으로 구분합니다. 일사량 하루 합계는 Wh/m² 합 ÷ 277.78 = MJ/m² 입니다.
+- 읍·면 좌표와 코드는 기상청 단기예보 API 안내서의 격자·위경도 표(`collector/kma_grid_latlon.csv`, 2025-10-27판)에서 가져옵니다. 행정구역이 바뀌면 새 표로 바꾸고 `python collector/build_regions.py` 를 다시 돌립니다.
+
+### 로컬에서 보기
+```powershell
+python collector/build_regions.py              # data/regions.js (표가 바뀌었을 때만)
+python collector/forecast.py --sgg 남원시      # 시·군 하나만 시험 수집 (전체는 인자 없이, 약 30분)
+python collector/weather.py                    # data/obs.js
+python -m http.server 8765                     # http://localhost:8765/weather.html
+```
+
+### 확인 못 한 것
+- GitHub Actions 서버(해외 IP)에서 플랫폼이 응답하는지는 첫 배포 뒤 **Actions → "읍면 예측값 수집 및 배포"** 로그로 확인해야 합니다. 막히면 예측 카드에 "예측 파일이 없습니다"가 뜹니다. 그 경우 국내 서버(또는 집 PC의 작업 스케줄러)에서 `forecast.py` 를 돌려 `data/fc/` 를 푸시하는 방법이 대안입니다.
+- 플랫폼 API 는 공개 문서가 없는 누리집 내부 API 라 주소·형식이 예고 없이 바뀔 수 있습니다. 바뀌면 `collector/forecast.py` 의 `SERIAL_URL` 과 `fetch_area` 만 고치면 됩니다.
 
 ## 자동 갱신 설정 (GitHub Actions + GitHub Pages)
 

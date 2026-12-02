@@ -1,0 +1,16 @@
+{
+  "_설명": "collector/forecast.py 가 에너지기상 플랫폼 예측값을 받아 올 지역과 요소. sido 는 data/regions.js 의 시·도 약칭. 지역을 늘리면 요청 수가 (읍면동+시군구 수)×요소 수 만큼 늘어납니다.",
+  "sido": ["전북", "제주"],
+  "model": "FOD_03",
+  "_model": "FOD_03 = KIM-지역 (5일, 1시간 간격) · FOD_05 = KIM-국지 (2일, 1시간 간격, 운량 합계 FOEL03 추가)",
+  "elements": {
+    "FOEL04": "ta",
+    "FOEL05": "hm",
+    "FOEL09": "si",
+    "FOEL06": "cl",
+    "FOEL07": "cm",
+    "FOEL08": "ch"
+  },
+  "_elements": "ta 기온 ℃ · hm 습도 % · si 수평면일사량 1시간누적 Wh/m² · cl/cm/ch 하층·중층·상층 운량",
+  "delay": 0.25
+}

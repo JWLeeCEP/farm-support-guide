@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>농가 날씨 — 농정나침반</title>
+<meta name="description" content="읍·면 이름만 고르면 가장 가까운 기상청 관측소의 지금 날씨와 우리 마을 지점의 시간별·일별 예보, 서리·강풍·방제 적기 같은 농작업 주의 정보를 보여 줍니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* index.html 과 같은 토큰. 읍면 선택 → 관측·예보 카드 → 농작업 주의 → 시간별 그래프 → 일별 표 순서로 한 화면에 흐릅니다. */
+:root{
+  --bg:#F4F6EF; --paper:#FFFFFF; --fg:#18261C; --muted:#5B6A5E; --line:#D8DFD1; --line-2:#E9EEE3;
+  --accent:#1E5A33; --accent-ink:#FFFFFF; --soil:#8A5A2B; --straw:#E9D9A6; --chip:#E6EEE1;
+  --warn:#B4451B; --warn-bg:#FBEDE4; --ok:#2C7A47; --ok-bg:#E4F1E7; --info:#355F8C; --info-bg:#E6EEF6;
+  --danger:#9E1B1B; --danger-bg:#FBE6E6;
+  --rain:#355F8C; --temp:#1E5A33; --straw2:#A8781A;
+  --shadow:0 1px 2px rgba(24,38,28,.06),0 6px 20px rgba(24,38,28,.06);
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111913; --paper:#19231B; --fg:#E8EFE5; --muted:#A4B2A6; --line:#2B3A2F; --line-2:#223026;
+  --accent:#7FC893; --accent-ink:#0F1A12; --soil:#D2A268; --straw:#6B5A2E; --chip:#213025;
+  --warn:#F19463; --warn-bg:#3A2418; --ok:#7FC893; --ok-bg:#1D3324; --info:#8FB6E0; --info-bg:#1C2A3A;
+  --danger:#F08A8A; --danger-bg:#3A1C1C; --rain:#8FB6E0; --temp:#7FC893; --straw2:#E0B45A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35); color-scheme:dark } }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.3}
+h2{font-size:22px;font-weight:900}
+h3{font-size:16px;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* 헤더 (index.html 과 동일) */
+.hdr{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.brand small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.2}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tabs a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:500}
+.tabs a:hover{background:var(--chip);color:var(--fg)}
+.tabs a.on{color:var(--accent);background:var(--chip);font-weight:700}
+
+/* 공통 */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;font-weight:500;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--chip);color:var(--accent);font-weight:700;white-space:nowrap}
+.tag.plain{color:var(--muted);background:var(--line-2);font-weight:500}
+section.block{padding-block:28px}
+section.block+section.block{border-top:1px solid var(--line-2)}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h .sub{color:var(--muted);font-size:13.5px}
+
+/* 찾기 */
+.hero{padding-block:36px 8px}
+.hero h1{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -.35em 0 var(--straw)}
+.hero p.lead{font-size:15.5px;color:var(--muted);max-width:40em;margin:12px 0 0}
+.finder{padding:18px 20px 16px;box-shadow:var(--shadow);margin-top:22px;position:relative}
+.finder .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.search{position:relative}
+.search input{width:100%;font-size:18px;padding:12px 44px 12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.search input:focus{border-color:var(--accent);outline:0}
+.search .hint{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:5;max-height:320px;overflow:auto;padding:4px}
+.sug button{display:flex;width:100%;text-align:left;gap:8px;align-items:baseline;border:0;background:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.sug button:hover,.sug button[aria-selected="true"]{background:var(--chip)}
+.sug button small{color:var(--muted);font-size:12.5px}
+.sug .none{padding:10px 12px;color:var(--muted);font-size:14px}
+.sels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sels select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.chips .l{font-size:12.5px;color:var(--muted);margin-right:4px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.chips button .x{margin-left:6px;color:var(--muted);font-size:12px}
+
+/* 지금 */
+.now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.card{padding:18px 20px}
+.card .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.card .h h3{font-size:15px}
+.card .h .when{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hero-n{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hero-n .t{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.hero-n .t small{font-size:22px;font-weight:500;color:var(--muted);margin-left:2px}
+.hero-n .d{font-size:16px;font-weight:700}
+.hero-n .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px 16px;margin-top:14px}
+.kv div{border-top:1px solid var(--line-2);padding-top:8px}
+.kv b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.kv b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.kv span{font-size:12.5px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.empty{padding:28px 20px;text-align:center;color:var(--muted)}
+.err{border-color:var(--warn);background:var(--warn-bg);color:var(--warn);padding:12px 16px;border-radius:10px;font-size:14px}
+
+/* 농작업 주의 */
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.al{padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.al .ic{font-size:22px;line-height:1.2;grid-row:span 2}
+.al b{font-size:15px}
+.al span{font-size:13.5px;color:var(--muted)}
+.al.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:var(--ok-bg)}
+.al.ok b{color:var(--ok)}
+.al.warn{border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:var(--warn-bg)}
+.al.warn b{color:var(--warn)}
+.al.danger{border-color:color-mix(in srgb,var(--danger) 40%,var(--line));background:var(--danger-bg)}
+.al.danger b{color:var(--danger)}
+.al.info{border-color:color-mix(in srgb,var(--info) 40%,var(--line));background:var(--info-bg)}
+.al.info b{color:var(--info)}
+
+/* 시간별 그래프 */
+.charts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.chart{padding:16px 18px 10px;position:relative;min-width:0}
+.chart .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chart .h h3{font-size:14.5px}
+.chart .h .u{color:var(--muted);font-size:12.5px}
+.chart .h .legend{margin-left:auto;display:flex;gap:12px;font-size:12.5px;color:var(--muted)}
+.chart .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--temp);vertical-align:middle;margin-right:5px}
+.chart .legend i.bar{height:10px;width:10px;border:0;background:var(--rain);border-radius:2px}
+.chart .sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+@media (max-width:700px){.chart svg{min-width:680px}.chart .h .u::after{content:" · 옆으로 밀어 보세요"}}
+.chart .grid line{stroke:var(--line-2);stroke-width:1}
+.chart .axis text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
+.chart .axis .day{fill:var(--fg);font-weight:700;font-family:var(--sans);font-size:12px}
+.chart .night{fill:var(--fg);opacity:.04}
+.chart .nowline{stroke:var(--soil);stroke-width:1.5;stroke-dasharray:3 3}
+.chart .lbl{fill:var(--fg);font-size:12px;font-weight:700;font-family:var(--mono)}
+.chart .cross{stroke:var(--muted);stroke-width:1;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:var(--shadow);z-index:4;min-width:150px}
+.tip b{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.tip div strong{font-weight:700}
+.hourtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.hourtable th,.hourtable td{padding:6px 8px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+.hourtable th{color:var(--muted);font-weight:500;font-size:12px}
+.hourtable td:first-child,.hourtable th:first-child{text-align:left;font-family:var(--mono)}
+.tbl-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+
+/* 일별 */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.day{padding:14px 14px 12px;text-align:center}
+.day .dn{font-weight:700;font-size:15px}
+.day .dn small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.day .ic{font-size:30px;line-height:1.3;margin:6px 0 2px}
+.day .wx{font-size:13px;color:var(--muted);min-height:1.5em}
+.day .tt{margin-top:6px;font-size:17px;font-weight:700}
+.day .tt small{font-weight:500;color:var(--muted);font-size:14px}
+.day ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line-2);text-align:left;font-size:12.5px;color:var(--muted);display:grid;gap:3px}
+.day ul b{color:var(--fg);font-weight:500;float:right;font-family:var(--mono)}
+.day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.day.frost .tt small{color:var(--info)}
+
+/* 안내 */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.about .panel{padding:16px 18px;font-size:14px}
+.about h3{margin-bottom:6px}
+.about p{margin:0 0 8px}
+.about ul{margin:0;padding-left:18px}
+footer{border-top:1px solid var(--line);padding-block:24px 36px;color:var(--muted);font-size:13px;margin-top:20px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;box-shadow:var(--shadow)}
+
+@media (max-width:820px){
+  .now{grid-template-columns:1fr}
+  .finder .row{grid-template-columns:1fr}
+  .sels{grid-template-columns:1fr}
+  .hero-n .t{font-size:48px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chips button{transition:border-color .15s,background .15s}}
+@media print{.hdr,.finder,footer,.chips{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="농정나침반 홈">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M17 5 L21 17 L17 29 L13 17 Z" fill="var(--accent)"/><path d="M5 17 L17 13 L29 17 L17 21 Z" fill="var(--soil)" opacity=".85"/><circle cx="17" cy="17" r="2.2" fill="var(--paper)"/></svg>
+      <span><b>농정나침반</b><small>농업지원사업 길잡이</small></span>
+    </a>
+    <nav class="tabs" aria-label="주 메뉴">
+      <a href="index.html#find">사업 찾기</a>
+      <a href="index.html#calendar">마감 달력</a>
+      <a href="index.html#roadmap">단계별 로드맵</a>
+      <a href="weather.html" class="on" aria-current="page">농가 날씨</a>
+      <a href="index.html#about">데이터 안내</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Farm weather · 읍·면 단위 · 기상청 재생에너지 기상정보 플랫폼</div>
+    <h1 style="margin-top:10px">기상 타워가 없어도,<br><em>우리 읍·면 날씨</em>를 바로 봅니다.</h1>
+    <p class="lead">읍·면 이름만 고르면 기상청 재생에너지 기상정보 플랫폼이 그 읍·면에 대해 예측한 기온·습도·일사량·운량(5일, 1시간 간격)과 가장 가까운 관측소의 지금 날씨, 서리·다습 같은 농작업 주의 정보를 한 화면에 보여 드립니다.</p>
+
+    <form class="finder panel" id="finder" aria-label="읍·면 찾기" autocomplete="off">
+      <div class="row">
+        <div class="search">
+          <label for="q" class="eyebrow" style="display:block;margin-bottom:6px;text-transform:none;letter-spacing:0">우리 읍·면 (예: 운봉읍, 남원 산내, 서귀포 대정)</label>
+          <input id="q" type="search" placeholder="읍·면·동 이름을 입력하세요" aria-label="읍·면 검색" aria-autocomplete="list" aria-controls="sug" aria-expanded="false" enterkeyhint="search">
+          <span class="hint" aria-hidden="true">↵</span>
+          <div class="sug" id="sug" role="listbox" hidden></div>
+        </div>
+        <div style="padding-top:26px;display:flex;gap:8px">
+          <button type="button" class="btn" id="geo" title="휴대전화 위치로 가장 가까운 읍·면을 찾습니다">📍 내 위치</button>
+        </div>
+      </div>
+      <details style="margin-top:10px">
+        <summary class="small muted" style="cursor:pointer">목록에서 고르기 (시·도 → 시·군 → 읍·면)</summary>
+        <div class="sels">
+          <select id="s1" aria-label="시·도"><option value="">시·도</option></select>
+          <select id="s2" aria-label="시·군·구" disabled><option value="">시·군·구</option></select>
+          <select id="s3" aria-label="읍·면·동" disabled><option value="">읍·면·동</option></select>
+        </div>
+      </details>
+      <div class="chips" id="recent" hidden></div>
+    </form>
+  </div>
+
+  <div id="out" aria-live="polite">
+    <div class="panel empty" id="empty">읍·면을 고르면 이곳에 지금 날씨와 예측이 나타납니다.</div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>농정나침반 · 농가 날씨. 관측·예측 모두 기상청 자료이지만 수치예보 값이라 실제 농장 조건과 다를 수 있습니다.</span>
+  <span class="mono" id="foot-updated"></span>
+</div></footer>
+
+<script src="data/regions.js"></script>
+<script src="data/obs.js"></script>
+<script>
+(function(){
+  'use strict';
+  var R = window.REGIONS || [];          // [시도, 시군구, 읍면동, lat, lon, nx, ny, 행정구역코드]
+  var OBS = window.OBS || null;          // 기상청 ASOS 관측 (collector/weather.py)
+  var SUPPLEMENT = true;                 // 플랫폼 예측에 없는 강수·바람을 Open-Meteo(국제 수치모델)로 보조. false 면 끔
+  var CHART_HOURS = 72;                  // 시간별 그래프 길이 (표는 전체)
+  var $ = function(s, el){ return (el||document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var pad = function(n){ return (n<10?'0':'')+n; };
+  var fmt1 = function(v){ return v==null? '–' : (Math.round(v*10)/10).toLocaleString('ko-KR'); };
+  var fmt0 = function(v){ return v==null? '–' : Math.round(v).toLocaleString('ko-KR'); };
+  var nn = function(v){ return v!=null; };
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  /* ---- 저장 ---- */
+  function load(k, d){ try{ var v=localStorage.getItem('fw.'+k); return v? JSON.parse(v) : d; }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem('fw.'+k, JSON.stringify(v)); }catch(e){} }
+  var recent = load('recent', []);
+
+  /* ---- 지역 목록 ---- */
+  function regionName(r){ return [r[0], r[1], r[2]].filter(Boolean).join(' '); }
+  function regionShort(r){ return r[2] || r[1] || r[0]; }
+  function regionKey(r){ return regionName(r); }
+  var byKey = {}, byCode = {};
+  R.forEach(function(r){ byKey[regionKey(r)] = r; byCode[r[7]] = r; });
+
+  function searchRegions(q){
+    var toks = q.replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+    if(!toks.length) return [];
+    var out = [];
+    for(var i=0;i<R.length && out.length<400;i++){
+      var r = R[i]; var name = regionName(r); var ok = true;
+      for(var t=0;t<toks.length;t++){ if(name.indexOf(toks[t])<0){ ok=false; break; } }
+      if(ok) out.push(r);
+    }
+    var last = toks[toks.length-1];
+    out.sort(function(a,b){ var sa=score(a,last), sb=score(b,last); return sb-sa || regionName(a).localeCompare(regionName(b),'ko'); });
+    return out.slice(0,12);
+  }
+  function score(r, t){
+    var s = 0, n = r[2]||'';
+    if(n.indexOf(t)===0) s += 4;
+    if(n===t) s += 4;
+    if(/[읍면]$/.test(n)) s += 2;
+    if(!r[2] && r[1] && r[1].indexOf(t)===0) s += 3;
+    if(!r[1] && r[0].indexOf(t)===0) s += 1;
+    return s;
+  }
+
+  /* ---- 검색 UI ---- */
+  var q = $('#q'), sug = $('#sug'), sugIdx = -1, sugList = [];
+  function showSug(list){
+    sugList = list; sugIdx = -1;
+    if(!q.value.trim()){ sug.hidden = true; q.setAttribute('aria-expanded','false'); return; }
+    sug.innerHTML = list.length ? list.map(function(r,i){
+      return '<button type="button" role="option" data-i="'+i+'" aria-selected="false"><span>'+esc(regionShort(r))+'</span><small>'+esc([r[0],r[1]].filter(Boolean).join(' '))+'</small></button>';
+    }).join('') : '<div class="none">찾는 읍·면이 없습니다. 시·군 이름과 함께 적어 보세요 (예: 남원 산내).</div>';
+    sug.hidden = false; q.setAttribute('aria-expanded','true');
+  }
+  q.addEventListener('input', function(){ showSug(searchRegions(q.value)); });
+  q.addEventListener('focus', function(){ if(q.value.trim()) showSug(searchRegions(q.value)); });
+  q.addEventListener('keydown', function(e){
+    if(sug.hidden) { if(e.key==='Enter'){ e.preventDefault(); var l=searchRegions(q.value); if(l.length) pick(l[0]); } return; }
+    var btns = $$('button', sug);
+    if(e.key==='ArrowDown'){ e.preventDefault(); sugIdx = Math.min(btns.length-1, sugIdx+1); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sugIdx = Math.max(0, sugIdx-1); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(sugList.length) pick(sugList[Math.max(0,sugIdx)]); return; }
+    else if(e.key==='Escape'){ sug.hidden = true; return; }
+    else return;
+    btns.forEach(function(b,i){ b.setAttribute('aria-selected', i===sugIdx?'true':'false'); });
+    if(btns[sugIdx]) btns[sugIdx].scrollIntoView({block:'nearest'});
+  });
+  sug.addEventListener('click', function(e){ var b=e.target.closest('button[data-i]'); if(b) pick(sugList[+b.getAttribute('data-i')]); });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.search')) sug.hidden = true; });
+
+  var s1=$('#s1'), s2=$('#s2'), s3=$('#s3');
+  var sidos = []; R.forEach(function(r){ if(r[0] && sidos.indexOf(r[0])<0) sidos.push(r[0]); });
+  s1.innerHTML += sidos.map(function(s){ return '<option>'+esc(s)+'</option>'; }).join('');
+  s1.addEventListener('change', function(){
+    var list = []; R.forEach(function(r){ if(r[0]===s1.value && r[1] && list.indexOf(r[1])<0) list.push(r[1]); });
+    s2.innerHTML = '<option value="">시·군·구</option>'+list.map(function(s){ return '<option>'+esc(s)+'</option>'; }).join('');
+    s2.disabled = !list.length; s3.innerHTML='<option value="">읍·면·동</option>'; s3.disabled = true;
+    if(!list.length && s1.value){ var r = byKey[s1.value]; if(r) pick(r); }
+  });
+  s2.addEventListener('change', function(){
+    var list = R.filter(function(r){ return r[0]===s1.value && r[1]===s2.value && r[2]; });
+    list.sort(function(a,b){ var ea=/[읍면]$/.test(a[2])?0:1, eb=/[읍면]$/.test(b[2])?0:1; return ea-eb || a[2].localeCompare(b[2],'ko'); });
+    s3.innerHTML = '<option value="">읍·면·동 (전체는 시·군 중심)</option>'+list.map(function(r){ return '<option>'+esc(r[2])+'</option>'; }).join('');
+    s3.disabled = false;
+    var sg = byKey[s1.value+' '+s2.value]; if(sg) pick(sg);
+  });
+  s3.addEventListener('change', function(){ var r = byKey[[s1.value,s2.value,s3.value].filter(Boolean).join(' ')]; if(r) pick(r); });
+
+  function renderRecent(){
+    var box = $('#recent');
+    if(!recent.length){ box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<span class="l">최근</span>'+recent.map(function(k){ var r=byKey[k]; if(!r) return ''; return '<button type="button" data-k="'+esc(k)+'"'+(cur&&regionKey(cur)===k?' class="on"':'')+'>'+esc(regionShort(r))+'<small class="muted"> '+esc(r[1]||r[0])+'</small></button>'; }).join('');
+  }
+  $('#recent').addEventListener('click', function(e){ var b=e.target.closest('button[data-k]'); if(b) pick(byKey[b.getAttribute('data-k')]); });
+
+  $('#geo').addEventListener('click', function(){
+    if(!navigator.geolocation){ toast('이 브라우저는 위치를 지원하지 않습니다.'); return; }
+    toast('위치를 찾는 중…');
+    navigator.geolocation.getCurrentPosition(function(p){
+      var best=null, bd=1e9;
+      R.forEach(function(r){ if(!r[2]) return; var d=dist(p.coords.latitude,p.coords.longitude,r[3],r[4]); if(d<bd){bd=d;best=r;} });
+      if(best) pick(best); else toast('가까운 읍·면을 찾지 못했습니다.');
+    }, function(){ toast('위치를 가져오지 못했습니다. 읍·면 이름으로 검색해 주세요.'); }, {timeout:10000, maximumAge:600000});
+  });
+
+  /* ---- 선택 → 조회 ---- */
+  var cur = null, reqId = 0;
+  function pick(r){
+    if(!r) return;
+    cur = r; sug.hidden = true; q.value = regionShort(r); q.blur();
+    var k = regionKey(r); recent = [k].concat(recent.filter(function(x){ return x!==k; })).slice(0,5); save('recent', recent); save('last', k);
+    renderRecent();
+    location.hash = encodeURIComponent(k);
+    render();
+  }
+
+  function dist(a1,o1,a2,o2){ var Rk=6371, d2r=Math.PI/180; var dA=(a2-a1)*d2r, dO=(o2-o1)*d2r; var h=Math.sin(dA/2)*Math.sin(dA/2)+Math.cos(a1*d2r)*Math.cos(a2*d2r)*Math.sin(dO/2)*Math.sin(dO/2); return 2*Rk*Math.asin(Math.sqrt(h)); }
+  function nearestStation(lat, lon){
+    if(!OBS || !OBS.stations) return null;
+    var list = OBS.stations.map(function(s){ return {s:s, d:dist(lat,lon,s.lat,s.lon), o:OBS.obs[String(s.no)]}; })
+      .filter(function(x){ return x.o && x.o.ta!=null; }).sort(function(a,b){ return a.d-b.d; });
+    return list[0] || null;
+  }
+
+  /* ---- 플랫폼 예측 파일 (data/fc/<시군구 5자리>.js) ---- */
+  var fcLoading = {};
+  function loadFC(code5){
+    if(window.FC && window.FC[code5]) return Promise.resolve(window.FC[code5]);
+    if(fcLoading[code5]) return fcLoading[code5];
+    fcLoading[code5] = new Promise(function(res){
+      var s = document.createElement('script'); s.src = 'data/fc/'+code5+'.js?v='+Math.floor(Date.now()/600000);
+      s.onload = function(){ res((window.FC||{})[code5] || null); }; s.onerror = function(){ res(null); };
+      document.head.appendChild(s);
+    });
+    return fcLoading[code5];
+  }
+
+  /* ---- 보조 예보 (강수·바람, Open-Meteo) ---- */
+  function fetchSupplement(lat, lon){
+    if(!SUPPLEMENT) return Promise.resolve(null);
+    var u = 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon
+      +'&hourly=precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m'
+      +'&daily=precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset'
+      +'&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=6';
+    return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).catch(function(){ return null; });
+  }
+  function suppAt(supp, iso){ if(!supp) return null; var i = supp.hourly.time.indexOf(iso); if(i<0) return null; var H=supp.hourly; return {pp:H.precipitation_probability[i], pr:H.precipitation[i], ws:H.wind_speed_10m[i], gust:H.wind_gusts_10m[i], wd:H.wind_direction_10m[i]}; }
+  function suppDay(supp, date){ if(!supp) return null; var i = supp.daily.time.indexOf(date); if(i<0) return null; var D=supp.daily; return {pp:D.precipitation_probability_max[i], pr:D.precipitation_sum[i], ws:D.wind_speed_10m_max[i], gust:D.wind_gusts_10m_max[i], rise:D.sunrise[i].slice(11), set:D.sunset[i].slice(11)}; }
+
+  /* ---- 시계열 도우미 ---- */
+  function kst(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso||''); return m? {y:+m[1],mo:+m[2],d:+m[3],h:+(m[4]||0),mi:+(m[5]||0)} : {y:1970,mo:1,d:1,h:0,mi:0}; }
+  function dateOf(iso){ var t=kst(iso); return new Date(t.y,t.mo-1,t.d,t.h,t.mi); }
+  function isoOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':00'; }
+  function series(area){
+    // 플랫폼 파일 → 시각 배열과 파생값(전운량, 낮/밤)
+    var t0 = dateOf(area.t0), n = area.n, times=[], tc=[], day=[];
+    for(var i=0;i<n;i++){ var d=new Date(t0.getTime()+i*36e5); times.push(isoOf(d)); }
+    for(var j=0;j<n;j++){ var cl=area.cl?area.cl[j]:null, cm=area.cm?area.cm[j]:null, ch=area.ch?area.ch[j]:null;
+      tc.push(cl==null&&cm==null&&ch==null? null : Math.round(10*(1-(1-(cl||0)/10)*(1-(cm||0)/10)*(1-(ch||0)/10))*10)/10);
+      day.push(area.si && area.si[j]!=null ? area.si[j] > 5 : (kst(times[j]).h>=7 && kst(times[j]).h<18)); }
+    var now = new Date(); var idx = Math.floor((now.getTime()-t0.getTime())/36e5);
+    return {times:times, tc:tc, day:day, ta:area.ta||[], hm:area.hm||[], si:area.si||[], cl:area.cl||[], cm:area.cm||[], ch:area.ch||[], n:n, idxNow: Math.max(0, Math.min(n-1, idx)), stale: idx<0 || idx>n-1, ageH: idx};
+  }
+  function skyText(tc){ if(tc==null) return '–'; return tc<=2? '맑음' : tc<=5? '구름 조금' : tc<=8? '구름 많음' : '흐림'; }
+  function skyIcon(tc, day){ if(tc==null) return '·'; if(day===false) return tc<=5? '🌙' : '☁️'; return tc<=2? '☀️' : tc<=5? '🌤️' : tc<=8? '⛅' : '☁️'; }
+  function windDir(deg){ if(deg==null) return '–'; var n=['북','북동','동','남동','남','남서','서','북서']; return n[Math.round(deg/45)%8]; }
+  function cloudText(tca){ if(tca==null) return '–'; return tca<=2? '맑음' : tca<=5? '구름 조금' : tca<=8? '구름 많음' : '흐림'; }
+  function fmtWhen(iso){ if(!iso) return ''; var t=kst(iso), d=new Date(t.y,t.mo-1,t.d); return t.mo+'/'+t.d+'('+DOW[d.getDay()]+') '+t.h+'시'; }
+  function avg(a){ var f=a.filter(nn); return f.length? f.reduce(function(x,y){return x+y;},0)/f.length : null; }
+  function sum(a){ return a.filter(nn).reduce(function(x,y){return x+y;},0); }
+  function dailyAgg(S){
+    var days = {}, order = [];
+    S.times.forEach(function(iso,i){ var d=iso.slice(0,10); if(!days[d]){ days[d]={date:d, idx:[]}; order.push(d); } days[d].idx.push(i); });
+    return order.map(function(d){ var o=days[d]; var ta=o.idx.map(function(i){return S.ta[i];}), si=o.idx.map(function(i){return S.si[i];}), hm=o.idx.map(function(i){return S.hm[i];});
+      var dayIdx=o.idx.filter(function(i){ return S.day[i]; }); var tcDay=dayIdx.length? avg(dayIdx.map(function(i){return S.tc[i];})) : avg(o.idx.map(function(i){return S.tc[i];}));
+      return {date:d, hours:o.idx.length, full:o.idx.length>=22, tmax:Math.max.apply(null,ta.filter(nn)), tmin:Math.min.apply(null,ta.filter(nn)), mj: sum(si)/277.78, hm:avg(hm), tc:tcDay, firstHour: kst(S.times[o.idx[0]]).h}; });
+  }
+
+  /* ---- 농작업 주의 ---- */
+  function farmAlerts(S, supp){
+    var out = [], i0 = S.idxNow, i1 = Math.min(S.n, i0+48);
+    var ta = S.ta.slice(i0,i1), hm = S.hm.slice(i0,i1), times = S.times.slice(i0,i1);
+    var minT = Math.min.apply(null, ta.filter(nn)), maxT = Math.max.apply(null, ta.filter(nn));
+    var minAt = times[ta.indexOf(minT)], maxAt = times[ta.indexOf(maxT)];
+    if(minT<=0) out.push({c:'danger',ic:'🧊',t:'영하 '+fmt1(Math.abs(minT))+'℃ 까지 내려갑니다',d:fmtWhen(minAt)+' · 시설 보온, 노지 작물·저장고 동해 대비'});
+    else if(minT<=3) out.push({c:'warn',ic:'🌡️',t:'서리 가능 (최저 '+fmt1(minT)+'℃)',d:fmtWhen(minAt)+' · 맑고 바람 약한 새벽에 서리가 내립니다. 부직포·물주기 준비'});
+    if(maxT>=33) out.push({c:'danger',ic:'🥵',t:'폭염 수준 (최고 '+fmt1(maxT)+'℃)',d:fmtWhen(maxAt)+' · 한낮 야외작업을 피하고 하우스 환기·차광·관수를 늘리세요'});
+    else if(maxT>=30) out.push({c:'warn',ic:'☀️',t:'더위 (최고 '+fmt1(maxT)+'℃)',d:fmtWhen(maxAt)+' · 한낮 작업 시간 조정, 하우스 환기'});
+    var wet = hm.filter(function(v){ return v!=null && v>=85; }).length;
+    if(wet>=24) out.push({c:'warn',ic:'🍄',t:'다습 (48시간 중 '+wet+'시간이 습도 85% 이상)',d:'곰팡이병·역병 발생 조건. 하우스 환기, 예방 방제 검토'});
+    var dry = hm.filter(function(v){ return v!=null && v<30; }).length;
+    if(dry>=12) out.push({c:'info',ic:'💧',t:'건조 (습도 30% 미만 '+dry+'시간)',d:'관수 계획, 하우스 가습·화재 주의'});
+    // 일사: 내일 하루 합계가 적으면 광부족
+    var days = dailyAgg(S).filter(function(d){ return d.full; });
+    var tomorrow = days.filter(function(d){ return d.date > S.times[i0].slice(0,10); })[0];
+    var bestMj = Math.max.apply(null, days.map(function(d){ return d.mj; }));
+    if(tomorrow && tomorrow.mj < 6 && tomorrow.mj < bestMj*0.5) out.push({c:'info',ic:'🌥️',t:'내일 일사량 적음 ('+fmt1(tomorrow.mj)+' MJ/m²)',d:'흐린 날 · 시설 작물 보광·난방 부담 증가, 수확·건조 작업은 미루세요'});
+    else if(tomorrow && tomorrow.mj >= 12 && tomorrow.tc!=null && tomorrow.tc<=3) out.push({c:'ok',ic:'☀️',t:'내일 맑고 일사량 많음 ('+fmt1(tomorrow.mj)+' MJ/m²)',d:'건조·수확·시설 환기에 좋은 날. 한낮 하우스 고온 주의'});
+    // 보조 예보 (강수·바람)
+    if(supp){
+      var H = supp.hourly, k0 = H.time.indexOf(S.times[i0]); if(k0<0) k0 = 0;
+      var g = H.wind_gusts_10m.slice(k0,k0+48), gust = Math.max.apply(null, g.filter(nn)), gustAt = H.time[k0+g.indexOf(gust)];
+      if(gust>=20) out.push({c:'danger',ic:'💨',t:'강풍 (돌풍 '+fmt1(gust)+' m/s)',d:fmtWhen(gustAt)+' · 비닐하우스 결속·환기창 고정, 지주 보강 (보조 예보)'});
+      else if(gust>=14) out.push({c:'warn',ic:'🌬️',t:'바람 강함 (돌풍 '+fmt1(gust)+' m/s)',d:fmtWhen(gustAt)+' · 하우스 비닐·차광막 점검, 살포 작업은 피하세요 (보조 예보)'});
+      var D = supp.daily, rd = D.precipitation_sum.map(function(v,i){ return {v:v,i:i}; }).filter(function(x){ return x.v>=20 && D.time[x.i]>=S.times[i0].slice(0,10); });
+      if(rd.length){ var r0=rd[0]; out.push({c: r0.v>=50?'danger':'warn',ic:'🌧️',t:D.time[r0.i].slice(5).replace('-','/')+' 비 '+fmt0(r0.v)+' mm',d:'배수로 정비, 저지대 침수·토사 유출 주의 (보조 예보)'}); }
+      var windows = [];
+      for(var i=k0;i<Math.min(H.time.length, k0+72);i++){ var t=kst(H.time[i]); if(t.h<6||t.h>18) continue; var si=S.times.indexOf(H.time[i]); var taH = si>=0? S.ta[si] : null;
+        if((H.precipitation_probability[i]||0)<20 && (H.wind_speed_10m[i]||0)<3 && (H.precipitation[i]||0)===0 && (taH==null || taH<30)) windows.push(H.time[i]); }
+      if(windows.length>=3) out.push({c:'ok',ic:'🧴',t:'살포·방제하기 좋은 시간',d:groupHours(windows).slice(0,3).join(' · ')+' (비 없고 바람 3 m/s 미만, 보조 예보)'});
+      else out.push({c:'info',ic:'🧴',t:'3일 안에 살포 적기가 드뭅니다',d:'비·바람이 잦습니다. 맑은 날 이른 아침을 노리거나 일정을 미루세요 (보조 예보)'});
+    }
+    if(!out.length) out.push({c:'ok',ic:'✅',t:'특별한 주의 사항이 없습니다',d:'앞으로 이틀간 서리·고온·다습 조건이 없습니다'});
+    return out;
+  }
+  function groupHours(list){
+    var out=[], start=null, prev=null;
+    function flush(){ if(start){ var a=kst(start), b=kst(prev); var d=new Date(a.y,a.mo-1,a.d); out.push(a.mo+'/'+a.d+'('+DOW[d.getDay()]+') '+a.h+'~'+(b.h+1)+'시'); } }
+    list.forEach(function(iso){ if(prev && dateOf(iso)-dateOf(prev)===3600000){ prev=iso; return; } flush(); start=iso; prev=iso; });
+    flush(); return out;
+  }
+
+  /* ---- 화면 ---- */
+  function render(){
+    var r = cur, id = ++reqId, out = $('#out');
+    var lat = r[3], lon = r[4], code = r[7], code5 = code.slice(0,5);
+    var near = nearestStation(lat, lon);
+    out.innerHTML = '<section class="block"><div class="sec-h"><h2>'+esc(regionName(r))+'</h2><span class="sub mono">'+lat.toFixed(3)+', '+lon.toFixed(3)+' · 코드 '+code+'</span></div>'
+      + '<div class="now">'+obsCard(near)+'<div class="panel card" id="cur-card"><div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3></div><p class="muted" style="margin:8px 0">예측 자료를 불러오는 중…</p></div></div></section>'
+      + '<div id="fc"></div>';
+    var pSupp = fetchSupplement(lat, lon);
+    loadFC(code5).then(function(file){
+      if(id!==reqId) return;
+      var area = file && (file.areas[code] || null), fallback = false;
+      if(!area && file && file.areas[code5+'00000']){ area = file.areas[code5+'00000']; fallback = true; }
+      if(!area){ renderNoForecast(file, code5); pSupp.then(function(supp){ if(id===reqId && supp) renderSupplementOnly(supp); }); return; }
+      var S = series(area);
+      renderCurrent(S, area, file, near, fallback);
+      pSupp.then(function(supp){ if(id!==reqId) return; renderForecast(S, area, file, supp, fallback); });
+    });
+  }
+
+  function obsCard(near){
+    if(!OBS) return '<div class="panel card"><div class="h"><h3>가까운 기상청 관측소 · 지금</h3></div><p class="muted" style="margin:8px 0">관측 자료 파일(data/obs.js)이 없습니다. 사이트가 배포되면 매시간 채워집니다.</p></div>';
+    if(!near) return '<div class="panel card"><div class="h"><h3>가까운 기상청 관측소 · 지금</h3></div><p class="muted" style="margin:8px 0">관측값이 없습니다.</p></div>';
+    var o = near.o, s = near.s, t = OBS.time, age = (Date.now() - dateOf(t).getTime())/36e5;
+    return '<div class="panel card"><div class="h"><h3>가까운 기상청 관측소 · 지금</h3><span class="when">'+esc(t.slice(5,16).replace('T',' '))+' 관측</span></div>'
+      + '<div class="hero-n"><div class="t">'+fmt1(o.ta)+'<small>℃</small></div><div class="d">'+esc(s.name)+' 관측소<small>우리 읍·면에서 약 '+fmt0(near.d)+' km · '+cloudText(o.tca)+(o.rn!=null&&o.rn>0? ' · 비 '+fmt1(o.rn)+' mm':'')+'</small></div></div>'
+      + '<div class="kv"><div><b>'+fmt0(o.hm)+'<small>%</small></b><span>습도</span></div>'
+      + '<div><b>'+(o.wd==null?'':'<span style="display:inline-block;transform:rotate('+(o.wd+180)+'deg)" aria-hidden="true">↑</span> ')+fmt1(o.ws)+'<small>m/s</small></b><span>'+windDir(o.wd)+'풍</span></div>'
+      + '<div><b>'+(o.tca==null?'–':fmt0(o.tca)+'<small>/10</small>')+'</b><span>운량</span></div>'
+      + '<div><b>'+(o.si==null?'0':fmt0(o.si))+'<small>W/m²</small></b><span>일사'+(o.si==null?' (밤)':'')+'</span></div>'
+      + (o.ss!=null? '<div><b>'+fmt1(o.ss)+'<small>시간</small></b><span>일조 (지난 1시간)</span></div>' : '')+'</div>'
+      + '<p class="note">기상청 ASOS 정시 관측값(재생에너지 기상정보 플랫폼). '+(age>3? '<b style="color:var(--warn)">'+fmt0(age)+'시간 전 값입니다.</b> ' : '')+(near.d>25? '관측소가 멀어 산간·해안은 차이가 클 수 있습니다.' : '')+'</p></div>';
+  }
+
+  function renderCurrent(S, area, file, near, fallback){
+    var i = S.idxNow, tc = S.tc[i], ta = S.ta[i], diff = near && near.o.ta!=null && ta!=null ? ta - near.o.ta : null;
+    var label = S.stale ? '<b style="color:var(--warn)">예측 기간 밖 · 가장 가까운 시각</b>' : esc(S.times[i].slice(5).replace('T',' '))+' 예측값';
+    $('#cur-card').innerHTML = '<div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3><span class="when">'+label+'</span></div>'
+      + '<div class="hero-n"><div class="t">'+fmt1(ta)+'<small>℃</small></div><div class="d">'+skyIcon(tc, S.day[i])+' '+esc(skyText(tc))+'<small>'+esc(area.name)+(fallback? ' (시·군 중심값)':'')+' · '+esc(file.modelName)+'</small></div></div>'
+      + '<div class="kv"><div><b>'+fmt0(S.hm[i])+'<small>%</small></b><span>습도</span></div>'
+      + '<div><b>'+fmt0(S.si[i])+'<small>Wh/m²</small></b><span>일사 (1시간)</span></div>'
+      + '<div><b>'+(tc==null?'–':fmt0(tc)+'<small>/10</small>')+'</b><span>전운량</span></div>'
+      + '<div><b>'+fmt0(S.cl[i])+'·'+fmt0(S.cm[i])+'·'+fmt0(S.ch[i])+'</b><span>하·중·상층 운량</span></div></div>'
+      + '<p class="note">기상청 KIM 수치모델이 이 읍·면에 대해 낸 예측값(재생에너지 기상정보 플랫폼). 관측소 값과 '+(diff==null? '' : (Math.abs(diff)<0.05? '같습니다.' : (diff>0? fmt1(diff)+'℃ 높습니다.' : fmt1(-diff)+'℃ 낮습니다.')))+' 골짜기·고지대는 더 낮을 수 있습니다.</p>';
+  }
+
+  function renderNoForecast(file, code5){
+    $('#cur-card').innerHTML = '<div class="h"><h3>우리 읍·면 · 지금 (기상청 예측)</h3></div><div class="err">이 지역의 예측 파일(data/fc/'+esc(code5)+'.js)이 '+(file? '있지만 이 읍·면 코드가 없습니다' : '아직 없습니다')+'. 수집 지역은 <code>collector/forecast_regions.json</code> 의 sido 목록으로 정합니다.</div>';
+    $('#fc').innerHTML = '';
+  }
+  function renderSupplementOnly(supp){
+    $('#fc').innerHTML = '<section class="block"><div class="sec-h"><h2>보조 예보 (강수·바람)</h2><span class="sub">기상청 예측이 없는 지역이라 국제 수치모델(Open-Meteo) 값만 보입니다</span></div><div class="charts"><div class="panel chart" id="ch-rain"></div><div class="panel chart" id="ch-wind"></div></div></section>';
+    var H = supp.hourly, k0 = Math.max(0, H.time.indexOf(isoOf(new Date()))), N = CHART_HOURS;
+    var times = H.time.slice(k0,k0+N), day = times.map(function(t){ var h=kst(t).h; return h>=7&&h<18; });
+    barChart($('#ch-rain'), {title:'강수량 (보조)', unit:'mm/시', times:times, isDay:day, values:H.precipitation.slice(k0,k0+N), prob:H.precipitation_probability.slice(k0,k0+N), color:'var(--rain)'});
+    lineChart($('#ch-wind'), {title:'풍속 (보조)', unit:'m/s', times:times, isDay:day, values:H.wind_speed_10m.slice(k0,k0+N), color:'var(--soil)', min0:true, extra:function(i){ return [['돌풍', fmt1(H.wind_gusts_10m[k0+i])+' m/s']]; }});
+  }
+
+  function renderForecast(S, area, file, supp, fallback){
+    var al = farmAlerts(S, supp);
+    var html = '<section class="block"><div class="sec-h"><h2>농작업 주의</h2><span class="sub">앞으로 48시간 예측으로 판단 · 기준은 아래 안내 참고</span></div><div class="alerts">'
+      + al.map(function(a){ return '<div class="al '+a.c+'"><div class="ic" aria-hidden="true">'+a.ic+'</div><b>'+esc(a.t)+'</b><span>'+esc(a.d)+'</span></div>'; }).join('')+'</div></section>';
+
+    html += '<section class="block"><div class="sec-h"><h2>시간별 · '+CHART_HOURS+'시간</h2><span class="sub">'+esc(file.modelName)+' · 그래프 위에 손을 올리면 시각별 값이 보입니다</span><button type="button" class="btn sm" id="tbl-toggle" style="margin-left:auto">'+S.n+'시간 표로 보기</button></div>'
+      + '<div class="charts"><div class="panel chart" id="ch-temp"></div><div class="panel chart" id="ch-si"></div><div class="panel chart" id="ch-hm"></div>'
+      + (supp? '<div class="panel chart" id="ch-rain"></div><div class="panel chart" id="ch-wind"></div>' : '')+'</div>'
+      + '<div id="hour-table" hidden style="margin-top:12px"></div></section>';
+
+    var tkey = isoOf(new Date()).slice(0,10), days = dailyAgg(S).filter(function(d){ return d.date >= tkey; });
+    html += '<section class="block"><div class="sec-h"><h2>'+days.length+'일 예측</h2><span class="sub">일사량은 하루 합계(MJ/m²), 하늘은 낮 시간 평균 운량'+(supp? ' · 강수·바람은 보조 예보':'')+'</span></div><div class="days">'
+      + days.map(function(d){ var dd=dateOf(d.date), sd=suppDay(supp, d.date), frost=d.tmin<=3;
+          return '<div class="panel day'+(d.date===tkey?' today':'')+(frost?' frost':'')+'"><div class="dn">'+(d.date===tkey?'오늘':DOW[dd.getDay()]+'요일')+'<small>'+d.date.slice(5).replace('-','/')+(d.full?'':' · '+d.hours+'시간만')+'</small></div><div class="ic" aria-hidden="true">'+skyIcon(d.tc,true)+'</div><div class="wx">'+esc(skyText(d.tc))+'</div>'
+          + '<div class="tt">'+fmt0(d.tmax)+'° <small>/ '+fmt0(d.tmin)+'°</small></div>'
+          + '<ul><li>일사량 <b>'+fmt1(d.mj)+'</b></li><li>평균 습도 <b>'+fmt0(d.hm)+'%</b></li><li>운량 <b>'+fmt0(d.tc)+'/10</b></li>'
+          + (sd? '<li>강수확률 <b>'+fmt0(sd.pp)+'%</b></li><li>강수량 <b>'+fmt1(sd.pr)+' mm</b></li><li>돌풍 <b>'+fmt0(sd.gust)+' m/s</b></li><li>해 <b>'+sd.rise+'–'+sd.set+'</b></li>' : '')+'</ul></div>'; }).join('')
+      + '</div></section>';
+
+    html += '<section class="block"><div class="sec-h"><h2>이 정보는 이렇게 만들었습니다</h2></div><div class="about">'
+      + '<div class="panel"><h3>읍·면 예측 (기상청)</h3><p>기상청 <a href="https://energy.kma.go.kr/kmaem/portal/map/solar-pre-map.do" target="_blank" rel="noopener">재생에너지 기상정보 플랫폼 · 기상 예측</a>이 읍·면·동마다 제공하는 KIM 수치모델 예측값(기온·습도·수평면일사량·하/중/상층 운량, 1시간 간격)입니다. 서버가 하루 4번 받아 <code>data/fc/</code>에 저장하고 화면은 그 파일을 읽습니다. 이번 자료: '+esc(file.fetched.slice(0,16).replace('T',' '))+' 수집, 예측 시작 '+esc(area.t0.replace('T',' '))+'.</p><p>전운량은 하·중·상층 운량을 겹쳐 계산한 값이고, 낮/밤은 일사량으로 구분했습니다.</p></div>'
+      + '<div class="panel"><h3>지금 날씨 (관측)</h3><p>같은 플랫폼의 ASOS 정시 관측값입니다. 전국 약 100곳 관측소 중 가장 가까운 곳을 보여 주며 매시간 갱신됩니다. 관측소와 농장이 멀거나 지형이 다르면 기온이 2~4℃, 바람은 그 이상 다를 수 있습니다.</p></div>'
+      + '<div class="panel"><h3>보조 예보 (강수·바람)</h3><p>플랫폼 예측에는 강수와 바람이 없어서, 그 두 가지만 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(국제 수치모델, 브라우저가 직접 호출)로 보충합니다. "(보조 예보)"라고 적힌 항목이 그것입니다. 공식 강수·바람 예보와 특보는 <a href="https://www.weather.go.kr/w/weather/forecast/short-term.do" target="_blank" rel="noopener">날씨누리 동네예보</a>를 확인하세요.</p></div>'
+      + '<div class="panel"><h3>농작업 주의 기준</h3><ul><li>서리 가능: 48시간 최저 3℃ 이하 · 동해: 0℃ 이하</li><li>더위: 최고 30℃ 이상 · 폭염: 33℃ 이상</li><li>다습: 48시간 중 24시간 이상 습도 85% 이상 · 건조: 30% 미만 12시간 이상</li><li>일사량 적음: 내일 합계 6 MJ/m² 미만이고 5일 중 최대의 절반 미만</li><li>바람 강함/강풍: 돌풍 14/20 m/s 이상 · 호우: 하루 20/50 mm 이상 (보조)</li><li>살포 적기: 3일 안 06~18시, 강수확률 20% 미만·풍속 3 m/s 미만·30℃ 미만 (보조)</li></ul><p style="margin-top:8px">작목·시설에 맞게 바꾸려면 이 페이지의 <code>farmAlerts</code> 부분을 고치면 됩니다.</p></div>'
+      + '</div></section>';
+    $('#fc').innerHTML = html;
+    drawCharts(S, supp);
+    $('#foot-updated').textContent = '예측 '+file.fetched.slice(5,16).replace('T',' ')+' 수집'+(OBS? ' · 관측 '+OBS.time.slice(5,16).replace('T',' ') : '');
+    $('#tbl-toggle').addEventListener('click', function(){ var t=$('#hour-table'); t.hidden=!t.hidden; this.textContent = t.hidden? S.n+'시간 표로 보기' : '표 닫기'; if(!t.hidden && !t.innerHTML) t.innerHTML = hourTable(S, supp); });
+  }
+
+  function hourTable(S, supp){
+    var rows='';
+    for(var i=S.idxNow;i<S.n;i++){ var t=kst(S.times[i]); var sp=suppAt(supp, S.times[i]);
+      rows += '<tr><td>'+t.mo+'/'+t.d+' '+pad(t.h)+'시</td><td>'+skyIcon(S.tc[i],S.day[i])+' '+esc(skyText(S.tc[i]))+'</td><td>'+fmt1(S.ta[i])+'</td><td>'+fmt0(S.hm[i])+'</td><td>'+fmt0(S.si[i])+'</td><td>'+fmt0(S.cl[i])+'·'+fmt0(S.cm[i])+'·'+fmt0(S.ch[i])+'</td>'
+        + (supp? '<td>'+(sp?fmt0(sp.pp):'–')+'</td><td>'+(sp?fmt1(sp.pr):'–')+'</td><td>'+(sp?fmt1(sp.ws)+' / '+fmt1(sp.gust):'–')+'</td>' : '')+'</tr>'; }
+    return '<div class="tbl-wrap"><table class="hourtable"><thead><tr><th>시각</th><th>하늘</th><th>기온 ℃</th><th>습도 %</th><th>일사 Wh/m²</th><th>운량 하·중·상</th>'+(supp? '<th>강수확률 % (보조)</th><th>강수 mm (보조)</th><th>풍속/돌풍 m/s (보조)</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  /* ---- 그래프 (SVG, 축 하나씩) ---- */
+  function drawCharts(S, supp){
+    var i0 = S.idxNow, N = Math.min(CHART_HOURS, S.n - i0);
+    var times = S.times.slice(i0,i0+N), day = S.day.slice(i0,i0+N);
+    lineChart($('#ch-temp'), {title:'기온', unit:'℃', times:times, isDay:day, values:S.ta.slice(i0,i0+N), color:'var(--temp)', zeroLine:true, extra:function(i){ return [['하늘', skyText(S.tc[i0+i])]]; }});
+    barChart($('#ch-si'), {title:'수평면 일사량', unit:'Wh/m² (1시간 누적)', times:times, isDay:day, values:S.si.slice(i0,i0+N), color:'var(--straw2)', extra:function(i){ return [['전운량', fmt0(S.tc[i0+i])+' /10']]; }, total:function(t){ return '합계 '+fmt1(t/277.78)+' MJ/m²'; }});
+    lineChart($('#ch-hm'), {title:'습도', unit:'%', times:times, isDay:day, values:S.hm.slice(i0,i0+N), color:'var(--info)', min0:true, max100:true, extra:function(i){ return [['운량 하·중·상', fmt0(S.cl[i0+i])+'·'+fmt0(S.cm[i0+i])+'·'+fmt0(S.ch[i0+i])]]; }});
+    if(supp){
+      var H = supp.hourly, vals = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.precipitation[k]; }), prob = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.precipitation_probability[k]; });
+      barChart($('#ch-rain'), {title:'강수량 (보조 예보)', unit:'mm/시', times:times, isDay:day, values:vals, prob:prob, color:'var(--rain)'});
+      var ws = times.map(function(t){ var k=H.time.indexOf(t); return k<0? null : H.wind_speed_10m[k]; });
+      lineChart($('#ch-wind'), {title:'풍속 (보조 예보)', unit:'m/s', times:times, isDay:day, values:ws, color:'var(--soil)', min0:true, extra:function(i){ var k=H.time.indexOf(times[i]); return k<0? [] : [['돌풍', fmt1(H.wind_gusts_10m[k])+' m/s'],['풍향', windDir(H.wind_direction_10m[k])]]; }});
+    }
+  }
+  var W=900, HH=200, PL=40, PR=16, PT=18, PB=34;
+  function frame(o, yMin, yMax, yTicks){
+    var n=o.times.length, iw=W-PL-PR, ih=HH-PT-PB;
+    var x=function(i){ return PL + i*(iw/Math.max(1,n-1)); }, y=function(v){ return PT + ih - (v-yMin)/(yMax-yMin)*ih; };
+    var s='', ns=-1;
+    for(var i=0;i<=n;i++){ var night = i<n && !o.isDay[i]; if(night && ns<0) ns=i; if((!night||i===n) && ns>=0){ s+='<rect class="night" x="'+x(ns).toFixed(1)+'" y="'+PT+'" width="'+(x(Math.min(i,n-1))-x(ns)).toFixed(1)+'" height="'+ih+'"/>'; ns=-1; } }
+    s+='<g class="grid">'+yTicks.map(function(v){ return '<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'"/>'; }).join('')+'</g>';
+    s+='<g class="axis">'+yTicks.map(function(v){ return '<text x="'+(PL-6)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+v+'</text>'; }).join('');
+    var firstMidnight=-1; for(var j=0;j<n;j++){ if(kst(o.times[j]).h===0){ firstMidnight=j; break; } }
+    for(var j=0;j<n;j++){ var t=kst(o.times[j]); if(t.h%6===0) s+='<text x="'+x(j).toFixed(1)+'" y="'+(HH-PB+16)+'" text-anchor="middle">'+t.h+'시</text>'; if(t.h===0||(j===0&&(firstMidnight<0||firstMidnight>=6))){ var d=new Date(t.y,t.mo-1,t.d); s+='<text class="day" x="'+(x(j)+(j===0?0:4)).toFixed(1)+'" y="'+(HH-2)+'" text-anchor="start">'+t.mo+'/'+t.d+'('+DOW[d.getDay()]+')</text>'; } }
+    s+='</g>';
+    return {x:x,y:y,svg:s,n:n,ih:ih};
+  }
+  function niceTicks(min,max,count){ var span=max-min||1, step=Math.pow(10,Math.floor(Math.log10(span/count))); var err=span/count/step; step*= err>=5?5: err>=2?2:1; var a=Math.floor(min/step)*step, out=[]; for(var v=a; v<=max+1e-9; v+=step) out.push(Math.round(v*100)/100); return out; }
+  function lineChart(el, o){
+    var vals=o.values, f=vals.filter(nn); if(!f.length){ el.innerHTML='<div class="h"><h3>'+esc(o.title)+'</h3></div><p class="muted">값이 없습니다.</p>'; return; }
+    var lo=Math.min.apply(null,f), hi=Math.max.apply(null,f);
+    if(o.min0) lo=Math.min(0,lo); var padv=(hi-lo)*0.15||1; var yMin=o.min0?0:Math.floor(lo-padv), yMax=o.max100? Math.min(100, Math.ceil(hi+padv)) : Math.ceil(hi+padv); if(o.max100 && hi>=95) yMax=100;
+    var ticks=niceTicks(yMin,yMax,4); yMin=Math.min(yMin,ticks[0]); yMax=Math.max(yMax,ticks[ticks.length-1]);
+    var fr=frame(o,yMin,yMax,ticks), path='';
+    vals.forEach(function(v,i){ if(v==null) return; path += (path?'L':'M')+fr.x(i).toFixed(1)+' '+fr.y(v).toFixed(1)+' '; });
+    var area = path + 'L'+fr.x(fr.n-1).toFixed(1)+' '+fr.y(yMin).toFixed(1)+' L'+fr.x(0).toFixed(1)+' '+fr.y(yMin).toFixed(1)+' Z';
+    var iMax=vals.indexOf(hi), iMin=vals.indexOf(lo);
+    var s='<svg viewBox="0 0 '+W+' '+HH+'" role="img" aria-label="'+esc(o.title)+' 그래프">'+fr.svg;
+    if(o.zeroLine && yMin<0 && yMax>0) s+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+fr.y(0).toFixed(1)+'" y2="'+fr.y(0).toFixed(1)+'" stroke="var(--muted)" stroke-width="1"/>';
+    s+='<path d="'+area+'" fill="'+o.color+'" opacity=".1"/><path d="'+path+'" fill="none" stroke="'+o.color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var ly = fr.y(hi)-10 < PT+8 ? fr.y(hi)+20 : fr.y(hi)-10;
+    s+=dot(fr,iMax,hi,o.color)+'<text class="lbl" x="'+fr.x(iMax).toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle">'+fmt1(hi)+'</text>';
+    if(iMin!==iMax && !(o.min0 && lo===0)) s+=dot(fr,iMin,lo,o.color)+'<text class="lbl" x="'+fr.x(iMin).toFixed(1)+'" y="'+(fr.y(lo)+20).toFixed(1)+'" text-anchor="middle">'+fmt1(lo)+'</text>';
+    s+='<line class="cross" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+fr.ih)+'" visibility="hidden"/><circle class="cdot" r="5" fill="'+o.color+'" stroke="var(--paper)" stroke-width="2" visibility="hidden"/></svg>';
+    el.innerHTML='<div class="h"><h3>'+esc(o.title)+'</h3><span class="u">'+esc(o.unit)+' · 음영은 밤</span></div><div class="sc">'+s+'</div><div class="tip" hidden></div>';
+    hover(el, fr, o, function(i){ return [[o.title, fmt1(vals[i])+' '+o.unit.split(' ')[0]]].concat(o.extra? o.extra(i):[]); }, function(i){ return vals[i]==null? null : fr.y(vals[i]); });
+  }
+  function dot(fr,i,v,color){ return '<circle cx="'+fr.x(i).toFixed(1)+'" cy="'+fr.y(v).toFixed(1)+'" r="4" fill="'+color+'" stroke="var(--paper)" stroke-width="2"/>'; }
+  function barChart(el, o){
+    var vals=o.values, f=vals.filter(nn), hi=Math.max(1, Math.max.apply(null, f.length?f:[1])); var ticks=niceTicks(0, Math.ceil(hi*1.15), 3); var yMax=ticks[ticks.length-1];
+    var fr=frame(o,0,yMax,ticks), bw=Math.min(14, (W-PL-PR)/fr.n-2);
+    var s='<svg viewBox="0 0 '+W+' '+HH+'" role="img" aria-label="'+esc(o.title)+' 그래프">'+fr.svg;
+    vals.forEach(function(v,i){ if(!v) return; var y=fr.y(v), h=fr.y(0)-y; s+='<rect x="'+(fr.x(i)-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="3" fill="'+o.color+'"/>'; });
+    var total = sum(vals), totalTxt = o.total? o.total(total) : (o.times.length+'시간 합계 '+fmt1(total)+' mm');
+    s+='<line class="cross" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+fr.ih)+'" visibility="hidden"/></svg>';
+    el.innerHTML='<div class="h"><h3>'+esc(o.title)+'</h3><span class="u">'+esc(o.unit)+' · '+esc(totalTxt)+'</span></div><div class="sc">'+s+'</div><div class="tip" hidden></div>';
+    hover(el, fr, o, function(i){ var rows=[[o.title, fmt1(vals[i])+' '+o.unit.split(' ')[0]]]; if(o.prob) rows.push(['강수확률', fmt0(o.prob[i])+' %']); return rows.concat(o.extra? o.extra(i):[]); }, null);
+  }
+  function hover(el, fr, o, rows, yOf){
+    var svg=$('svg',el), tip=$('.tip',el), cross=$('.cross',el), cdot=$('.cdot',el);
+    function at(clientX){
+      var rect=svg.getBoundingClientRect(), px=(clientX-rect.left)/rect.width*W; var i=Math.round((px-PL)/((W-PL-PR)/Math.max(1,fr.n-1))); i=Math.max(0,Math.min(fr.n-1,i));
+      var xs=fr.x(i); cross.setAttribute('x1',xs); cross.setAttribute('x2',xs); cross.setAttribute('visibility','visible');
+      if(cdot && yOf){ var yy=yOf(i); if(yy!=null){ cdot.setAttribute('cx',xs); cdot.setAttribute('cy',yy); cdot.setAttribute('visibility','visible'); } else cdot.setAttribute('visibility','hidden'); }
+      var t=kst(o.times[i]); var d=new Date(t.y,t.mo-1,t.d);
+      tip.innerHTML=''; var b=document.createElement('b'); b.textContent=t.mo+'/'+t.d+'('+DOW[d.getDay()]+') '+pad(t.h)+':00'+(o.isDay[i]?' 낮':' 밤'); tip.appendChild(b);
+      rows(i).forEach(function(r){ var div=document.createElement('div'); var k=document.createElement('span'); k.textContent=r[0]; var v=document.createElement('strong'); v.textContent=r[1]; div.appendChild(k); div.appendChild(v); tip.appendChild(div); });
+      tip.hidden=false; var er=el.getBoundingClientRect(); var left=(rect.left-er.left)+(xs/W)*rect.width; var tw=tip.offsetWidth; tip.style.left=Math.min(er.width-tw-4, Math.max(4, left - (left>er.width/2? tw+14 : -14)))+'px'; tip.style.top=(rect.top-er.top+10)+'px';
+    }
+    svg.addEventListener('pointermove', function(e){ at(e.clientX); });
+    svg.addEventListener('pointerleave', function(){ tip.hidden=true; cross.setAttribute('visibility','hidden'); if(cdot) cdot.setAttribute('visibility','hidden'); });
+    svg.setAttribute('tabindex','0'); var ki=0;
+    svg.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); ki=Math.max(0,Math.min(fr.n-1, ki+(e.key==='ArrowRight'?1:-1))); var rect=svg.getBoundingClientRect(); at(rect.left + fr.x(ki)/W*rect.width); } });
+  }
+
+  function toast(m){ var t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200); }
+
+  /* ---- 시작 ---- */
+  if(!R.length){ $('#out').innerHTML = '<div class="err">지역 목록(data/regions.js)이 없습니다. collector/build_regions.py 로 만들어 주세요.</div>'; return; }
+  renderRecent();
+  var h = decodeURIComponent((location.hash||'').slice(1));
+  var start = byKey[h] || byKey[load('last','')];
+  if(start) pick(start);
+  window.addEventListener('hashchange', function(){ var k=decodeURIComponent((location.hash||'').slice(1)); if(byKey[k] && (!cur || regionKey(cur)!==k)) pick(byKey[k]); });
+})();
+</script>
+</body>
+</html>
