@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-01";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-02";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1177,37 +1177,6 @@ window.PROGRAMS = [
   "deadline": null,
   "always": false,
   "link": "https://www.gunsan.go.kr/farm/m2435/view/9836361",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_2dbade85b9",
-  "name": "2026년도 발달장애인 대상 귀농귀촌 교육 신청 공고",
-  "agency": "군산시 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "군산시",
-  "type": "교육",
-  "fields": [
-   "settle",
-   "edu"
-  ],
-  "stages": [
-   "start",
-   "settle"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "2026 년 발달장애인 대상 귀농귀촌 교육 신청에 대하여 아래와 같이 공고합니다. 1. 교 육 명 : 2026 년 발달장애인 귀농귀촌 교육 ‘ 초록마을 농부되기 ’ 2. 교육대상 : 귀농 · 귀촌 및 농업활동에 관심 있는 발달장애인 3. 교육인원 : 12 명 ( 보호자 미포함, 보호자는 반드시 동행해야 하며 1 명당 장애인 3 명까지 신청 가능 ) 4. 신청기간 : 2026. 10. 27.( 화 ) ~ 11. 1.( 일 ) 까",
-  "limit": "",
-  "apply": "군산시 농업기술센터",
-  "period": "게시 2026-10-27",
-  "deadline": "2026-11-01",
-  "always": false,
-  "link": "https://www.gunsan.go.kr/farm/m2435/view/9835840",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
