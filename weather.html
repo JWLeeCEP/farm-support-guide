@@ -132,9 +132,32 @@ section.block+section.block{border-top:1px solid var(--line-2)}
 .chart .h h3{font-size:14.5px}
 .chart .h .u{color:var(--muted);font-size:12.5px}
 .chart .h .legend{margin-left:auto;display:flex;gap:12px;font-size:12.5px;color:var(--muted)}
-.chart .h .seg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
-.chart .h .seg button{font:inherit;font-size:12px;line-height:1;padding:5px 10px;border:0;background:none;color:var(--muted);cursor:pointer}
-.chart .h .seg button.on{background:var(--fg);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.seg button{font:inherit;font-size:12px;line-height:1;padding:5px 10px;border:0;background:none;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--paper)}
+.chart .h .seg{margin-left:auto}
+/* DLI 계산 */
+.dli .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.dli .lab{min-width:88px;font-size:13px;color:var(--muted)}
+.dli .row small{color:var(--muted);font-size:12px}
+.dli .seg button{font-size:13px;padding:7px 12px}
+.dli input[type=number]{width:72px;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);text-align:right}
+.dli .formula{margin:4px 0 12px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:13px;line-height:1.6}
+.dli .formula b{font-family:var(--mono)}
+.dli table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dli th,.dli td{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+.dli th{color:var(--muted);font-weight:500;font-size:12px}
+.dli td:first-child,.dli th:first-child,.dli td:nth-child(2),.dli th:nth-child(2){text-align:left}
+.dli td.n{font-family:var(--mono);font-size:15px}
+.dli td.n b{font-weight:700}
+.dli td.barc{width:34%;min-width:120px}
+.dli .bar{height:10px;border-radius:5px;background:var(--line-2);overflow:hidden}
+.dli .bar i{display:block;height:100%;background:var(--straw2);border-radius:5px}
+.dli .bar i.out{background:var(--line);opacity:.9}
+.dli td.muted,.dli .ref{color:var(--muted);font-size:12.5px}
+.dli .ref{margin:12px 0 0;line-height:1.6}
+.dli .ref b{color:var(--fg);font-weight:500}
+@media (max-width:700px){.dli td.barc{display:none}.dli th.barc{display:none}}
 .chart .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--temp);vertical-align:middle;margin-right:5px}
 .chart .legend i.bar{height:10px;width:10px;border:0;background:var(--rain);border-radius:2px}
 .chart .sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
@@ -568,19 +591,50 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           + (sd? '<li>강수확률 <b>'+fmt0(sd.pp)+'%</b></li><li>강수량 <b>'+fmt1(sd.pr)+' mm</b></li><li>돌풍 <b>'+fmt0(sd.gust)+' m/s</b></li><li>해 <b>'+sd.rise+'–'+sd.set+'</b></li>' : '')+'</ul></div>'; }).join('')
       + '</div></section>';
 
+    html += '<section class="block" id="dli-sec"><div class="sec-h"><h2>하루 광량 DLI 계산</h2><span class="sub">오늘부터 예측 마지막 날까지 · 온실은 피복 투과율과 차광만큼 줄여 계산 · 설정은 이 기기에 저장</span></div><div class="panel dli"><div id="dli-ctl"></div><div id="dli-out"></div></div></section>';
+
     html += '<section class="block"><div class="sec-h"><h2>이 정보는 이렇게 만들었습니다</h2></div><div class="about">'
       + '<div class="panel"><h3>읍·면 예측 (기상청)</h3><p>기상청 <a href="https://energy.kma.go.kr/kmaem/portal/map/solar-pre-map.do" target="_blank" rel="noopener">재생에너지 기상정보 플랫폼 · 기상 예측</a>이 읍·면·동마다 제공하는 KIM 수치모델 예측값(기온·습도·수평면일사량·하/중/상층 운량, 1시간 간격)입니다. 서버가 하루 4번 받아 <code>data/fc/</code>에 저장하고 화면은 그 파일을 읽습니다. 이번 자료: '+esc(file.fetched.slice(0,16).replace('T',' '))+' 수집, 예측 시작 '+esc(area.t0.replace('T',' '))+'.</p><p>전운량은 하·중·상층 운량을 겹쳐 계산한 값이고, 낮/밤은 일사량으로 구분했습니다.</p></div>'
-      + '<div class="panel"><h3>일사량 단위 환산</h3><p>플랫폼은 수평면 일사량을 <b>1시간 누적 Wh/m²</b>로 줍니다. 1시간 동안 쌓인 Wh/m² 는 그 시간의 <b>평균 W/m²</b>와 숫자가 같아서 그대로 W/m² 로 표시합니다.</p><p><b>PPFD</b>(광합성 유효 광량자속, µmol/m²·s) 는 전천 일사 중 광합성에 쓰이는 400~700 nm 비율을 약 45%, 그 에너지 1 J 당 광량자를 4.57 µmol 로 보아 <b>W/m² × '+PPFD_PER_W+'</b> 로 계산했습니다. 햇빛 기준 근사값이라 구름·시간대에 따라 ±10% 정도 차이가 날 수 있고, 하우스 안은 피복 투과율(보통 60~80%)을 곱해야 합니다.</p><p><b>DLI</b>(하루 광량, mol/m²·일) 는 PPFD 를 하루 동안 더한 값입니다. 하루 합계 MJ/m² 는 Wh/m² 합 ÷ 277.78 입니다.</p></div>'
+      + '<div class="panel"><h3>일사량 단위 환산</h3><p>플랫폼은 수평면 일사량을 <b>1시간 누적 Wh/m²</b>로 줍니다. 1시간 동안 쌓인 Wh/m² 는 그 시간의 <b>평균 W/m²</b>와 숫자가 같아서 그대로 W/m² 로 표시합니다.</p><p><b>PPFD</b>(광합성 유효 광량자속, µmol/m²·s) 는 전천 일사 중 광합성에 쓰이는 400~700 nm 비율을 약 45%, 그 에너지 1 J 당 광량자를 4.57 µmol 로 보아 <b>W/m² × '+PPFD_PER_W+'</b> 로 계산했습니다. 햇빛 기준 근사값이라 구름·시간대에 따라 ±10% 정도 차이가 날 수 있고, 하우스 안은 피복 투과율(보통 60~80%)을 곱해야 합니다.</p><p><b>DLI</b>(하루 광량, mol/m²·일) 는 PPFD 를 하루 동안 더한 값입니다. 하루 합계 MJ/m² 는 Wh/m² 합 ÷ 277.78 입니다. "하루 광량 DLI 계산" 구역에서 온실을 고르면 외부 DLI 에 피복 투과율(기본 70%)과 차광 비율(1 − 차광%)을 곱해 온실 안 값을 냅니다.</p></div>'
       + '<div class="panel"><h3>지금 날씨 (관측)</h3><p>같은 플랫폼의 ASOS 정시 관측값입니다. 전국 약 100곳 관측소 중 가장 가까운 곳을 보여 주며 매시간 갱신됩니다. 관측소와 농장이 멀거나 지형이 다르면 기온이 2~4℃, 바람은 그 이상 다를 수 있습니다.</p></div>'
       + '<div class="panel"><h3>보조 예보 (강수·바람)</h3><p>플랫폼 예측에는 강수와 바람이 없어서, 그 두 가지만 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>(국제 수치모델, 브라우저가 직접 호출)로 보충합니다. "(보조 예보)"라고 적힌 항목이 그것입니다. 공식 강수·바람 예보와 특보는 <a href="https://www.weather.go.kr/w/weather/forecast/short-term.do" target="_blank" rel="noopener">날씨누리 동네예보</a>를 확인하세요.</p></div>'
       + '<div class="panel"><h3>농작업 주의 기준</h3><ul><li>서리 가능: 48시간 최저 3℃ 이하 · 동해: 0℃ 이하</li><li>더위: 최고 30℃ 이상 · 폭염: 33℃ 이상</li><li>다습: 48시간 중 24시간 이상 습도 85% 이상 · 건조: 30% 미만 12시간 이상</li><li>일사량 적음: 내일 합계 6 MJ/m² 미만이고 5일 중 최대의 절반 미만</li><li>바람 강함/강풍: 돌풍 14/20 m/s 이상 · 호우: 하루 20/50 mm 이상 (보조)</li><li>살포 적기: 3일 안 06~18시, 강수확률 20% 미만·풍속 3 m/s 미만·30℃ 미만 (보조)</li></ul><p style="margin-top:8px">작목·시설에 맞게 바꾸려면 이 페이지의 <code>farmAlerts</code> 부분을 고치면 됩니다.</p></div>'
       + '</div></section>';
     $('#fc').innerHTML = html;
+    renderDli(days, tkey);
     drawCharts(S, supp);
     $('#foot-updated').textContent = '예측 '+file.fetched.slice(5,16).replace('T',' ')+' 수집'+(OBS? ' · 관측 '+OBS.time.slice(5,16).replace('T',' ') : '');
     $('#tbl-toggle').addEventListener('click', function(){ var t=$('#hour-table'); t.hidden=!t.hidden; this.textContent = t.hidden? S.n+'시간 표로 보기' : '표 닫기'; if(!t.hidden && !t.innerHTML) t.innerHTML = hourTable(S, supp); });
   }
 
+  /* ---- 하루 광량 DLI 계산 (노지/온실, 피복 투과율, 차광) ---- */
+  var DLI_DEFAULT = {site:'open', trans:70, shade:0};   // 온실 기본: 외부 일사의 70% 투과, 무차광
+  var SHADES = [0, 50, 70, 90];                           // 차광 구동 선택지 (%)
+  var dliCfg = (function(){ var c = load('dli', {}); return {site: c.site==='gh'? 'gh':'open', trans: isFinite(+c.trans)? +c.trans : DLI_DEFAULT.trans, shade: SHADES.indexOf(+c.shade)>=0? +c.shade : 0}; })();
+  function segBtn(k, v, label, cur){ return '<button type="button" data-k="'+k+'" data-v="'+v+'"'+(String(v)===String(cur)? ' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+label+'</button>'; }
+  function renderDli(days, tkey){
+    var ctl = $('#dli-ctl'), out = $('#dli-out'); if(!ctl || !out) return;
+    var c = dliCfg, gh = c.site==='gh', trans = Math.max(0, Math.min(100, c.trans)), shade = c.shade;
+    var factor = gh ? (trans/100)*(1-shade/100) : 1;
+    ctl.innerHTML = '<div class="row"><span class="lab">장소</span><span class="seg" role="group" aria-label="장소">'+segBtn('site','open','노지 (외부 그대로)',c.site)+segBtn('site','gh','온실·하우스',c.site)+'</span></div>'
+      + (gh ? '<div class="row"><span class="lab">피복 투과율</span><label><input type="number" id="dli-trans" min="0" max="100" step="5" value="'+trans+'" aria-label="피복 투과율 퍼센트"> %</label><small>외부 일사 중 안으로 들어오는 비율. 새 비닐 70~80%, 오래된 비닐·이중 피복 50~65% 정도</small></div>'
+        + '<div class="row"><span class="lab">차광 구동</span><span class="seg" role="group" aria-label="차광">'+SHADES.map(function(s){ return segBtn('shade', s, s? s+'% 차광' : '무차광', shade); }).join('')+'</span><small>차광막을 치는 비율만큼 더 줄입니다</small></div>'
+        + '<div class="formula">온실 안 DLI = 외부 DLI × 투과율 <b>'+fmt0(trans)+'%</b>'+(shade? ' × (1 − 차광 <b>'+shade+'%</b>)' : '')+' = 외부의 <b>'+fmt0(factor*100)+'%</b></div>'
+        : '<div class="formula">노지 DLI = 예측 일사량(W/m²)을 PPFD 로 바꿔 하루 동안 더한 값 (W/m² × '+PPFD_PER_W+' × 3600 ÷ 10⁶)</div>');
+    var full = days.filter(function(d){ return d.full; }), maxD = Math.max.apply(null, days.map(function(d){ return d.dli||0; })) || 1;
+    var rows = days.map(function(d){
+      var dd = dateOf(d.date), inner = d.dli==null? null : d.dli*factor, pct = d.dli? Math.max(2, (d.dli/maxD*100)) : 0;
+      return '<tr><td>'+(d.date===tkey? '오늘' : DOW[dd.getDay()]+'요일')+' <small>'+d.date.slice(5).replace('-','/')+'</small></td><td>'+skyIcon(d.tc,true)+' '+esc(skyText(d.tc))+'</td>'
+        + '<td class="n">'+fmt1(d.dli)+'</td>'+(gh? '<td class="n"><b>'+fmt1(inner)+'</b></td>' : '')
+        + '<td class="barc"><div class="bar">'+(gh? '<i class="out" style="width:'+pct.toFixed(0)+'%"><i style="width:'+(factor*100).toFixed(0)+'%"></i></i>' : '<i style="width:'+pct.toFixed(0)+'%"></i>')+'</div></td>'
+        + '<td class="muted">'+(d.full? '' : (d.firstHour>0? d.firstHour+'시부터 ' : '')+d.hours+'시간분만')+'</td></tr>'; }).join('');
+    var mean = full.length? avg(full.map(function(d){ return d.dli*factor; })) : null;
+    out.innerHTML = '<table><thead><tr><th>날짜</th><th>하늘</th><th>외부 DLI<br><small>mol/m²·일</small></th>'+(gh? '<th>온실 안 DLI<br><small>mol/m²·일</small></th>' : '')+'<th class="barc"></th><th></th></tr></thead><tbody>'+rows+'</tbody>'
+      + (mean!=null? '<tfoot><tr><td colspan="2">온전한 날 평균 ('+full.length+'일)</td><td class="n">'+fmt1(avg(full.map(function(d){ return d.dli; })))+'</td>'+(gh? '<td class="n"><b>'+fmt1(mean)+'</b></td>' : '')+'<td class="barc"></td><td></td></tr></tfoot>' : '')+'</table>'
+      + '<p class="ref">참고로 흔히 드는 작물별 필요 DLI(mol/m²·일)는 <b>잎채소 12~17</b>, <b>딸기 15~20</b>, <b>오이·고추·파프리카 20~30</b>, <b>토마토 20~30</b> 정도입니다. 품종·재배 단계에 따라 다르니 기준값은 재배 지침을 확인하세요. 겨울 온실은 외부 DLI 가 낮고 투과율까지 곱해져 보광이 필요한 날이 많습니다.</p>';
+    Array.prototype.forEach.call(ctl.querySelectorAll('.seg button'), function(b){ b.addEventListener('click', function(){ var k=b.getAttribute('data-k'), v=b.getAttribute('data-v'); dliCfg[k] = k==='shade'? +v : v; save('dli', dliCfg); renderDli(days, tkey); }); });
+    var inp = $('#dli-trans'); if(inp) inp.addEventListener('change', function(){ var v=+inp.value; dliCfg.trans = isFinite(v)? Math.max(0, Math.min(100, v)) : DLI_DEFAULT.trans; save('dli', dliCfg); renderDli(days, tkey); });
+  }
   function hourTable(S, supp){
     var rows='';
     for(var i=S.idxNow;i<S.n;i++){ var t=kst(S.times[i]); var sp=suppAt(supp, S.times[i]);
