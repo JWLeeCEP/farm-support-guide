@@ -155,9 +155,17 @@ section.block+section.block{border-top:1px solid var(--line-2)}
 .dli .bar i{display:block;height:100%;background:var(--straw2);border-radius:5px}
 .dli .bar i.out{background:var(--line);opacity:.9}
 .dli td.muted,.dli .ref{color:var(--muted);font-size:12.5px}
+.dli .crop{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)}
+.dli .crop h4{font-size:14px;margin:0 0 8px}
+.dli .crop table{font-size:13px}
+.dli .crop th,.dli .crop td{text-align:left;white-space:normal;padding:6px 8px;vertical-align:top}
+.dli .crop td:first-child{font-weight:500;white-space:nowrap}
+.dli .crop td small{color:var(--muted);font-size:11px}
+.dli .crop td:last-child{color:var(--muted);font-size:12px;white-space:nowrap}
+@media (max-width:700px){.dli .crop td:last-child,.dli .crop th:last-child{display:none}}
 .dli .ref{margin:12px 0 0;line-height:1.6}
 .dli .ref b{color:var(--fg);font-weight:500}
-@media (max-width:700px){.dli td.barc{display:none}.dli th.barc{display:none}}
+@media (max-width:700px){.dli td.barc{display:none}.dli th.barc{display:none}.dli td.muted{white-space:normal;max-width:110px}}
 .chart .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--temp);vertical-align:middle;margin-right:5px}
 .chart .legend i.bar{height:10px;width:10px;border:0;background:var(--rain);border-radius:2px}
 .chart .sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
@@ -611,6 +619,24 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   var DLI_DEFAULT = {site:'open', trans:70, shade:0};   // 온실 기본: 외부 일사의 70% 투과, 무차광
   var SHADES = [0, 50, 70, 90];                           // 차광 구동 선택지 (%)
   var dliCfg = (function(){ var c = load('dli', {}); return {site: c.site==='gh'? 'gh':'open', trans: isFinite(+c.trans)? +c.trans : DLI_DEFAULT.trans, shade: SHADES.indexOf(+c.shade)>=0? +c.shade : 0}; })();
+  /* 작물별 적정 DLI 참고표. 값은 온실 안(작물 위치)에서 받는 DLI 기준이라 온실을 골랐을 때의 '온실 안 DLI' 와 견줍니다.
+     출처: 미국 주립대 농업지도(Cooperative Extension) 발간물과 네덜란드 원예조명 자료. USDA-ARS 자체 발간 작물별 DLI 표는 찾지 못해 넣지 않았습니다. */
+  var CROP_DLI_HTML = '<div class="crop"><h4>작물별 적정 DLI 참고 (mol/m²·일, 작물 위치 기준)</h4>'
+    + '<table><thead><tr><th>작물</th><th>적정 범위</th><th>최소·주의</th><th>출처</th></tr></thead><tbody>'
+    + '<tr><td>상추·잎채소</td><td>12~17 <small>VT</small> · 14~18 <small>MSU</small> · 17 <small>Cornell</small></td><td>연중 생산 최소 12 <small>NL</small> · 환기 부족 시 13~14 (팁번) <small>Cornell</small></td><td>VT·MSU·Cornell·NL</td></tr>'
+    + '<tr><td>시금치</td><td>14~20</td><td></td><td>VT</td></tr>'
+    + '<tr><td>허브</td><td>바질 15~25 · 고수 15~20 · 파슬리 10~15</td><td></td><td>VT</td></tr>'
+    + '<tr><td>딸기</td><td>20~25</td><td>최소 10~12 · 30 초과는 스트레스</td><td>OSU</td></tr>'
+    + '<tr><td>토마토</td><td>20~30 <small>VT</small></td><td>고설(하이와이어) 최소 25~30 <small>MSU</small> · 연중 생산 최소 12, 3.1 미만이면 낙화 <small>NL</small></td><td>VT·MSU·NL</td></tr>'
+    + '<tr><td>오이</td><td>20~30 <small>VT</small></td><td>고설 최소 25~30 <small>MSU</small> · 연중 생산 최소 12 <small>NL</small></td><td>VT·MSU·NL</td></tr>'
+    + '<tr><td>고추·파프리카</td><td>토마토·오이와 같은 \'매우 높음\' 등급</td><td>연중 생산 최소 12 <small>NL</small></td><td>NL</td></tr>'
+    + '<tr><td>가지</td><td>토마토·오이와 같은 \'매우 높음\' 등급</td><td>연중 생산 최소 12 <small>NL</small></td><td>NL</td></tr>'
+    + '<tr><td>애호박</td><td>20~30</td><td></td><td>VT</td></tr>'
+    + '<tr><td>육묘(모종)</td><td>오이·호박·양배추·상추 10~15 · 가지·고추·토마토 15~20 <small>e-GRO</small> · 일반 5~10 <small>VT</small></td><td>상추 육묘는 22까지 <small>Cornell</small></td><td>e-GRO·VT·Cornell</td></tr>'
+    + '<tr><td>마이크로그린</td><td>9~12</td><td></td><td>VT</td></tr>'
+    + '<tr><td>등급 구분</td><td colspan="2">저광 3~6 · 중 6~12 · 고 12~18 · 매우 고 18 이상 <small>Purdue</small> · 보통 10~20 · 높음 20~30 · 매우 높음 30~50 <small>NL</small></td><td>Purdue·NL</td></tr>'
+    + '</tbody></table>'
+    + '<p class="ref">값은 품종·재배 단계·온도에 따라 달라지는 참고 범위입니다. <b>VT</b> 버지니아공대 농업지도 SPES-720 "Calculating and Using Daily Light Integral" 표 3 · <b>MSU</b> 미시간주립대 농업지도(E. Runkle) 보광 투자 안내 · <b>Cornell</b> 코넬대 CEA 수경 상추 지침(GPN 2016) · <b>OSU</b> 오하이오주립대 CEA 센터 "Photosynthetic Lighting" · <b>e-GRO</b> 미국 주립대 연합 e-GRO Alert 2025 "Managing DLI to Improve Vegetable Transplant Quality" · <b>Purdue</b> 퍼듀대 농업지도 HO-238-W · <b>NL</b> 네덜란드 원예 보광 지침서(Spaargaren 2001, Philips, 독일 하노버 LVG 연구소 최소 광량 포함) 표 6.19. 와게닝겐대(WUR) 2024 총설은 빛이 1% 늘면 수량이 0.5~1% 는다고 정리합니다.</p></div>';
   function segBtn(k, v, label, cur){ return '<button type="button" data-k="'+k+'" data-v="'+v+'"'+(String(v)===String(cur)? ' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+label+'</button>'; }
   function renderDli(days, tkey){
     var ctl = $('#dli-ctl'), out = $('#dli-out'); if(!ctl || !out) return;
@@ -631,7 +657,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     var mean = full.length? avg(full.map(function(d){ return d.dli*factor; })) : null;
     out.innerHTML = '<table><thead><tr><th>날짜</th><th>하늘</th><th>외부 DLI<br><small>mol/m²·일</small></th>'+(gh? '<th>온실 안 DLI<br><small>mol/m²·일</small></th>' : '')+'<th class="barc"></th><th></th></tr></thead><tbody>'+rows+'</tbody>'
       + (mean!=null? '<tfoot><tr><td colspan="2">온전한 날 평균 ('+full.length+'일)</td><td class="n">'+fmt1(avg(full.map(function(d){ return d.dli; })))+'</td>'+(gh? '<td class="n"><b>'+fmt1(mean)+'</b></td>' : '')+'<td class="barc"></td><td></td></tr></tfoot>' : '')+'</table>'
-      + '<p class="ref">참고로 흔히 드는 작물별 필요 DLI(mol/m²·일)는 <b>잎채소 12~17</b>, <b>딸기 15~20</b>, <b>오이·고추·파프리카 20~30</b>, <b>토마토 20~30</b> 정도입니다. 품종·재배 단계에 따라 다르니 기준값은 재배 지침을 확인하세요. 겨울 온실은 외부 DLI 가 낮고 투과율까지 곱해져 보광이 필요한 날이 많습니다.</p>';
+      + CROP_DLI_HTML;
     Array.prototype.forEach.call(ctl.querySelectorAll('.seg button'), function(b){ b.addEventListener('click', function(){ var k=b.getAttribute('data-k'), v=b.getAttribute('data-v'); dliCfg[k] = k==='shade'? +v : v; save('dli', dliCfg); renderDli(days, tkey); }); });
     var inp = $('#dli-trans'); if(inp) inp.addEventListener('change', function(){ var v=+inp.value; dliCfg.trans = isFinite(v)? Math.max(0, Math.min(100, v)) : DLI_DEFAULT.trans; save('dli', dliCfg); renderDli(days, tkey); });
   }
