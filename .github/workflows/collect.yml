@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # Actions 탭에서 수동 실행
   push:
     branches: [main]
-    paths: ["index.html", "data/programs.curated.json", "collector/**"]
+    paths: ["index.html", "weather.html", "data/programs.curated.json", "data/regions.js", "collector/**"]
 
 permissions:
   contents: write
