@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-02";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-03";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1088,39 +1088,6 @@ window.PROGRAMS = [
   "first_seen": "2026-12-01"
  },
  {
-  "id": "n_9c1e85d974",
-  "name": "2027년 원예농산물 시설장비 지원사업 대상자 공모",
-  "agency": "군산시 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "군산시",
-  "type": "공모",
-  "fields": [
-   "facility",
-   "market",
-   "edu"
-  ],
-  "stages": [
-   "start",
-   "settle",
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "2027년 원예농산물 시설장비 지원사업 대상자를 아래와 같이 공모하오니 많은 관심바랍니다. ○ 사업개요 1. 사 업 명 : 2027년 원예농산물 시설·장비 지원사업 2. 사업대상 : 영농조합법인, 농업회사법인, 농협협동조합, 조합공동사업법인, 김치가공업체, 지자체(공공·학교급식지원센터 운영) - 원예농산물 취급액(전년 또는 전전년)이 연간 5억원 이상인 법인 3. 지원내용 : 산지저온시설 및 저온수송차량, 선별장 신규 설치 및",
-  "limit": "",
-  "apply": "군산시 농업기술센터",
-  "period": "게시 2026-10-26",
-  "deadline": "2026-11-02",
-  "always": false,
-  "link": "https://www.gunsan.go.kr/farm/m2500/view/9835777",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
   "id": "n_7eb3ffec1d",
   "name": "2026년 농업인 안전실천 역량강화교육(2기) 신청 안내",
   "agency": "군산시 농업기술센터",
@@ -1890,5 +1857,71 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-01"
+ },
+ {
+  "id": "n_8fda322544",
+  "name": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정)",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정) 주애진 푸드테크정책과 2026.12.02 45 농림축산식품부 공고 제2026-621호 (관련: 농림축산식품부 공고 제2026-583호) 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공모 내용 중 일부 수정 사항이 있어 변경 공고합니다. * (별첨) 자료는 수정 없음 1. 접수기간 (기존) □ 공고·신청기간: 2026.11.13.(금)∼12.15.(화)",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-02",
+  "deadline": "2026-12-15",
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582479/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-02"
+ },
+ {
+  "id": "n_417a1a5dd0",
+  "name": "2027년 영농부산물 안전처리 지원사업 파쇄지원단 모집 안내",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [
+   "crop",
+   "risk"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "미세먼지 저감 및 산불 예방 등을 위한 2027년 영농부산물 안전처리 지원사업 파쇄지원단을 다음과 같이 모집합니다. 1. 신청기간 : 2026. 12. 2.(수) ~ 12. 31.(목) 18:00 까지 2. 사 업 량 : 1개소 3. 사업대상 : 농업인단체(지도자, 4-H 등), 품목단체 등 4. 사업내용 : 밭작물 및 과수 잔가지 등 영농부산물 파쇄 지원 5. 주요내용 : 붙임참조 붙임 1. 2027년 영농부산물 안전처리 지",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-02",
+  "deadline": "2026-12-31",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1423555",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-03"
  }
 ];
