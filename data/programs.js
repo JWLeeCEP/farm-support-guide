@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-04";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-05";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1423,38 +1423,6 @@ window.PROGRAMS = [
   "deadline": null,
   "always": false,
   "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=835743",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_758640dc0c",
-  "name": "2026년 하반기 도시민 귀농체험학교 모집",
-  "agency": "고창군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "고창군",
-  "type": "교육",
-  "fields": [
-   "settle",
-   "market",
-   "edu"
-  ],
-  "stages": [
-   "pre",
-   "start"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "2026년 하반기 도시민 귀농체험학교 모집 작성자 : 농업기술센터 작성일 : 2026.10.12 조회수 : 595 신청기간 2026-10-12 ~ 2026-11-04 담당자번호 063-560-8826 귀농귀촌을 희망하는 도시민에게 고창군을 소개하고 농업·농촌을 미리 체험할 수 있도록 지원하는 2026년 하반기 도시민 귀농체험학교를 진행할 예정이오니, 아래 내용을 확인하시어 기간 내 신청해 주시기 바랍니다. 1. 교 육 명: 2",
-  "limit": "",
-  "apply": "고창군 농업기술센터",
-  "period": "게시 2026-10-12",
-  "deadline": "2026-11-04",
-  "always": false,
-  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=835721",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
