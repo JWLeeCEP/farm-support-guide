@@ -1,5 +1,5 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-05";
+window.PROGRAMS_UPDATED = "2026-12-06";
 window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
