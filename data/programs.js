@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-07";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-08";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1891,5 +1891,37 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-03"
+ },
+ {
+  "id": "n_3762f9e1c7",
+  "name": "2027년 로컬푸드 소비자 신뢰구축사업 시행주체 공모 알림",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "공모",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "가. 사 업 명 : 2027년 로컬푸드 소비자 신뢰구축사업 나. 공모기간 : 2026. 12. 3. ~ 12. 17.(15일간) 다. 사 업 비 : 48백만원(도비 100%) 라. 공모대상 : 소비자기본법 제29조에 따른 도내 단체(기관) 마. 접수방법 : 방문접수(전북특별자치도)",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-08",
+  "deadline": "2026-12-17",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1423828",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-08"
  }
 ];
