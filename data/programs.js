@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-11";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-12";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1662,36 +1662,6 @@ window.PROGRAMS = [
   "deadline": "2026-11-27",
   "always": false,
   "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372046",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_0d9655f4dd",
-  "name": "(재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집",
-  "agency": "부안군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "부안군",
-  "type": "보조",
-  "fields": [
-   "settle"
-  ],
-  "stages": [
-   "start",
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "(재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집 작성자 : 농업기술센터 작성일 : 2026.10.27 조회수 : 558 제목 (재공고)2026년 청년농업인 R&D 기술창업 통합관리 지원사업 모집 작성자 농업기술센터 부안군 농업기술센터 농촌지원과 공고 제2026-15호 청년농업인 R&D 기술창업 통합관리 지원사업 모집(재공고) 공공연구기관의 농업 R&D 기술성과를 청년농업인의 창업 자원으로 활용하여 연구성과",
-  "limit": "",
-  "apply": "부안군 농업기술센터",
-  "period": "게시 2026-10-27",
-  "deadline": "2026-11-11",
-  "always": false,
-  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=371110",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
