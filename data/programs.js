@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-13";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 47, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-14";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -205,7 +205,16 @@ window.PROGRAMS = [
    "농업경영체 등록확인서",
    "장비 견적서"
   ],
-  "notices": []
+  "notices": [
+   {
+    "title": "한국형 스마트팜 수출지원센터 추진계획 및 선정계획 공고(농림축산식품부 2026-637)",
+    "url": "http://www.mafra.go.kr/bbs/home/791/582597/artclView.do",
+    "sigungu": null,
+    "region": "전국",
+    "deadline": null,
+    "posted": "2026-12-14"
+   }
+  ]
  },
  {
   "id": "p05",
