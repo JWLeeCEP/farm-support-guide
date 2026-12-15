@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-14";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 48, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-16";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 49, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1924,5 +1924,38 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-11"
+ },
+ {
+  "id": "n_afa635ed69",
+  "name": "2027년 고창군 체류형 농업창업지원센터 입교생 모집 공고",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": {
+   "min": 18,
+   "max": 65
+  },
+  "facility": false,
+  "target": "",
+  "content": "2027년 고창군 체류형 농업창업지원센터 입교생 모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.15 조회수 : 96 신청기간 2026-12-15 ~ 2027-01-14 담당자번호 063-560-8865,8882,8880 2027년 고창군 체류형 농업창업지원센터 입교생을 아래와 같이 모집하오니, 관심있는 분들의 신청 바랍니다. ○ 모집기간 : 2026. 12. 15.( 화 ) ~ 2027. 1. 14.( 목 ) ○ ",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-12-15",
+  "deadline": "2027-01-01",
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=840472",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-16"
  }
 ];
