@@ -2425,6 +2425,33 @@
    "facility": false,
    "last_seen": "2026-12-16",
    "hidden": false
+  },
+  "n_89bfeadfb9": {
+   "id": "n_89bfeadfb9",
+   "source": "gimje_atc",
+   "title": "2026년 축분고속발효시설 지원사업 신청 알림",
+   "url": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=378809",
+   "posted": "2026-12-22",
+   "first_seen": "2026-12-16",
+   "region": "전북",
+   "sigungu": "김제시",
+   "agency": "김제시 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-12-16",
+   "summary": "2026년 축분고속발효시설 지원사업 신청 알림 축산진흥과 063-540-3678 2026.12.16 21 담당부서 축산진흥과 연락처 063-540-3678 사 업 명 : 2026년 축분고속발효시설지원사업 신청기한 : 2026. 12. 22.(화) 신청장소 : 읍면동 행정복지센터 문의사항 : 김제시 축산진흥과 친환경축산팀(063-540-3678 ) 1. 사업개요 사업명 사업대상 사업량 지원단가 보조율 사업비 ( 천원 ) 사업내용",
+   "fields": [
+    "fund",
+    "crop",
+    "livestock"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "보조",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-16",
+   "hidden": false
   }
  }
 }

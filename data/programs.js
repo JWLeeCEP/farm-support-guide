@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
 window.PROGRAMS_UPDATED = "2026-12-16";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 49, "failed": ["namwon_atc"]};
+window.PROGRAMS_STATS = {"sources": 20, "notices": 50, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1953,6 +1953,37 @@ window.PROGRAMS = [
   "deadline": "2027-01-01",
   "always": false,
   "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=840472",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-16"
+ },
+ {
+  "id": "n_89bfeadfb9",
+  "name": "2026년 축분고속발효시설 지원사업 신청 알림",
+  "agency": "김제시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "김제시",
+  "type": "보조",
+  "fields": [
+   "fund",
+   "crop",
+   "livestock"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2026년 축분고속발효시설 지원사업 신청 알림 축산진흥과 063-540-3678 2026.12.16 21 담당부서 축산진흥과 연락처 063-540-3678 사 업 명 : 2026년 축분고속발효시설지원사업 신청기한 : 2026. 12. 22.(화) 신청장소 : 읍면동 행정복지센터 문의사항 : 김제시 축산진흥과 친환경축산팀(063-540-3678 ) 1. 사업개요 사업명 사업대상 사업량 지원단가 보조율 사업비 ( 천원 ) 사업내용",
+  "limit": "",
+  "apply": "김제시 농업기술센터",
+  "period": "게시 2026-12-22",
+  "deadline": "2027-12-16",
+  "always": false,
+  "link": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=378809",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
