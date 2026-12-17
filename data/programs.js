@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-16";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 50, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-17";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 51, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1988,5 +1988,35 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-16"
+ },
+ {
+  "id": "n_cd8978e5a8",
+  "name": "2027년 예비농업인 역량강화 사업 교육기관 공모 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "교육",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 예비농업인 역량강화 사업 교육기관 공모 공고 고은정 청년농육성정책팀 2026.12.17 43 2027년 예비농업인 역량강화 사업 교육기관 공모를 위해 붙임과 같이 공고합니다. 2027년 예비농업인 역량강화 사업 교육기관 공모 공고.hwpx 791 / 30CBD754-C681-67F8-6975-A9037F632967.hwpx (파일 용량 : 181 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-17",
+  "deadline": null,
+  "always": false,
+  "link": "http://www.mafra.go.kr/bbs/home/791/582643/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-17"
  }
 ];
