@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-17";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 51, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-18";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 53, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -2018,5 +2018,66 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-17"
+ },
+ {
+  "id": "n_cbb585fadf",
+  "name": "2027년 기술연구과 친환경기술분야 지원사업 ...",
+  "agency": "무주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "무주군",
+  "type": "보조",
+  "fields": [
+   "crop",
+   "risk",
+   "edu"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "공지사항 [농업기술] 2027년 기술연구과 친환경기술분야 지원사업 추진계획 홍보 및 신청 안내 조회수 : 158 작성자 : 기술연구과 작성일 : 2026-12-17 문의처 : 063-320-2858 첨부파일 2027년 친환경기술분야 지원사업 추진계획.pdf 미리보기 2027년 친환경기술분야 지원사업 신청안내 1. 신청기간: 2026. 12. 18. ~ 2027. 2. 19. 18시(사업별 상이) 2. 사업량: 5개 사업 - 벼",
+  "limit": "",
+  "apply": "무주군 농업기술센터",
+  "period": "게시 2026-12-17",
+  "deadline": "2027-02-19",
+  "always": false,
+  "link": "https://www.muju.go.kr/planweb/board/view.9is?dataUid=4028a6d2a1f14cc401a2829f87f7020a&page=1&contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a&searchType=&keyword=&categoryUid1=&categoryUid2=&categoryUid3=",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-18"
+ },
+ {
+  "id": "n_2a68549b86",
+  "name": "고창규방공예연구회 회원을 모집합니다",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "모집",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "고창규방공예연구회 회원을 모집합니다 작성자 : 농업기술센터 작성일 : 2026.12.17 조회수 : 212 신청기간 2026-12-17 ~ 2027-02-28 담당자번호 063-560-8836 규방공예연구회 회원 모집 모집대상: 자수와 천아트를 열심히 배우고 함께 성장하실 분 모집인원: 10명 활동내용: 프랑스 자수, 천아트 문의전화: 회장 김보영 010-8009-8139 *재료비는 자부담입니다* 관심 있으신 분의 많은 참여 ",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-12-17",
+  "deadline": "2027-02-28",
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=840621",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-18"
  }
 ];
