@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-18";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 53, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-19";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 60, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -209,6 +209,14 @@ window.PROGRAMS = [
    {
     "title": "한국형 스마트팜 수출지원센터 추진계획 및 선정계획 공고(농림축산식품부 2026-637)",
     "url": "http://www.mafra.go.kr/bbs/home/791/582597/artclView.do",
+    "sigungu": null,
+    "region": "전국",
+    "deadline": null,
+    "posted": "2026-12-14"
+   },
+   {
+    "title": "한국형 스마트팜 수출지원센터 추진계획 및 선정계획 공고(농림축산식품부 2026-637)",
+    "url": "https://www.mafra.go.kr/bbs/home/791/582597/artclView.do",
     "sigungu": null,
     "region": "전국",
     "deadline": null,
@@ -1181,36 +1189,6 @@ window.PROGRAMS = [
   "first_seen": "2026-12-01"
  },
  {
-  "id": "n_b2f1b79652",
-  "name": "2027년 토양개량제 지원사업 추가·변경 신청 접수 알림",
-  "agency": "완주군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "완주군",
-  "type": "보조",
-  "fields": [
-   "land",
-   "crop"
-  ],
-  "stages": [
-   "settle"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "제목 2027년 토양개량제 지원사업 추가·변경 신청 접수 알림 작성자 사업소 등록일 2026-11-09 연락처 063-290-3333 2027년 토양개량제 지원사업 추가·변경 신청 기간을 아래와 같이 알려드립니다. 가. 신청기간 : 2026. 11. 18.(수)까지 나. 주요내용 : 2027년도에 공급 예정인 읍면( 삼례읍, 고산면, 비봉면, 동상면 ) 농지 대상으로 추가 ·변경 신청 다. 신청대상 : 농업경영정보를 등록한 농",
-  "limit": "",
-  "apply": "완주군 농업기술센터",
-  "period": "게시 2026-11-09",
-  "deadline": "2026-11-18",
-  "always": false,
-  "link": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1bf83ea984e06&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
   "id": "n_a27e2ce1b7",
   "name": "2026년 시설원예 미세버블 양액 살균 기술시범 사업 신청 안내(최종)",
   "agency": "완주군 농업기술센터",
@@ -2079,5 +2057,223 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-18"
+ },
+ {
+  "id": "n_bb54b9836d",
+  "name": "2027년 예비농업인 역량강화 사업 교육기관 공모 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "교육",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 예비농업인 역량강화 사업 교육기관 공모 공고 고은정 청년농육성정책팀 2026.12.17 2006 2027년 예비농업인 역량강화 사업 교육기관 공모를 위해 붙임과 같이 공고합니다. 2027년 예비농업인 역량강화 사업 교육기관 공모 공고.hwpx 791 / 04786AE2-9BAD-B1E2-8CA4-7322EE24D0EE.hwpx (파일 용량 : 181 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-17",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582643/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_e64440f4e1",
+  "name": "2027년 공동영농 확산지원 사업자 모집 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 공동영농 확산지원 사업자 모집 공고 이용성 식량산업과 2026.12.11 7933 2027년 공동영농 확산지원 사업자 모집 공고문을 붙임과 같이 게시합니다. 붙임 1. 2027년 공동영농 확산지원 사업자 모집 공고 붙임 2. 2027년 공동영농 확산지원 사업시행지침 2027년 공동영농 확산지원 사업자 모집 공고.pdf 791 / 67D7C260-8D2D-BC85-EA8F-4502AC24067A.pdf (파일 용량 :",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-11",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582584/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_9a2a79be1f",
+  "name": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정)",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock",
+   "market"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고(기간 수정) 주애진 푸드테크정책과 2026.12.02 13875 농림축산식품부 공고 제2026-621호 (관련: 농림축산식품부 공고 제2026-583호) 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공모 내용 중 일부 수정 사항이 있어 변경 공고합니다. * (별첨) 자료는 수정 없음 1. 접수기간 (기존) □ 공고·신청기간: 2026.11.13.(금)∼12.15.",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-02",
+  "deadline": "2026-12-15",
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582479/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_ebb8d7906c",
+  "name": "보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호)",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호) 김세현 축산환경자원과 2026.11.23 3347 보조사료로 사용가능한 물질 등 추가등록 공고합니다. 보조사료로 사용가능한 물질 등 추가등록 공고(농림축산식품부 제2026-596호).hwpx 791 / 3C915960-B21D-F18B-5B73-5FF8B6ADECD8.hwpx (파일 용량 : 227 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-23",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582353/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_65d45b3bd3",
+  "name": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "보조",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고 박다움 푸드테크정책과 2026.11.13 14580 농림축산식품부 공고 제2026-583호 2027년 「모두의 상생 프로젝트」 지원대상자 모집 공고 농림축산식품부는 국산 농산물 활용 확대, 농업·농촌 발전 등에 기여할 수 있는 상생 협력모델을 발굴·확산하기 위하여 「모두의 상생 프로젝트」 지원대상자를 다음과 같이 모집합니다. 2026년 11월 13일 농림축산식품부장관 ★",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-13",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582272/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_6d560c8d7e",
+  "name": "2027년 농업농촌 현장애로 단기해결 기술개발사업(지역주도 문제해결) 공모",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농업농촌 현장애로 단기해결 기술개발사업(지역주도 문제해결) 공모 임재영 과학기술정책과 2026.11.02 10898 2027년 농업농촌 현장애로 단기해결 기술개발사업(R&D)의 지역주도 문제해결사업 공모 계획을 붙임과 같이 알려드립니다. 현장애로 단기해결 지역주도 문제해결 추진계획_공고(2026-567호).hwpx 791 / F8266142-1C29-33F2-56F3-0161BDF02B51.hwpx (파일 용량 : ",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-11-02",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582118/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_137b536b37",
+  "name": "2027년 생활과학기술교육 및 지역농산물가공교육 교육생 모집",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "교육",
+  "fields": [
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 생활과학기술교육 및 지역농산물가공교육 교육생 모집 작성자 : 농업기술센터 생활자원팀 작성일 : 2026.12.18 조회수 : 87 제목 2027년 생활과학기술교육 및 지역농산물가공교육 교육생 모집 작성자 농업기술센터 생활자원팀 1. 교 육 명 : 생활과학기술교육 및 지역농산물가공교육 교육생 모집 2. 접수기간 : 2026. 12. 28.(월) ~ 29.(화), 10~17시 3. 교육기간 : 2027. 1. 11.(월",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-12-18",
+  "deadline": "2026-12-28",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373366",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-19"
  }
 ];
