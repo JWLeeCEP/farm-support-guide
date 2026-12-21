@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-20";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 60, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-21";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 58, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -163,16 +163,7 @@ window.PROGRAMS = [
    "주민등록초본(전입 이력)",
    "농업경영체 등록확인서(또는 예정 증빙)"
   ],
-  "notices": [
-   {
-    "title": "2026 하반기 귀농 농업창업 및 주택구입 대출 이차보전 지원사업 모집",
-    "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=836510",
-    "sigungu": "고창군",
-    "region": "전북",
-    "deadline": "2026-11-20",
-    "posted": "2026-10-22"
-   }
-  ]
+  "notices": []
  },
  {
   "id": "p04",
@@ -1251,36 +1242,6 @@ window.PROGRAMS = [
   "first_seen": "2026-12-01"
  },
  {
-  "id": "n_fcd1632952",
-  "name": "2026년 농산물 가공교육(2차) 교육생 모집 안내",
-  "agency": "장수군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "장수군",
-  "type": "교육",
-  "fields": [
-   "market",
-   "edu"
-  ],
-  "stages": [
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "2026년 농산물 가공교육(2차) 교육생 모집 안내 작성부서 농촌지원과 조회수 163 작성자 농촌지원과 담당자 전화번호 063-350-2832 등록일 2026.11.12 첨부파일(1) 농산물 가공교육(2차) 추진계획.pdf (52 kb) 장수군농업기술센터에서는 지역 농산물을 활용한 가공기술 습득 및 농업인의 가공 역량 강화를 위해 「2026년 농산물 가공교육(2차)」 교육생을 다음과 같이 모집하오니 관심 있는 군민 여러분의 많",
-  "limit": "",
-  "apply": "장수군 농업기술센터",
-  "period": "게시 2026-11-10",
-  "deadline": "2026-11-20",
-  "always": false,
-  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580139",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
   "id": "n_c44c63b847",
   "name": "2027년 장수군 농군사관학교 교육생 모집 공고",
   "agency": "장수군 농업기술센터",
@@ -1337,39 +1298,6 @@ window.PROGRAMS = [
   "deadline": "2026-11-27",
   "always": false,
   "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=154080",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_3f94748da9",
-  "name": "청년농업인 생성형 ai활용 농산물 마케팅 교육생 모집",
-  "agency": "고창군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "고창군",
-  "type": "교육",
-  "fields": [
-   "settle",
-   "market",
-   "edu"
-  ],
-  "stages": [
-   "start",
-   "settle",
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "청년농업인 생성형 ai활용 농산물 마케팅 교육생 모집 작성자 : 농업기술센터 작성일 : 2026.11.09 조회수 : 570 신청기간 2026-11-09 ~ 2026-11-20 담당자번호 0635608834 고창군 청년농업인의 디지털 마케팅 역량 강화와 생성형 AI를 활용한 농산물 홍보 및 온라인 판로 확대를 위해 「청년농업인 생성형 AI활용 농산물 마케팅」교육을 다음과 같이 진행하고자 합니다. 1. 교육기간: 2026. 12",
-  "limit": "",
-  "apply": "고창군 농업기술센터",
-  "period": "게시 2026-11-09",
-  "deadline": "2026-11-20",
-  "always": false,
-  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=837813",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
@@ -2275,5 +2203,38 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-19"
+ },
+ {
+  "id": "n_8d77c10151",
+  "name": "2027년 귀농귀촌 영농기초 기술교육생 모집 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 귀농귀촌 영농기초 기술교육생 모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.21 조회수 : 4 제목 2027년 귀농귀촌 영농기초 기술교육생 모집 공고 작성자 농업기술센터 2027년 귀농귀촌 영농기초 기술교육생을 붙임과 같이 모집 하오니 신청을 희망하는 귀농귀촌인께서는 붙임의 공고문을 참고하여 기간 내 신청하여 주시기 바랍니다. □ 공고기간 : 2026. 12. 21(월) ~ 2027. 1. 22(금). ",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-12-21",
+  "deadline": "2027-01-22",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373463",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-21"
  }
 ];
