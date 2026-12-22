@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-21";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 58, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-22";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 64, "failed": ["namwon_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -2236,5 +2236,199 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-21"
+ },
+ {
+  "id": "n_95e2f2a7c6",
+  "name": "`27년 스마트농업 육성지구 지정 공모",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "`27년 스마트농업 육성지구 지정 공모 이은정 스마트농업정책과 2026.12.22 210 농림축산식품부 공고 제2026-651호 「 `27 년도 스마트농업 육성지구 」 사업대상자를 지정하여 운영하고자 공모하오니 많은 참여 바랍니다 . (송부용) '27년 스마트농업 육성지구 조성 공모계획.hwpx 791 / 8F205841-50CD-9A49-D5BA-2CBA881CD38D.hwpx (파일 용량 : 271 KB) 바로보기",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-22",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582694/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_4686f8ce3b",
+  "name": "`27년 노지 스마트농업 육성지구 지정 공모",
+  "agency": "농림축산식품부",
+  "agencyType": "national",
+  "region": "전국",
+  "sigungu": null,
+  "type": "공모",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "`27년 노지 스마트농업 육성지구 지정 공모 이은정 스마트농업정책과 2026.12.22 203 농림축산식품부 공고 제2026-650호 「 `27 년도 노지 스마트농업 육성지구 」 사업대상자를 지정하여 운영하고자 공모하오니 많은 참여 바랍니다 . (송부용) `27년 노지 스마트농업 육성지구 지정 공모계획(안).hwpx 791 / C487DC92-B371-6860-1DBF-2FC3FAFEBC84.hwpx (파일 용량 : 197 K",
+  "limit": "",
+  "apply": "농림축산식품부",
+  "period": "게시 2026-12-22",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.mafra.go.kr/bbs/home/791/582693/artclView.do",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_d296cde07c",
+  "name": "2027년 로컬푸드 소비자 신뢰구축사업 시행주체 재공모 알림",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "공모",
+  "fields": [
+   "livestock"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "가. 사 업 명 : 2027년 로컬푸드 소비자 신뢰구축사업 나. 공모기간 : 2026. 12. 19. ~ 12. 24. (6일간) 다. 사 업 비 : 48백만원 (도비 100%) 라. 공모대상 : 소비자기본법 제29조에 따른 도내 단체(기관) 마. 접수방법 : 방문접수(전북특별자치도청 농식품산업과 먹거리정책팀 / 14층)",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-22",
+  "deadline": "2026-12-24",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1424666",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_e8dd4c7db6",
+  "name": "2027년 연구개발분야 시범사업 ...",
+  "agency": "무주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "무주군",
+  "type": "보조",
+  "fields": [
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "공지사항 [군청] [농업기술] 2027년 연구개발분야 시범사업 신청안내 조회수 : 102 작성자 : 기술연구과 작성일 : 2026-12-21 문의처 : 063-320-2878 첨부파일 2027년 연구개발분야 시범사업 추진계획.hwp 미리보기 1. 신청기간 : 2027년 1월 20일까지 2. 사업량 : 천마 유성자마 생산 시범사업 3. 지원대상 및 내역 : 붙임 『2027년 연구개발분야 시범사업 추진계획』참조 4. 신청장소 : ",
+  "limit": "",
+  "apply": "무주군 농업기술센터",
+  "period": "게시 2026-12-21",
+  "deadline": "2027-01-20",
+  "always": false,
+  "link": "https://www.muju.go.kr/planweb/board/view.9is?dataUid=4028a6d2a1f14cc401a297af68b355ab&page=1&contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a&searchType=&keyword=&categoryUid1=&categoryUid2=&categoryUid3=",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_0c89357115",
+  "name": "2027년 기술연구과 소득작목분야 시범사업 신...",
+  "agency": "무주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "무주군",
+  "type": "보조",
+  "fields": [
+   "crop",
+   "income"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "공지사항 [농업기술] 2027년 기술연구과 소득작목분야 시범사업 신청안내 조회수 : 151 작성자 : 양상우 작성일 : 2026-12-21 문의처 : 063-320-2873 첨부파일 2027년 소득작목(과수) 시범사업 추진계획.hwp 미리보기 첨부파일 2027년 소득작목(채소, 특작) 시범사업 추진계획.hwp 미리보기 2027년 소득작목분야 시범사업 신청안내 1. 신청기간: 2026. 12. 18. ~ 2027. 2. 20. ",
+  "limit": "",
+  "apply": "무주군 농업기술센터",
+  "period": "게시 2026-12-21",
+  "deadline": "2027-02-20",
+  "always": false,
+  "link": "https://www.muju.go.kr/planweb/board/view.9is?dataUid=4028a6d2a1f14cc401a29639a3485f8d&page=1&contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a&searchType=&keyword=&categoryUid1=&categoryUid2=&categoryUid3=",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_ca4e34b399",
+  "name": "2027년 귀농귀촌 정착지원(주택수리, 비닐하우스, 중소형농기계, 이사비, 정착자금)사업 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "융자",
+  "fields": [
+   "fund",
+   "settle",
+   "facility",
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "2027년 귀농귀촌 정착지원(주택수리, 비닐하우스, 중소형농기계, 이사비, 정착자금)사업 공고 작성자 : 농업기술센터 작성일 : 2026.12.21 조회수 : 271 제목 2027년 귀농귀촌 정착지원(주택수리, 비닐하우스, 중소형농기계, 이사비, 정착자금)사업 공고 작성자 농업기술센터 2027년 귀농귀촌 정착지원사업 신청 공고를 붙임과 같이 게시하오니 신청를 희망하는 귀농귀촌인께서는 붙임의 공고 및 각 사업계획을 참고하여 기간",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-12-21",
+  "deadline": "2027-01-22",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373467",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-22"
  }
 ];
