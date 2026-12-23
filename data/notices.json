@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "notices": {
   "n_5c8f99e68c": {
    "id": "n_5c8f99e68c",
@@ -165,7 +165,7 @@
    "type": "공모",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_7eb3ffec1d": {
@@ -192,7 +192,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_2a974d74a7": {
@@ -219,7 +219,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_2dbade85b9": {
@@ -278,7 +278,7 @@
    "type": "융자",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_07a1b69560": {
@@ -310,7 +310,7 @@
     "max": 39
    },
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_db50142373": {
@@ -342,7 +342,7 @@
     "max": 39
    },
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_9da3a9775c": {
@@ -369,7 +369,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_17b3806a35": {
@@ -553,7 +553,7 @@
    "type": "공고",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_8ba079f41d": {
@@ -634,7 +634,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_c44c63b847": {
@@ -660,7 +660,7 @@
    "type": "교육",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_add53faa0b": {
@@ -688,7 +688,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_cdb32af50f": {
@@ -716,7 +716,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_3f94748da9": {
@@ -745,7 +745,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_d3fdd59f67": {
@@ -771,7 +771,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_1784f2a5ae": {
@@ -799,7 +799,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_758640dc0c": {
@@ -827,7 +827,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_4191224e70": {
@@ -854,7 +854,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_80845ce3c2": {
@@ -882,7 +882,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_ec5aca017e": {
@@ -911,7 +911,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_72f0a3a354": {
@@ -938,7 +938,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_d59ba05250": {
@@ -965,7 +965,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_487e28b345": {
@@ -992,7 +992,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_5a6809a383": {
@@ -1018,7 +1018,7 @@
    "type": "수요조사",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_ccc66d29e3": {
@@ -1046,7 +1046,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_ea0a3192fd": {
@@ -1073,7 +1073,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_752f363375": {
@@ -1099,7 +1099,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_0d9655f4dd": {
@@ -1125,7 +1125,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_eead3b04e9": {
@@ -1150,7 +1150,7 @@
    "type": "공모",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_23ef9244d3": {
@@ -1177,7 +1177,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_b8bdc9ba15": {
@@ -1205,7 +1205,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_c018a76605": {
@@ -1230,7 +1230,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_3d9334910f": {
@@ -1258,7 +1258,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_9881c8c34e": {
@@ -1313,7 +1313,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_c3268ad980": {
@@ -1340,7 +1340,7 @@
    "type": "수요조사",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_9cf8f35bfd": {
@@ -1365,7 +1365,7 @@
    "type": "수요조사",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_223ced8a24": {
@@ -1399,7 +1399,7 @@
     "max": 44
    },
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_0ecfd42da5": {
@@ -1425,7 +1425,7 @@
    "type": "수요조사",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_ef17220785": {
@@ -1452,7 +1452,7 @@
    "type": "수요조사",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_91d3392d21": {
@@ -1480,7 +1480,7 @@
    "type": "수요조사",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_d71037429a": {
@@ -1511,7 +1511,7 @@
     "max": 65
    },
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_e3adf0c015": {
@@ -1537,7 +1537,7 @@
    "type": "수요조사",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_abc059ea06": {
@@ -1587,7 +1587,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_51838a3726": {
@@ -1618,7 +1618,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_080214f88b": {
@@ -1646,7 +1646,7 @@
    "type": "직불",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_9b1ce7a861": {
@@ -1924,7 +1924,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_bcc09a2d47": {
@@ -1950,7 +1950,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_b12a8faded": {
@@ -1976,7 +1976,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_90a972e905": {
@@ -2004,7 +2004,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_c1e000f8b2": {
@@ -2038,7 +2038,7 @@
     "max": 39
    },
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_b8e25be265": {
@@ -2063,7 +2063,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_8c82a42825": {
@@ -2144,7 +2144,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_6cd898468e": {
@@ -2172,7 +2172,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_5c6affe6b9": {
@@ -2198,7 +2198,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_b0ba803da8": {
@@ -2227,7 +2227,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": true
   },
   "n_87e6c4958a": {
@@ -2255,7 +2255,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_8fda322544": {
@@ -2313,7 +2313,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_3762f9e1c7": {
@@ -2341,7 +2341,7 @@
    "type": "공모",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_9ef11767b5": {
@@ -2423,7 +2423,7 @@
     "max": 65
    },
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_89bfeadfb9": {
@@ -2450,7 +2450,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_cd8978e5a8": {
@@ -2503,7 +2503,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_2a68549b86": {
@@ -2529,7 +2529,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_bb54b9836d": {
@@ -2555,7 +2555,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_6736e9a6d7": {
@@ -2582,7 +2582,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_e64440f4e1": {
@@ -2608,7 +2608,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_9a2a79be1f": {
@@ -2637,7 +2637,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_ebb8d7906c": {
@@ -2665,7 +2665,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_65d45b3bd3": {
@@ -2693,7 +2693,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_6d560c8d7e": {
@@ -2746,7 +2746,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_8d77c10151": {
@@ -2775,7 +2775,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_95e2f2a7c6": {
@@ -2803,7 +2803,7 @@
    "type": "공모",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_4686f8ce3b": {
@@ -2831,7 +2831,7 @@
    "type": "공모",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_d296cde07c": {
@@ -2859,7 +2859,7 @@
    "type": "공모",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_e8dd4c7db6": {
@@ -2887,7 +2887,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_0c89357115": {
@@ -2916,7 +2916,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "hidden": false
   },
   "n_ca4e34b399": {
@@ -2945,7 +2945,165 @@
    "type": "융자",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_ba3d8309fd": {
+   "id": "n_ba3d8309fd",
+   "source": "gunsan_atc",
+   "title": "2027년 농작업안전관리자 선발•모집 공고",
+   "url": "https://www.gunsan.go.kr/farm/m2435/view/9837428",
+   "posted": "2026-12-23",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "군산시",
+   "agency": "군산시 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-22",
+   "summary": "「2027년 농작업 안전재해예방 지원체계 구축사업」의 원활한 추진을 위해 시군농업기술센터에서 근무할 기간제근로자(농작업안전관리자) 를 선발·모집하고자 하오니, 많은 관심과 참여 부탁드립니다. <안전관리자 모집 개요> ► 원서접수 기간: 2026. 12. 22. ~ 2027. 1. 22. ► 모집인원 및 근무지 : 18명, 14개 시군농업기술센터(시군당 1~2명) * 남원, 김제, 무주, 장수 각 2명, 그외 10개 시군 각 1",
+   "fields": [
+    "livestock",
+    "risk",
+    "income"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": true,
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_52791ac8bf": {
+   "id": "n_52791ac8bf",
+   "source": "gimje_atc",
+   "title": "2027년 농작업안전관리자 선발모집 공고 알림",
+   "url": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=379257",
+   "posted": "2026-12-23",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "김제시",
+   "agency": "김제시 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-22",
+   "summary": "2027년 농작업안전관리자 선발모집 공고 알림 농촌지원과 063-540-4515 2026.12.23 27 담당부서 농촌지원과 연락처 063-540-4515 「 2027년 농작업 안전재해예방 지원체계 구축사업 」 추진을 위해 농작업안전관리자(기간제근로자) 를 선발하고자 다음과 같이 공고하오니, 많은 지원 바랍니다. ○ 모집분야 : 농작업안전관리자 ○ 선발인원 : 2명 ○ 근무기간 : 8개월 내외(2027년 3월 ~ 11월 중) ",
+   "fields": [
+    "livestock",
+    "risk"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": true,
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_8350effa7e": {
+   "id": "n_8350effa7e",
+   "source": "jangsu_atc",
+   "title": "2027년 농작업안전관리자 선발 모집 공고",
+   "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580896",
+   "posted": "2026-12-22",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "장수군",
+   "agency": "장수군 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-02",
+   "summary": "'2027 년 농작업 안전재해예방 지원체계 구축시범 ' 사업추진을 위해 ' 농작업안전관리자 ' 를 선발 · 모집하고자 합니다 . 많은 관심과 참여 부탁드립니다 . < 안전관리자 모집 개요 > ◎ 접수기간 : 2026. 12. 22. ~ 2027. 1. 22. ◎ 모집인원 : 2 명 ◎ 근 무 지 : 장수군농업기술센터 ◎ 주요업무 : 농가현장 방문 , 농작업 위험성 평가 및 안전보건 관리체계 구축이행 지원 등 농가안전관리 ◎ 근",
+   "fields": [
+    "risk",
+    "income"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_6648ea32d7": {
+   "id": "n_6648ea32d7",
+   "source": "imsil_atc",
+   "title": "2027년 농작업안전관리자 선발·모집 공고",
+   "url": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=155868",
+   "posted": "2026-12-23",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "임실군",
+   "agency": "임실군 농업기술센터",
+   "agencyType": "local",
+   "deadline": null,
+   "summary": "2027년 농작업안전관리자 선발·모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.23 조회수 : 34 <2027년 농작업안전관리자 선발·모집 공고> 2027년 농작업 안전재해예방 지원체계 구축사업」을 시행하는 시군농업기술센터에서 근무할 기간제근로자(농작업안전관리자)를 선발·모집하고자 다음과 같이 도농업기술원, 시군농업기술센터에서 공동으로 공고하오니, 많은 지원 바랍니다. ㅇ 주관 : 전북특별자치도농업기술원 ㅇ 응시원",
+   "fields": [
+    "livestock",
+    "risk"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": true,
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_48696e1b02": {
+   "id": "n_48696e1b02",
+   "source": "imsil_atc",
+   "title": "2027년 농작업 안전 컨설팅 참여농가 모집 공고",
+   "url": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=155839",
+   "posted": "2026-12-22",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "임실군",
+   "agency": "임실군 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-29",
+   "summary": "2027년 농작업 안전 컨설팅 참여농가 모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.22 조회수 : 131 2027년 농작업 안전 컨설팅 참여농가 모집 공고 1번째 이미지 <2027년 농작업 안전 컨설팅 참여농가 모집 공고> ❍ 모집기간 : 2026. 12. 23.(수) ~ 2027. 1. 29.(금) ❍ 모집대상 : 임실군 관내 농작업 안전 컨설팅을 희망하는 농업경영주 ❍ 모집규모 : 65개소 - (1순위) 근",
+   "fields": [
+    "risk",
+    "edu"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-23",
+   "hidden": false
+  },
+  "n_155dd43de2": {
+   "id": "n_155dd43de2",
+   "source": "buan_atc",
+   "title": "2027년 농업인대학 신입생모집",
+   "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373580",
+   "posted": "2026-12-22",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "부안군",
+   "agency": "부안군 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-12",
+   "summary": "2027년 농업인대학 신입생모집 작성자 : 농업기술센터 작성일 : 2026.12.22 조회수 : 103 제목 2027년 농업인대학 신입생모집 작성자 농업기술센터 2027년 부안군 농업인대학 신입생모집을 붙임과 같이 공고하오니 많은 지원바랍니다. 1. 모집기간및 접수기간: 2026. 12. 22.(화)~2027. 1. 12.(화) ※지원자격(필수)-농업인에 한함 2. 모집인원: 90명(청년농부반30명, 치유정원반25명,생활농업반",
+   "fields": [
+    "settle",
+    "market",
+    "edu"
+   ],
+   "stages": [
+    "start"
+   ],
+   "type": "교육",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-23",
    "hidden": false
   }
  }

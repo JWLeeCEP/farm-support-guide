@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-22";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 64, "failed": ["namwon_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-23";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 70, "failed": ["namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -584,6 +584,14 @@ window.PROGRAMS = [
     "region": "전북",
     "deadline": "2026-12-24",
     "posted": "2026-11-27"
+   },
+   {
+    "title": "2027년 농업인대학 신입생모집",
+    "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373580",
+    "sigungu": "부안군",
+    "region": "전북",
+    "deadline": "2027-01-12",
+    "posted": "2026-12-22"
    },
    {
     "title": "2027학년도 제주농업마이스터대학 신입생(10기) 모집",
@@ -2430,5 +2438,156 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-22"
+ },
+ {
+  "id": "n_ba3d8309fd",
+  "name": "2027년 농작업안전관리자 선발•모집 공고",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "모집",
+  "fields": [
+   "livestock",
+   "risk",
+   "income"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "「2027년 농작업 안전재해예방 지원체계 구축사업」의 원활한 추진을 위해 시군농업기술센터에서 근무할 기간제근로자(농작업안전관리자) 를 선발·모집하고자 하오니, 많은 관심과 참여 부탁드립니다. <안전관리자 모집 개요> ► 원서접수 기간: 2026. 12. 22. ~ 2027. 1. 22. ► 모집인원 및 근무지 : 18명, 14개 시군농업기술센터(시군당 1~2명) * 남원, 김제, 무주, 장수 각 2명, 그외 10개 시군 각 1",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-12-23",
+  "deadline": "2027-01-22",
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9837428",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_52791ac8bf",
+  "name": "2027년 농작업안전관리자 선발모집 공고 알림",
+  "agency": "김제시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "김제시",
+  "type": "모집",
+  "fields": [
+   "livestock",
+   "risk"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "2027년 농작업안전관리자 선발모집 공고 알림 농촌지원과 063-540-4515 2026.12.23 27 담당부서 농촌지원과 연락처 063-540-4515 「 2027년 농작업 안전재해예방 지원체계 구축사업 」 추진을 위해 농작업안전관리자(기간제근로자) 를 선발하고자 다음과 같이 공고하오니, 많은 지원 바랍니다. ○ 모집분야 : 농작업안전관리자 ○ 선발인원 : 2명 ○ 근무기간 : 8개월 내외(2027년 3월 ~ 11월 중) ",
+  "limit": "",
+  "apply": "김제시 농업기술센터",
+  "period": "게시 2026-12-23",
+  "deadline": "2027-01-22",
+  "always": false,
+  "link": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=379257",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_8350effa7e",
+  "name": "2027년 농작업안전관리자 선발 모집 공고",
+  "agency": "장수군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "장수군",
+  "type": "모집",
+  "fields": [
+   "risk",
+   "income"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "'2027 년 농작업 안전재해예방 지원체계 구축시범 ' 사업추진을 위해 ' 농작업안전관리자 ' 를 선발 · 모집하고자 합니다 . 많은 관심과 참여 부탁드립니다 . < 안전관리자 모집 개요 > ◎ 접수기간 : 2026. 12. 22. ~ 2027. 1. 22. ◎ 모집인원 : 2 명 ◎ 근 무 지 : 장수군농업기술센터 ◎ 주요업무 : 농가현장 방문 , 농작업 위험성 평가 및 안전보건 관리체계 구축이행 지원 등 농가안전관리 ◎ 근",
+  "limit": "",
+  "apply": "장수군 농업기술센터",
+  "period": "게시 2026-12-22",
+  "deadline": "2027-01-02",
+  "always": false,
+  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580896",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_6648ea32d7",
+  "name": "2027년 농작업안전관리자 선발·모집 공고",
+  "agency": "임실군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "임실군",
+  "type": "모집",
+  "fields": [
+   "livestock",
+   "risk"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "2027년 농작업안전관리자 선발·모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.23 조회수 : 34 <2027년 농작업안전관리자 선발·모집 공고> 2027년 농작업 안전재해예방 지원체계 구축사업」을 시행하는 시군농업기술센터에서 근무할 기간제근로자(농작업안전관리자)를 선발·모집하고자 다음과 같이 도농업기술원, 시군농업기술센터에서 공동으로 공고하오니, 많은 지원 바랍니다. ㅇ 주관 : 전북특별자치도농업기술원 ㅇ 응시원",
+  "limit": "",
+  "apply": "임실군 농업기술센터",
+  "period": "게시 2026-12-23",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=155868",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_48696e1b02",
+  "name": "2027년 농작업 안전 컨설팅 참여농가 모집 공고",
+  "agency": "임실군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "임실군",
+  "type": "모집",
+  "fields": [
+   "risk",
+   "edu"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농작업 안전 컨설팅 참여농가 모집 공고 작성자 : 농업기술센터 작성일 : 2026.12.22 조회수 : 131 2027년 농작업 안전 컨설팅 참여농가 모집 공고 1번째 이미지 <2027년 농작업 안전 컨설팅 참여농가 모집 공고> ❍ 모집기간 : 2026. 12. 23.(수) ~ 2027. 1. 29.(금) ❍ 모집대상 : 임실군 관내 농작업 안전 컨설팅을 희망하는 농업경영주 ❍ 모집규모 : 65개소 - (1순위) 근",
+  "limit": "",
+  "apply": "임실군 농업기술센터",
+  "period": "게시 2026-12-22",
+  "deadline": "2027-01-29",
+  "always": false,
+  "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=155839",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
  }
 ];
