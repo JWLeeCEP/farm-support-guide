@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
 window.PROGRAMS_UPDATED = "2026-12-23";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 70, "failed": ["namwon_atc", "wanju_atc"]};
+window.PROGRAMS_STATS = {"sources": 20, "notices": 71, "failed": ["namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -2585,6 +2585,36 @@ window.PROGRAMS = [
   "deadline": "2027-01-29",
   "always": false,
   "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=155839",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_31764d2049",
+  "name": "2027년 농작업 안전컨설팅 참여농업인 모집",
+  "agency": "장수군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "장수군",
+  "type": "모집",
+  "fields": [
+   "livestock",
+   "risk"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "농업인의 안전한 농작업 환경 조성 및 농작업 안전사고 예방을 위한 「2027년 농작업 안전재해예방 지원체계 구축사업」의 참여농업인을 다음과 같이 모집하오니 관내 농업인들의 많은 관심과 신청 바랍니다. ○ 사 업 명 : 2027년 농작업 안전재해예방 지원체계 구축사업 ○ 모집규모 : 130농가 ○ 신청대상 : 장수군 관내 농업경영주 ○ 신청기간 : 2026. 12. 23.(수) ~ 2027. 2. 12.(금) ○ 사업기간 : 2",
+  "limit": "",
+  "apply": "장수군 농업기술센터",
+  "period": "게시 2026-12-23",
+  "deadline": "2027-02-12",
+  "always": false,
+  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580904",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,

@@ -3105,6 +3105,32 @@
    "facility": false,
    "last_seen": "2026-12-23",
    "hidden": false
+  },
+  "n_31764d2049": {
+   "id": "n_31764d2049",
+   "source": "jangsu_atc",
+   "title": "2027년 농작업 안전컨설팅 참여농업인 모집",
+   "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580904",
+   "posted": "2026-12-23",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "장수군",
+   "agency": "장수군 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-02-12",
+   "summary": "농업인의 안전한 농작업 환경 조성 및 농작업 안전사고 예방을 위한 「2027년 농작업 안전재해예방 지원체계 구축사업」의 참여농업인을 다음과 같이 모집하오니 관내 농업인들의 많은 관심과 신청 바랍니다. ○ 사 업 명 : 2027년 농작업 안전재해예방 지원체계 구축사업 ○ 모집규모 : 130농가 ○ 신청대상 : 장수군 관내 농업경영주 ○ 신청기간 : 2026. 12. 23.(수) ~ 2027. 2. 12.(금) ○ 사업기간 : 2",
+   "fields": [
+    "livestock",
+    "risk"
+   ],
+   "stages": [
+    "settle"
+   ],
+   "type": "모집",
+   "age": null,
+   "facility": true,
+   "last_seen": "2026-12-23",
+   "hidden": false
   }
  }
 }
