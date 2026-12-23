@@ -30,8 +30,9 @@
  *  [J] 栃木県 農作物施肥基準 8장 216~217쪽 表 8-2-48·49.   [L] 이혜진, 수경재배 배양액 기초 (씽크팜 강의자료) 19~20·48쪽.
  *  야마자키·원시 처방은 질산칼륨·질산칼슘·황산마그네슘·제일인산암모늄 네 가지로 짜여 있어 NH4 = P ÷ 3, SO4 = Mg, NO3 = K + Ca 입니다.
  *  자료에는 NH4 가 1.3, 0.7 처럼 반올림되어 있어 P ÷ 3 으로 넣었습니다. EC 는 자료에 인쇄된 것만 넣었고 없으면 화면에서 이온합으로 어림합니다.
- *  넣지 않은 것: 서울시립대 토마토·오이·고추·딸기 처방(근거가 강의자료 한 곳뿐이거나 표의 전하가 맞지 않음), 원예연 엽채류 전용액([R]의 표마다
- *  인산 비료 이름이 달라 조성을 확정할 수 없음), 원예원 오이 순환식([P], 미량원소가 실려 있지 않음), 야마자키 삼엽채·순무.
+ *  근거 자료가 한 곳뿐인 처방(서울시립대 토마토·오이·고추 [L], 야마자키 순무·삼엽채·반결구상추 [T])은 single: true 로 표시해 넣었습니다.
+ *  넣지 않은 것: 서울시립대 딸기([T] 표 3-24 '이후' 열의 전하가 맞지 않고 [R] 표18 과 다름), 원예연 엽채류 전용액([R]의 표마다 인산 비료 이름이
+ *  달라 조성을 확정할 수 없음), 원예원 오이 순환식([P], 미량원소가 실려 있지 않음), 경남농기원 딸기(표에 칸이 모자람).
  * 값을 고치면 `node tests/nutrient.test.js` 로 전하 균형과 인쇄 처방 재현을 다시 확인하세요.
  */
 (function (root) {
@@ -39,6 +40,8 @@
 // 원예연: [R] 157쪽 표60(한국원예연). 물 1톤에 Fe-EDTA 15~25 g, 붕산 3 g, 황산망간 2 g, 황산아연 0.22 g, 황산구리 0.05 g, 몰리브덴산나트륨 0.02 g 을 넣는 처방([R] 167쪽)의 농도이며 철은 1.95~3.25 ppm 범위에서 조절합니다.
 var MICRO_ENSHI = { Fe: 3, B: 0.5, Mn: 0.5, Zn: 0.05, Cu: 0.02, Mo: 0.01 };
 var MICRO_YAMAZAKI = { Fe: 2, B: 0.2, Mn: 0.2, Zn: 0.02, Cu: 0.01, Mo: 0.005 };
+var MICRO_UOS = { Fe: 1.5, Mn: 0.58, Zn: 0.35, B: 0.35, Cu: 0.05, Mo: 0.05 };   // [L] 19~20쪽 서울시립대 열. 같은 쪽의 네덜란드·한국원시 딸기 행과 같은 값
+var SINGLE_NOTE = "근거 자료가 한 곳뿐이라 다른 자료와 대조하지 못했습니다. 조성의 전하 균형은 맞습니다.";
 var MICRO_RDA = { Fe: 1.95, B: 0.5, Mn: 0.5, Zn: 0.05, Cu: 0.01, Mo: 0.008 };
 var YAMAZAKI_NOTE = "야마자키(山崎, 1982)가 작물이 물과 양분을 흡수하는 비율에서 구한 조성입니다. 계절과 생육 단계에 따라 표준 농도보다 진하게 또는 묽게 조절해 씁니다.";
 var DATA = {
@@ -66,7 +69,7 @@ var DATA = {
   },
   groups: { fruit: "과채류", leaf: "엽채·허브", flower: "절화", pot: "분화" },
   crops: [
-    { id: "tomato", name: "토마토", en: "Tomato", sci: "Solanum lycopersicum", group: "fruit", bas: "tomato", naDischarge: 8, uptake: { Na: 0.7, Cl: 0.9 }, recipes: ["yamazaki_tomato", "nihhs_tomato"], media: {
+    { id: "tomato", name: "토마토", en: "Tomato", sci: "Solanum lycopersicum", group: "fruit", bas: "tomato", naDischarge: 8, uptake: { Na: 0.7, Cl: 0.9 }, recipes: ["yamazaki_tomato", "nihhs_tomato", "uos_tomato_early", "uos_tomato_late"], media: {
       inert: { page: 56,
         target: { pH: "5.5-6.0", EC: 4, K: 8, Ca: 10, Mg: 4.5, NO3: 22, SO4: 6.8, P: 1, Fe: 35, Mn: 5, Zn: 7, B: 50, Cu: 0.7, Mo: 0.5 }, limit: { NH4: 0.5, Cl: 8, Na: 8, HCO3: 0.5 },
         solution: { pH: 5.3, EC: 2.6, NH4: 1.2, K: 9.5, Ca: 5.4, Mg: 2.4, NO3: 15, SO4: 4.4, P: 1.5, Cl: 1, Fe: 15, Mn: 10, Zn: 5, B: 30, Cu: 0.75, Mo: 0.5 },
@@ -86,8 +89,8 @@ var DATA = {
         solution: { pH: 5.3, EC: 2.1, NH4: 1.05, K: 6.2, Ca: 5.25, Mg: 1.5, NO3: 16, SO4: 1.75, P: 1.25, Fe: 30, Mn: 10, Zn: 5, B: 30, Cu: 1, Mo: 0.5 },
         stages: { start: { NH4: -0.5, K: -1, Ca: 0.5, Mg: 0.25, Fe: 10, B: 10 }, fruitset: { K: 1, NO3: 1 }, highwater: { K: -1, Ca: 0.5 }, endseason: { NH4: -1, P: -1 } } }
     } },
-    { id: "hotpepper", name: "고추(풋고추)", en: "Hot pepper", sci: "Capsicum annuum", group: "fruit", bas: null, naDischarge: 6, uptake: null, recipes: ["nihhs_pepper", "yamazaki_pepper"], media: {} },
-    { id: "cucumber", name: "오이", en: "Cucumber", sci: "Cucumis sativus", group: "fruit", bas: "cucumber", naDischarge: 6, uptake: { Na: 0.5, Cl: 0.7 }, recipes: ["yamazaki_cucumber", "nihhs_cucumber"], media: {
+    { id: "hotpepper", name: "고추(풋고추)", en: "Hot pepper", sci: "Capsicum annuum", group: "fruit", bas: null, naDischarge: 6, uptake: null, recipes: ["nihhs_pepper", "yamazaki_pepper", "uos_hotpepper_early", "uos_hotpepper_late"], media: {} },
+    { id: "cucumber", name: "오이", en: "Cucumber", sci: "Cucumis sativus", group: "fruit", bas: "cucumber", naDischarge: 6, uptake: { Na: 0.5, Cl: 0.7 }, recipes: ["yamazaki_cucumber", "nihhs_cucumber", "uos_cucumber_early", "uos_cucumber_late"], media: {
       inert: { page: 41,
         target: { pH: "5.2-6.0", EC: 3, K: 8, Ca: 6.5, Mg: 3, NO3: 18, SO4: 3.5, P: 0.9, Fe: 30, Mn: 7, Zn: 7, B: 50, Cu: 1.5, Mo: 0.5 }, limit: { NH4: 0.5, Cl: 6, Na: 6, HCO3: 0.5 },
         solution: { pH: 5.3, EC: 2.2, NH4: 1.25, K: 8, Ca: 4, Mg: 1.375, NO3: 16, SO4: 1.375, P: 1.25, Fe: 15, Mn: 10, Zn: 5, B: 25, Cu: 0.75, Mo: 0.5 },
@@ -129,13 +132,15 @@ var DATA = {
         solution: { pH: 5.3, EC: 2.1, NH4: 0.75, K: 6, Ca: 3.75, Mg: 2.75, NO3: 15.5, SO4: 1.5, P: 1.25, Fe: 15, Mn: 10, Zn: 5, B: 35, Cu: 0.75, Mo: 0.5 },
         stages: { start: { NH4: -0.5, K: -1, Ca: 0.5, Mg: 0.25, Fe: 10, B: 10 }, fruitset: { K: 1, NO3: 1 }, highwater: { K: -1, Ca: 0.5 }, endseason: { NH4: -0.5, P: -0.5 } } }
     } },
-    { id: "lettuce", name: "상추", en: "Lettuce", sci: "Lactuca sativa", group: "leaf", bas: null, naDischarge: 5, uptake: null, recipes: ["yamazaki_lettuce", "uos_lettuce"], media: {
+    { id: "lettuce", name: "상추", en: "Lettuce", sci: "Lactuca sativa", group: "leaf", bas: null, naDischarge: 5, uptake: null, recipes: ["yamazaki_lettuce", "uos_lettuce", "yamazaki_semiheading"], media: {
       water: { page: 63,
         target: { pH: "5.5", EC: 2.5, K: 6, Ca: 6, Mg: 2, NO3: 14, SO4: 2, P: 2, Fe: 40, Mn: 8, Zn: 8, B: 50, Cu: 1.5, Mo: 1.5 }, limit: { NH4: 0.5, Cl: 6, Na: 6, HCO3: 0.5 },
         solution: { pH: 5.3, EC: 2.2, NH4: 1, K: 9.5, Ca: 4.5, Mg: 1, NO3: 16, SO4: 2, P: 1.5, Fe: 40, Mn: 7, Zn: 7, B: 40, Cu: 1, Mo: 1 },
         stages: {  } }
     } },
     { id: "crowndaisy", name: "쑥갓", en: "Crown daisy", sci: "Glebionis coronaria", group: "leaf", bas: null, naDischarge: 5, uptake: null, recipes: ["yamazaki_shungiku"], media: {} },
+    { id: "mitsuba", name: "삼엽채(파드득나물)", en: "Mitsuba", sci: "Cryptotaenia japonica", group: "leaf", bas: null, naDischarge: 5, uptake: null, recipes: ["yamazaki_mitsuba"], media: {} },
+    { id: "turnip", name: "순무", en: "Turnip", sci: "Brassica rapa", group: "leaf", bas: null, naDischarge: 5, uptake: null, recipes: ["yamazaki_turnip"], media: {} },
     { id: "herbs", name: "허브(바질 등)", en: "Herbs", sci: "Ocimum basilicum 등", group: "leaf", bas: null, naDischarge: 5, uptake: null, media: {
       organic: { page: 62,
         target: { pH: "5.2-6.0", EC: 0.8, K: 1.6, Ca: 1.2, Mg: 0.5, NO3: 4, SO4: 0.8, P: 0.5, Fe: 10, Mn: 2, Zn: 2, B: 10, Cu: 0.7, Mo: 0.3 }, limit: { NH4: 0.1, Cl: 2, Na: 2, HCO3: 0.1 },
@@ -309,7 +314,35 @@ var DATA = {
       src: "[R] 227~228쪽 그림 65", note: "[R]은 호박 전용 배양액을 서울시립대에서 개발했다고 적고 원액 조제량(100배 1톤: 질산칼륨 60.6, 질산칼슘 59.0, 제일인산암모늄 11.5, 황산마그네슘 24.6 kg)만 싣고 있어, 그 양에서 조성을 계산했습니다. 정식 뒤 착과기까지 EC 1.0, 그 뒤 1.5 안팎으로 관리합니다." },
     uos_lettuce: { name: "서울시립대 상추 처방", short: "서울시립대", origin: "한국",
       me: { NO3: 10.55, NH4: 0.35 + 2 / 3, P: 2, K: 6.7, Ca: 3.5, Mg: 2, SO4: 2 }, ppm: { Fe: 2, Mn: 0.3, Zn: 0.3, B: 0.45, Cu: 0.05, Mo: 0.05 },
-      src: "[T] 98쪽 표 3-24 · [L] 48쪽", note: "[T]에는 NO₃ 10.6, NH₄ 1.0 으로 반올림되어 있습니다. [L]에 실린 비료 구성(비료용 질산칼슘 Ca 3.5, 질산칼륨 6.7, 황산마그네슘 2, 제일인산암모늄 P 2 me/L)에서 나오는 값으로 넣었습니다." }
+      src: "[T] 98쪽 표 3-24 · [L] 48쪽", note: "[T]에는 NO₃ 10.6, NH₄ 1.0 으로 반올림되어 있습니다. [L]에 실린 비료 구성(비료용 질산칼슘 Ca 3.5, 질산칼륨 6.7, 황산마그네슘 2, 제일인산암모늄 P 2 me/L)에서 나오는 값으로 넣었습니다." },
+    /* 근거 자료가 한 곳뿐인 처방 (single: true). 화면에 '근거 자료 1곳'으로 표시합니다. */
+    uos_tomato_early: { name: "서울시립대 토마토 처방 (육묘→초기)", short: "서울시립대 · 육묘→초기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 16.3, NH4: 1.85, P: 3.3, K: 8, Ca: 7.5, Mg: 4, SO4: 4 }, ppm: MICRO_UOS,
+      src: "[L] 20쪽", note: "서울시립대 토마토 처방의 육묘기부터 생육 초기까지 조성입니다. 자료의 NH₄ 1.85 를 그대로 넣어 음이온이 0.05 meq/L 많고, 그만큼 질산이 덜 들어갑니다. " + SINGLE_NOTE.replace(" 조성의 전하 균형은 맞습니다.", "") },
+    uos_tomato_late: { name: "서울시립대 토마토 처방 (초기→말기)", short: "서울시립대 · 초기→말기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 12.6, NH4: 0.6, P: 3, K: 7, Ca: 6, Mg: 3, SO4: 3 }, ppm: MICRO_UOS,
+      src: "[L] 20쪽", note: "서울시립대 토마토 처방의 생육 초기 이후부터 말기까지 조성입니다. " + SINGLE_NOTE },
+    uos_cucumber_early: { name: "서울시립대 오이 처방 (육묘→초기)", short: "서울시립대 · 육묘→초기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 11, NH4: 1.6, P: 3.3, K: 6, Ca: 4.5, Mg: 3.5, SO4: 3.5 }, ppm: MICRO_UOS,
+      src: "[L] 20쪽", note: "서울시립대 오이 처방의 육묘기부터 생육 초기까지 조성입니다. " + SINGLE_NOTE },
+    uos_cucumber_late: { name: "서울시립대 오이 처방 (초기→말기)", short: "서울시립대 · 초기→말기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 8.9, NH4: 0.5, P: 3.3, K: 5, Ca: 4.5, Mg: 3.5, SO4: 3.5 }, ppm: MICRO_UOS,
+      src: "[L] 20쪽", note: "서울시립대 오이 처방의 생육 초기 이후부터 말기까지 조성입니다. " + SINGLE_NOTE },
+    uos_hotpepper_early: { name: "서울시립대 고추 처방 (육묘→초기)", short: "서울시립대 · 육묘→초기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 11.5, NH4: 1.8, P: 3.9, K: 5.8, Ca: 5.2, Mg: 3.5, SO4: 3.5 }, ppm: MICRO_UOS,
+      src: "[L] 19쪽", note: "서울시립대 고추 처방의 육묘기부터 생육 초기까지 조성입니다. " + SINGLE_NOTE },
+    uos_hotpepper_late: { name: "서울시립대 고추 처방 (초기→말기)", short: "서울시립대 · 초기→말기", origin: "한국 · 근거 자료 1곳", single: true,
+      me: { NO3: 9.8, NH4: 0.5, P: 3.6, K: 6, Ca: 4.5, Mg: 3, SO4: 3 }, ppm: MICRO_UOS,
+      src: "[L] 19쪽", note: "서울시립대 고추 처방의 생육 초기 이후부터 말기까지 조성입니다. " + SINGLE_NOTE },
+    yamazaki_turnip: { name: "야마자키 순무 처방", short: "야마자키", origin: "일본 · 근거 자료 1곳", single: true,
+      me: { NO3: 14, NH4: 2 / 3, P: 2, K: 10, Ca: 4, Mg: 2, SO4: 2 }, ppm: MICRO_YAMAZAKI,
+      src: "[T] 97쪽 표 3-22", note: YAMAZAKI_NOTE + " 가을~겨울 재배 기준입니다. " + SINGLE_NOTE },
+    yamazaki_mitsuba: { name: "야마자키 삼엽채 처방", short: "야마자키", origin: "일본 · 근거 자료 1곳", single: true,
+      me: { NO3: 9, NH4: 5 / 3, P: 5, K: 7, Ca: 2, Mg: 2, SO4: 2 }, ppm: MICRO_YAMAZAKI,
+      src: "[T] 97쪽 표 3-22", note: YAMAZAKI_NOTE + " 겨울 재배 기준입니다. " + SINGLE_NOTE },
+    yamazaki_semiheading: { name: "야마자키 반결구상추 처방", short: "야마자키 · 반결구", origin: "일본 · 근거 자료 1곳", single: true,
+      me: { NO3: 8, NH4: 1, P: 3, K: 6, Ca: 2, Mg: 1.5, SO4: 1.5 }, ppm: MICRO_YAMAZAKI,
+      src: "[T] 97쪽 표 3-22", note: YAMAZAKI_NOTE + " 반결구상추의 겨울 재배 기준입니다. " + SINGLE_NOTE }
   },
 
   /* [B] 3장 근권 분석 등급표 (자유배액 A 표). 배액을 재사용해도 급액(점적액) 기준으로 계산하므로 A 표의 보정량을 씁니다([B] 부록 방법 1).

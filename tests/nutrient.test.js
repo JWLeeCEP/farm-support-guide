@@ -52,9 +52,12 @@ for (const c of DATA.crops) {
     for (const tk of Object.keys(m.targets || {})) ok(tk in DATA.stages, `${c.id}/${mid} 목표값 이름 ${tk}`);
   }
 }
+// 자료에 인쇄된 값의 전하가 맞지 않는 처방 (양이온 − 음이온, meq/L). 인쇄 그대로 넣는다.
+const UNBALANCED_RECIPE = { uos_tomato_early: -0.05 };   // [L] 20쪽 NH4 1.85
 for (const [id, r] of Object.entries(DATA.recipes)) {
   const s = NC.fromRecipe(r);
-  near(NC.sumCat(s), NC.sumAn(s), 1e-9, `처방 ${id} 양·음이온합`);
+  near(NC.sumCat(s) - NC.sumAn(s), UNBALANCED_RECIPE[id] || 0, 1e-9, `처방 ${id} 양·음이온합`);
+  if (r.single) ok(/근거 자료 1곳/.test(r.origin) && /한 곳뿐/.test(r.note), `처방 ${id} 근거 자료 1곳 표시`);
   ok(r.name && r.short && r.src, `처방 ${id} 이름·출처`);
   ok((r.general && r.general.length) || DATA.crops.some((c) => (c.recipes || []).includes(id)), `처방 ${id} 를 쓰는 작물이 있음`);
   ok(["Fe", "Mn", "Zn", "B", "Cu", "Mo"].every((k) => r.ppm[k] > 0), `처방 ${id} 미량원소 6종`);
@@ -317,8 +320,16 @@ section("8. 국내·일본 처방 (자료의 비료량 표 재현)");
   }
   // [T] 표 3-22 야마자키(1982) 표와 같은 값인지 (NO3-P-K-Ca-Mg me/L). 데이터와 따로 다시 적은 값
   const YAMAZAKI_1982 = { melon: [13, 4, 6, 7, 3], cucumber: [13, 3, 6, 7, 4], tomato: [7, 2, 4, 3, 2], pepper: [9, 2.5, 6, 3, 1.5], strawberry: [5, 1.5, 3, 2, 1],
-    eggplant: [10, 3, 7, 3, 2], lettuce: [6, 1.5, 4, 2, 1], shungiku: [12, 4, 8, 4, 4] };
+    eggplant: [10, 3, 7, 3, 2], lettuce: [6, 1.5, 4, 2, 1], shungiku: [12, 4, 8, 4, 4], turnip: [14, 2, 10, 4, 2], mitsuba: [9, 5, 7, 2, 2], semiheading: [8, 3, 6, 2, 1.5] };
   for (const [k, v] of Object.entries(YAMAZAKI_1982)) { const m = R["yamazaki_" + k].me; ok([m.NO3, m.P, m.K, m.Ca, m.Mg].every((x, i) => x === v[i]), `야마자키 ${k} = [T] 표 3-22`); }
+  // [L] 19~20쪽 서울시립대 처방 (NO3-NH4-P-K-Ca-Mg-SO4 me/L · 미량 Fe-Cu-Mn-Zn-B-Mo ppm). 데이터와 따로 다시 적은 값
+  const UOS_L = { tomato_early: [16.3, 1.85, 3.3, 8, 7.5, 4, 4], tomato_late: [12.6, 0.6, 3, 7, 6, 3, 3], cucumber_early: [11, 1.6, 3.3, 6, 4.5, 3.5, 3.5],
+    cucumber_late: [8.9, 0.5, 3.3, 5, 4.5, 3.5, 3.5], hotpepper_early: [11.5, 1.8, 3.9, 5.8, 5.2, 3.5, 3.5], hotpepper_late: [9.8, 0.5, 3.6, 6, 4.5, 3, 3] };
+  for (const [k, v] of Object.entries(UOS_L)) {
+    const r = R["uos_" + k], m = r.me;
+    ok([m.NO3, m.NH4, m.P, m.K, m.Ca, m.Mg, m.SO4].every((x, i) => x === v[i]), `서울시립대 ${k} = [L] 표`);
+    ok([r.ppm.Fe, r.ppm.Cu, r.ppm.Mn, r.ppm.Zn, r.ppm.B, r.ppm.Mo].join() === "1.5,0.05,0.58,0.35,0.35,0.05", `서울시립대 ${k} 미량원소 = [L] 표`);
+  }
   // 자료에 인쇄된 비료량 (g/물 1톤). 질산칼륨·질산칼슘 4수염·황산마그네슘·제일인산암모늄. 원시·지바농시는 자료가 반올림해 실음
   const SALTS = [
     ["yamazaki_tomato", "[R] 표61", { kno3: 404, cn_tetra: 354, mgso4: 246, map: 76 }],
@@ -375,7 +386,7 @@ section("8. 국내·일본 처방 (자료의 비료량 표 재현)");
 section("9. 조성 목록과 목표값 찾기");
 {
   const keys = (id) => NC.entryList(DATA, crop(id)).map((e) => e.key);
-  ok(keys("tomato").join() === "inert,organic,r:yamazaki_tomato,r:nihhs_tomato,r:enshi,r:kwonsi", "토마토: 매뉴얼 배지 2 + 작물별 처방 2 + 범용 2 (" + keys("tomato").join() + ")");
+  ok(keys("tomato").join() === "inert,organic,r:yamazaki_tomato,r:nihhs_tomato,r:uos_tomato_early,r:uos_tomato_late,r:enshi,r:kwonsi", "토마토: 매뉴얼 배지 2 + 작물별 처방 4 + 범용 2 (" + keys("tomato").join() + ")");
   ok(keys("rose").join() === "inert,organic" && keys("poinsettia").join() === "organic", "절화·분화에는 범용 처방을 보이지 않음");
   ok(keys("watermelon").join() === "r:nihhs_watermelon,r:enshi,r:kwonsi", "수박: 매뉴얼 표가 없는 작물");
   const tom = crop("tomato");
