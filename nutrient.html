@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>양액 계산 — 농정나침반</title>
+<meta name="description" content="작물과 양액 조성(네덜란드 매뉴얼의 배지별 표준 조성, 원시·야마자키·원예연 같은 국내·일본 처방)을 고르고 원수 분석값을 넣으면 원수 성분을 빼고 A·B 원액 탱크에 넣을 비료량을 계산합니다. 배액 분석값으로 근권 상태를 판정해 조성을 보정할 수 있습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* index.html · weather.html 과 같은 토큰. 작물·조성 → 원수 → 배액(선택) → 비료·탱크 → 처방 결과 순서로 한 화면에 흐릅니다. */
+:root{
+  --bg:#F4F6EF; --paper:#FFFFFF; --fg:#18261C; --muted:#5B6A5E; --line:#D8DFD1; --line-2:#E9EEE3;
+  --accent:#1E5A33; --accent-ink:#FFFFFF; --soil:#8A5A2B; --straw:#E9D9A6; --chip:#E6EEE1;
+  --warn:#B4451B; --warn-bg:#FBEDE4; --ok:#2C7A47; --ok-bg:#E4F1E7; --info:#355F8C; --info-bg:#E6EEF6;
+  --danger:#9E1B1B; --danger-bg:#FBE6E6; --straw2:#A8781A;
+  --shadow:0 1px 2px rgba(24,38,28,.06),0 6px 20px rgba(24,38,28,.06);
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111913; --paper:#19231B; --fg:#E8EFE5; --muted:#A4B2A6; --line:#2B3A2F; --line-2:#223026;
+  --accent:#7FC893; --accent-ink:#0F1A12; --soil:#D2A268; --straw:#6B5A2E; --chip:#213025;
+  --warn:#F19463; --warn-bg:#3A2418; --ok:#7FC893; --ok-bg:#1D3324; --info:#8FB6E0; --info-bg:#1C2A3A;
+  --danger:#F08A8A; --danger-bg:#3A1C1C; --straw2:#E0B45A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35); color-scheme:dark } }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,h4{margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.3}
+h2{font-size:22px;font-weight:900}
+h3{font-size:16px;font-weight:700}
+h4{font-size:14px;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* 헤더 (index.html 과 동일) */
+.hdr{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.brand small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.2}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tabs a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:500}
+.tabs a:hover{background:var(--chip);color:var(--fg)}
+.tabs a.on{color:var(--accent);background:var(--chip);font-weight:700}
+
+/* 공통 */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;font-weight:500;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--chip);color:var(--accent);font-weight:700;white-space:nowrap}
+.tag.plain{color:var(--muted);background:var(--line-2);font-weight:500}
+.tag.lo{background:var(--info-bg);color:var(--info)}
+.tag.hi{background:var(--warn-bg);color:var(--warn)}
+.tag.vhi{background:var(--danger-bg);color:var(--danger)}
+section.block{padding-block:26px}
+section.block+section.block{border-top:1px solid var(--line-2)}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h .sub{color:var(--muted);font-size:13.5px}
+.sec-h .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:14px;font-weight:500;align-self:center;flex:none}
+.hero{padding-block:36px 6px}
+.hero h1{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -.35em 0 var(--straw)}
+.hero p.lead{font-size:15.5px;color:var(--muted);max-width:44em;margin:12px 0 0}
+.box{padding:18px 20px}
+.box+.box{margin-top:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.row:last-child{margin-bottom:0}
+.row .lab{min-width:78px;font-size:13px;color:var(--muted)}
+.row>.chips{flex:1 1 0;min-width:240px}
+.row small,.hint{color:var(--muted);font-size:12.5px}
+.hint{margin:8px 0 0;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .l{font-size:12.5px;color:var(--muted);margin-right:2px}
+.chips .gap{width:10px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.chips button:hover{border-color:var(--accent)}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.chips button .x{margin-left:6px;opacity:.65;font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex-wrap:wrap}   /* 한 줄일 때는 알약 모양, 좁은 화면에서 여러 줄로 접히면 둥근 네모 */
+.seg button{font:inherit;font-size:13px;line-height:1;padding:7px 12px;border:0;background:none;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--paper)}
+.seg button small{font-size:11px;opacity:.8;margin-left:3px;color:inherit}
+input[type=text],input[type=number],select{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:7px 9px}
+input[type=text]:focus,select:focus{border-color:var(--accent);outline:0}
+.num{width:84px;text-align:right;font-family:var(--mono)}
+label.ck{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+label.ck input{width:17px;height:17px;accent-color:var(--accent)}
+
+/* 분석값 입력 칸 */
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px 10px}
+.f label{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:13px;font-weight:500;margin-bottom:3px}
+.f label small{font-weight:400;color:var(--muted);font-size:11px;white-space:nowrap}
+.f input{width:100%;text-align:right;font-family:var(--mono);font-size:15px;padding:7px 8px}
+.fgroup{margin-top:14px}
+.fgroup>h4{color:var(--muted);font-weight:500;font-size:12.5px;margin-bottom:6px}
+.sel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 14px}
+.sel-grid label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.sel-grid select{width:100%}
+
+/* 표 */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+#comp table.t{max-width:780px}
+table.t th,table.t td{padding:7px 9px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+table.t th{color:var(--muted);font-weight:500;font-size:12px;vertical-align:bottom}
+table.t th small{display:block;font-weight:400;font-size:11px}
+table.t td:first-child,table.t th:first-child{text-align:left;font-weight:500}
+table.t td.n{font-family:var(--mono)}
+table.t td.key{font-family:var(--mono);font-weight:700;background:color-mix(in srgb,var(--chip) 55%,transparent)}
+table.t td.d{font-family:var(--mono);color:var(--soil)}
+table.t td.l{text-align:left;white-space:normal}
+table.t tr.sep td{border-top:2px solid var(--line)}
+table.t tr.dim td{color:var(--muted)}
+table.t .off{color:var(--warn);font-weight:700}
+table.t td .u{color:var(--muted);font-size:11px;margin-left:3px;font-family:var(--sans)}
+
+/* 판정 카드 */
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.al{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start}
+.al .ic{font-size:19px;line-height:1.3;grid-row:span 2}
+.al b{font-size:14.5px}
+.al span{font-size:13.5px;color:var(--muted)}
+.al.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:var(--ok-bg)}
+.al.ok b{color:var(--ok)}
+.al.warn{border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:var(--warn-bg)}
+.al.warn b{color:var(--warn)}
+.al.danger{border-color:color-mix(in srgb,var(--danger) 40%,var(--line));background:var(--danger-bg)}
+.al.danger b{color:var(--danger)}
+.al.info{border-color:color-mix(in srgb,var(--info) 40%,var(--line));background:var(--info-bg)}
+.al.info b{color:var(--info)}
+
+/* 처방 결과 */
+.sum{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.sum b{font-size:17px}
+.tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tank{padding:16px 18px 12px}
+.tank .h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tank .h .lt{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:21px;font-weight:900;flex:none}
+.tank.b .h .lt{background:var(--soil)}
+.tank.c .h .lt{background:var(--info);color:#fff}
+.tank .h small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tank table{width:100%;border-collapse:collapse}
+.tank td{padding:7px 0;border-bottom:1px solid var(--line-2);vertical-align:baseline}
+.tank tr:last-child td{border-bottom:0}
+.tank td.q{text-align:right;font-family:var(--mono);font-size:16.5px;font-weight:700;white-space:nowrap;padding-left:10px}
+.tank td.q small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.tank td small.fm{display:block;color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+.tank tr.mi td{padding-block:5px}
+.tank tr.mi td.q{font-size:14.5px;font-weight:500}
+.tank .tot{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+.ecline{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-2);font-size:14px;line-height:1.7}
+.ecline b{font-family:var(--mono)}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin-bottom:3px}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--accent)}
+details.more>div{margin-top:10px}
+.saved{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+.saved input{width:180px;font-size:13.5px}
+
+/* 안내 */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.about .panel{padding:16px 18px;font-size:14px}
+.about h3{margin-bottom:6px}
+.about p{margin:0 0 8px}
+.about ul,.about ol{margin:0;padding-left:18px}
+.about li{margin-bottom:3px}
+footer{border-top:1px solid var(--line);padding-block:24px 36px;color:var(--muted);font-size:13px;margin-top:20px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;box-shadow:var(--shadow)}
+.print-only{display:none}
+
+@media (max-width:760px){
+  table.t th,table.t td{padding:7px 6px}
+  .tanks{grid-template-columns:1fr}
+  .row .lab{min-width:100%}
+  .box{padding:16px 14px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chips button{transition:border-color .15s,background .15s}}
+@media print{
+  .hdr,footer,.noprint,.hero,section.inp,#s-about{display:none!important}
+  body{background:#fff;font-size:12.5px}
+  .panel{border-color:#bbb;box-shadow:none}
+  section.block{padding-block:10px;border:0!important}
+  .print-only{display:block}
+  .tanks{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="농정나침반 홈">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M17 5 L21 17 L17 29 L13 17 Z" fill="var(--accent)"/><path d="M5 17 L17 13 L29 17 L17 21 Z" fill="var(--soil)" opacity=".85"/><circle cx="17" cy="17" r="2.2" fill="var(--paper)"/></svg>
+      <span><b>농정나침반</b><small>농업지원사업 길잡이</small></span>
+    </a>
+    <nav class="tabs" aria-label="주 메뉴">
+      <a href="index.html#find">사업 찾기</a>
+      <a href="index.html#calendar">마감 달력</a>
+      <a href="index.html#roadmap">단계별 로드맵</a>
+      <a href="weather.html">농가 날씨</a>
+      <a href="nutrient.html" class="on" aria-current="page">양액 계산</a>
+      <a href="index.html#about">데이터 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Nutrient solution · 수경재배 양액 처방 · A·B 원액 탱크</div>
+    <h1 style="margin-top:10px">원수 분석값을 넣으면,<br><em>우리 농장 양액 처방</em>이 나옵니다.</h1>
+    <p class="lead">작물과 양액 조성을 고르고 원수(지하수·수돗물·빗물) 분석값을 넣으면, 그 조성에서 원수에 이미 든 성분을 빼고 A·B 원액 탱크에 넣을 비료량을 계산합니다. 조성은 네덜란드 매뉴얼의 배지별 표준 조성과 국내·일본 처방(원시·야마자키·원예연) 가운데 고릅니다. 배액 분석값이 있으면 근권 상태를 판정해 조성을 보정하고, 배액을 다시 쓰는 경우의 처방도 냅니다. 입력한 값은 이 브라우저에만 저장됩니다.</p>
+    <p class="noprint" style="margin:14px 0 0"><a class="btn sm" href="#s-result">처방 결과로 바로 가기 ↓</a></p>
+  </div>
+
+  <!-- ① 작물·조성 -->
+  <section class="block inp" id="s-crop">
+    <div class="sec-h"><span class="no">1</span><h2>작물과 양액 조성</h2><span class="sub">네덜란드 매뉴얼(2016)의 배지별 표준 조성과 국내·일본 처방(원시·야마자키·원예연) 가운데 고릅니다</span></div>
+    <div class="panel box">
+      <div class="row"><span class="lab">작물</span><div class="chips" id="crops"></div></div>
+      <div id="preset-rows">
+        <div class="row"><span class="lab">조성</span><div class="seg" id="media" role="group" aria-label="배지 또는 처방"></div></div>
+        <div class="row" id="stage-row"><span class="lab">생육 단계</span><div class="seg" id="stages" role="group" aria-label="생육 단계"></div><small id="stage-note"></small></div>
+        <div class="row" id="tkey-row" hidden><span class="lab">목표값 기준</span><div class="seg" id="tkeys" role="group" aria-label="목표값 기준"></div><small>배지 분석값과 견줄 근권 목표값의 시기입니다</small></div>
+        <p class="hint" id="entry-note" hidden></p>
+      </div>
+      <div id="custom-rows" hidden>
+        <div class="row"><span class="lab">입력 단위</span>
+          <div class="seg" id="cunit" role="group" aria-label="조성 입력 단위"><button type="button" data-v="mmol">mmol/L</button><button type="button" data-v="me">me/L</button><button type="button" data-v="ppm">ppm(mg/L)</button></div>
+          <small>미량원소는 µmol/L (ppm 일 때는 mg/L). me/L 의 인(P)은 국내·일본 처방 관례대로 3가(PO₄³⁻)로 셉니다. ppm 은 N·P·S 원소 기준입니다.</small></div>
+        <div class="fields" id="custom-fields"></div>
+        <p class="hint">목록에 없는 조성을 쓰려면 여기에 직접 넣으세요. 고르던 조성이 처음 값으로 들어 있습니다. 직접 넣은 조성에는 근권 목표값이 없어 배액 판정은 하지 않습니다.</p>
+      </div>
+      <div class="row" id="ec-row" style="margin-top:14px"><label class="lab" for="ec">급액 EC</label>
+        <input class="num" id="ec" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ec-help"> <small>dS/m</small>
+        <button type="button" class="btn sm" id="ec-reset">표준값으로</button>
+        <small id="ec-help">비워 두면 책의 조성 그대로입니다. 값을 넣으면 NH₄·P·미량원소는 두고 나머지를 같은 비율로 늘리거나 줄여 그 EC 에 맞춥니다. 원수의 Na·Cl 을 뺀 양분 기준 값입니다.</small></div>
+      <div class="row" id="mult-row" style="margin-top:14px" hidden><label class="lab" for="mult">농도</label>
+        <input class="num" id="mult" type="text" inputmode="decimal" autocomplete="off" placeholder="1" aria-describedby="mult-help"> <small>배</small>
+        <button type="button" class="btn sm" id="mult-reset">표준 농도로</button>
+        <small id="mult-help"></small></div>
+    </div>
+    <div class="panel box">
+      <div class="row"><h3 id="comp-title">양액 조성</h3>
+        <div class="seg" id="disp" role="group" aria-label="표시 단위" style="margin-left:auto"><button type="button" data-v="mmol">mmol/L</button><button type="button" data-v="ppm">ppm</button><button type="button" data-v="me">me/L</button></div></div>
+      <div class="tbl-wrap" id="comp"></div>
+      <p class="hint" id="comp-note"></p>
+    </div>
+  </section>
+
+  <!-- ② 원수 -->
+  <section class="block inp" id="s-water">
+    <div class="sec-h"><span class="no">2</span><h2>원수 분석값</h2><span class="sub">분석 성적서의 값을 넣으세요. 모르는 칸은 비워 두면 0 으로 계산합니다</span></div>
+    <div class="panel box">
+      <div class="row"><span class="lab">분석값 단위</span>
+        <div class="seg unit-seg" data-of="raw" role="group" aria-label="원수 분석값 단위"><button type="button" data-v="mmol">mmol/L</button><button type="button" data-v="ppm">mg/L (ppm)</button></div>
+        <span class="basis-row" data-of="raw" hidden>
+          <select data-basis="N" aria-label="질소 표기"><option value="N">질소: NO₃-N · NH₄-N</option><option value="ion">질소: NO₃ · NH₄ (이온)</option></select>
+          <select data-basis="P" aria-label="인 표기"><option value="P">인: P (PO₄-P)</option><option value="PO4">인: PO₄</option><option value="P2O5">인: P₂O₅</option></select>
+          <select data-basis="SO4" aria-label="황 표기"><option value="S">황: S (SO₄-S)</option><option value="SO4">황: SO₄</option></select>
+          <select data-basis="HCO3" aria-label="중탄산 표기"><option value="HCO3">중탄산: HCO₃</option><option value="CaCO3">중탄산: 알칼리도 (CaCO₃)</option></select>
+        </span>
+        <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="raw-zero" title="빗물·역삼투(RO) 정수처럼 성분이 거의 없는 물">빗물·정수 (모두 0)</button>
+          <button type="button" class="btn sm" id="raw-demo" title="화면이 어떻게 바뀌는지 보기 위한 가상의 지하수 값">예시 값 넣기</button>
+        </span></div>
+      <div class="fields" id="raw-main"></div>
+      <div class="fgroup"><h4>미량원소 <span class="micro-unit" data-of="raw"></span> · 원수의 Fe 는 점적구에서 침전하므로 처방에서 빼지 않습니다</h4><div class="fields" id="raw-micro"></div></div>
+      <p class="hint" id="raw-echo" hidden></p>
+      <div class="saved"><input type="text" id="raw-name" placeholder="이름 (예: 2동 지하수 12월)" aria-label="원수 분석값 이름"><button type="button" class="btn sm" data-save="raw">이 값 저장</button><span class="chips" id="raw-saved"></span></div>
+    </div>
+    <div class="alerts" id="water-judge" style="margin-top:14px" aria-live="polite"></div>
+  </section>
+
+  <!-- ③ 배액 -->
+  <section class="block inp" id="s-drain">
+    <div class="sec-h"><span class="no">3</span><h2>배액(근권) 분석값 <span class="tag plain">선택</span></h2><span class="sub">근권 상태를 판정해 조성을 보정하거나, 배액을 다시 쓸 때 넣습니다</span></div>
+    <div class="panel box">
+      <div class="row"><label class="ck"><input type="checkbox" id="drain-on"> 배액(근권) 분석값이 있습니다</label></div>
+      <div id="drain-body" hidden>
+        <div class="row"><span class="lab">시료 종류</span>
+          <div class="seg" id="kind" role="group" aria-label="시료 종류"><button type="button" data-v="rootzone">배액 · 슬래브에서 뽑은 용액</button><button type="button" data-v="extract">배지 1:1.5 부피 추출</button></div>
+          <small id="kind-note"></small></div>
+        <div class="row"><span class="lab">분석값 단위</span>
+          <div class="seg unit-seg" data-of="drain" role="group" aria-label="배액 분석값 단위"><button type="button" data-v="mmol">mmol/L</button><button type="button" data-v="ppm">mg/L (ppm)</button></div>
+          <span class="basis-row" data-of="drain" hidden>
+          <select data-basis="N" aria-label="질소 표기"><option value="N">질소: NO₃-N · NH₄-N</option><option value="ion">질소: NO₃ · NH₄ (이온)</option></select>
+          <select data-basis="P" aria-label="인 표기"><option value="P">인: P (PO₄-P)</option><option value="PO4">인: PO₄</option><option value="P2O5">인: P₂O₅</option></select>
+          <select data-basis="SO4" aria-label="황 표기"><option value="S">황: S (SO₄-S)</option><option value="SO4">황: SO₄</option></select>
+          <select data-basis="HCO3" aria-label="중탄산 표기"><option value="HCO3">중탄산: HCO₃</option><option value="CaCO3">중탄산: 알칼리도 (CaCO₃)</option></select>
+          </span>
+          <span style="margin-left:auto"><button type="button" class="btn sm" id="drain-demo" hidden title="Bemestings Adviesbasis Substraten(1999) 부록 예제의 토마토 근권 분석값">예시 값 넣기 (자료의 토마토 예제)</button></span></div>
+        <div class="fields" id="drain-main"></div>
+        <div class="fgroup"><h4>미량원소 <span class="micro-unit" data-of="drain"></span></h4><div class="fields" id="drain-micro"></div></div>
+        <div class="saved"><input type="text" id="drain-name" placeholder="이름 (예: 1동 배액 12/20)" aria-label="배액 분석값 이름"><button type="button" class="btn sm" data-save="drain">이 값 저장</button><span class="chips" id="drain-saved"></span></div>
+      </div>
+    </div>
+    <div id="drain-opts" hidden>
+      <div class="panel box">
+        <div class="row"><label class="ck"><input type="checkbox" id="apply"> 판정 결과대로 양액 조성을 보정합니다</label>
+          <span id="strength-row"><small>보정 세기</small>
+            <span class="seg" id="strength" role="group" aria-label="보정 세기"><button type="button" data-v="low">약하게</button><button type="button" data-v="mid">보통</button><button type="button" data-v="high">세게</button></span></span></div>
+        <div id="diag" aria-live="polite"></div>
+      </div>
+      <div class="panel box">
+        <div class="row"><label class="ck"><input type="checkbox" id="recirc"> 배액을 다시 씁니다 (순환식)</label></div>
+        <div id="recirc-body" hidden>
+          <div class="row"><label class="lab" for="pct">배액 비율</label><input class="num" id="pct" type="text" inputmode="decimal" autocomplete="off"> <small>% · 급액에서 배액이 차지하는 부피</small>
+            <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap"><small>혼합 뒤 EC 로 계산:</small><input class="num" id="pre-ec" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1.2" aria-label="원수와 배액을 섞은 뒤의 EC" style="width:72px"> <button type="button" class="btn sm" id="pct-calc">비율 구하기</button></span></div>
+          <div class="row"><label class="ck"><input type="checkbox" id="uv"> 배액을 UV·오존으로 소독해 씁니다 <small>(킬레이트 철이 분해되므로 배액의 Fe 를 계산에서 뺍니다)</small></label></div>
+          <p class="hint">배액에 든 성분과 원수에 든 성분을 각각 비율만큼 뺀 나머지를 비료로 채웁니다. 배액 비율 = (혼합 뒤 EC − 원수 EC) ÷ (배액 EC − 원수 EC).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 비료·탱크 -->
+  <section class="block inp" id="s-fert">
+    <div class="sec-h"><span class="no">4</span><h2>탱크와 비료</h2><span class="sub">가지고 있는 비료에 맞게 고르세요. 제품 함량이 다르면 양이 달라집니다</span></div>
+    <div class="panel box">
+      <div class="row">
+        <label class="lab" for="volume">탱크 용량</label><input class="num" id="volume" type="text" inputmode="decimal" autocomplete="off"> <small>L (A·B 각각)</small>
+        <label class="lab" for="factor" style="min-width:auto;margin-left:14px">농축 배율</label><input class="num" id="factor" type="text" inputmode="decimal" autocomplete="off" style="width:70px"> <small>배</small>
+        <label class="lab" for="keep" style="min-width:auto;margin-left:14px">남길 HCO₃</label><input class="num" id="keep" type="text" inputmode="decimal" autocomplete="off" style="width:70px"> <small>mmol/L</small>
+      </div>
+      <p class="hint" style="margin:0 0 14px">매뉴얼의 표준은 1,000 L · 100배입니다. 원액 없이 바로 만들려면 배율을 1 로 두고 용량에 만들 물의 양을 넣으세요. 중탄산은 급액 pH 를 5.5~6 근처에 붙잡아 두도록 0.5~0.75 mmol/L 를 남기고 나머지만 산으로 중화합니다.</p>
+      <div class="sel-grid" id="fert-sel"></div>
+      <p class="hint"><button type="button" class="btn sm" id="fert-default">기본 비료로</button> <button type="button" class="btn sm" id="fert-manual">매뉴얼 인쇄 처방과 같은 비료로</button> <button type="button" class="btn sm" id="fert-kr" title="질산칼륨 · 질산칼슘 4수염 · 황산마그네슘 · 제일인산암모늄, Fe-EDTA 와 황산염 미량원소">국내 자료의 비료량 표와 같은 비료로</button> <button type="button" class="btn sm" id="reset-all" style="float:right">모든 입력 지우기</button></p>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="block" id="s-result">
+    <div class="sec-h"><h2>처방 결과</h2><span class="sub" id="res-sub"></span>
+      <span class="noprint" style="margin-left:auto;display:flex;gap:6px"><button type="button" class="btn sm" id="copy">글자로 복사</button><button type="button" class="btn sm" id="print">인쇄</button></span></div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <!-- 안내 -->
+  <section class="block" id="s-about">
+    <div class="sec-h"><h2>이 계산은 이렇게 합니다</h2></div>
+    <div class="about">
+      <div class="panel">
+        <h3>처방 순서</h3>
+        <ol>
+          <li>고른 조성에서 시작합니다. 네덜란드 매뉴얼의 배지별 표준 조성이거나 국내·일본 처방입니다.</li>
+          <li>배액 분석으로 판정한 보정량을 더하거나 뺍니다.</li>
+          <li>생육 단계 조정값을 더합니다. 분화류처럼 시기별 조성이 따로 실린 작물은 그 시기의 조성을 그대로 씁니다.</li>
+          <li>급액 EC 에 맞춰 K·Ca·Mg, NO₃·SO₄ 를 같은 비율로 맞춥니다(NH₄·P·미량원소는 그대로). 국내·일본 처방은 관례대로 농도 배율을 정해 다량원소 전체를 같은 배율로 맞춥니다(미량원소는 그대로).</li>
+          <li>원수에 든 성분을 뺍니다(원수의 Fe 는 빼지 않음). 중탄산은 조금 남기고 산으로 중화합니다.</li>
+          <li>배액을 다시 쓰면 배액 몫도 뺍니다.</li>
+          <li>남은 양을 비료로 바꿉니다. 양이온과 P·S 를 정확히 맞추고 NO₃ 는 전하가 맞는 만큼 들어갑니다.</li>
+        </ol>
+        <p style="margin-top:8px">A 탱크에는 칼슘 비료와 킬레이트, B 탱크에는 황산염·인산염을 넣고, 질산칼륨은 두 탱크의 비료 무게가 비슷해지도록 나눕니다.</p>
+      </div>
+      <div class="panel">
+        <h3>근권 판정</h3>
+        <p><b>등급표가 있는 작물</b>(토마토·파프리카·오이·가지·장미·거베라)은 네덜란드 시비 권고 기준(1999)의 방식대로, 분석 EC 에서 Na·Cl 몫(0.1 × 둘 중 큰 값)을 뺀 EC 로 K·Ca·Mg·NO₃·SO₄·P 를 작물 기준 EC 로 환산한 뒤 5개 등급으로 나누고, 등급별 보정량을 조성에 반영합니다. 미량원소는 환산 없이 표준량의 ±25·50% 로 조정합니다.</p>
+        <p><b>그 밖의 작물</b>은 2016 매뉴얼의 방식대로 기준 EC(목표값 EC − 0.3)로 환산해 목표값과 비교하고, 25% 넘게 벗어나면 1단계, 50% 넘게 벗어나면 2단계로 조성을 가감합니다.</p>
+        <p>유기배지 표의 목표값은 <b>1:1.5 부피 추출</b> 분석용이라 환산 없이 바로 비교합니다. 보정은 보통 2주를 넘기지 말고 다시 분석해 확인하세요.</p>
+        <p>분화류처럼 시기마다 목표값이 따로 실린 작물은 고른 시기의 목표값과 견줍니다. <b>국내·일본 처방</b>(원시·야마자키·원예연 등)은 자료에 근권 목표값이 실려 있지 않아 판정하지 않습니다.</p>
+      </div>
+      <div class="panel">
+        <h3>배액을 다시 쓸 때</h3>
+        <p>원수의 Na 가 작물이 흡수하는 양보다 많으면 근권에 계속 쌓입니다. 와게닝언대학의 2022년 토마토 시험에서는 질산나트륨을 준 구역에서 Na 가 쌓이고 K 가 모자라져 다시 쓸 수 있었던 배액의 44% 를 버려야 했습니다. 배액의 Na 가 작물별 한도(토마토 8, 파프리카·오이·가지·멜론 6, 장미·거베라·카네이션 4, 딸기 3 mmol/L)를 넘으면 일부를 버리고 새 양액으로 바꿉니다.</p>
+      </div>
+      <div class="panel">
+        <h3>자료</h3>
+        <ul>
+          <li>Van der Lugt, G. (ed.) (2016). <i>Nutrient Solutions for Greenhouse Crops</i>. AkzoNobel · Eurofins Agro · NMI · SQM · Yara. 표준 조성, 근권 목표값, 생육 단계 조정, 비료 성분표, 처방 계산 순서.</li>
+          <li>Kipp, J.A. (red.) (1999). <i>Bemestings Adviesbasis Substraten</i>. Proefstation voor Bloemisterij en Glasgroente, Naaldwijk. 수질 기준, 근권 분석 등급표, 배액 재사용 계산.</li>
+          <li><b>[R]</b> 농촌진흥청 (2013). 『수경재배』(농업기술길잡이 71, 개정·증보3판). 일본 원시·야마자키·지바농시 처방, 원예연 전용액, 처방별 비료량 표.</li>
+          <li><b>[T]</b> 박권우·김영식 (2017). 『수경재배의 이론과 실제』. 월드사이언스. 야마자키(1982)의 작물별 조성표, 한국 원시액, 서울시립대 상추 처방.</li>
+          <li>국내·일본 처방을 서로 견줄 때 쓴 자료: <b>[N]</b> 교육부 NCS 학습모듈 「채소 수경재배 준비」(LM2401010318), <b>[P]</b> 노미영 외 (2009). 생물환경조절학회지 18(4):363–369, <b>[J]</b> 栃木県 農作物施肥基準 8장, <b>[L]</b> 이혜진, 「수경재배 배양액 기초」 강의자료(씽크팜).</li>
+          <li>Barbagli, T. 외 (2022). <i>Soilless USDA-organic cultivation of tomato with ‘Natural nitrogen’</i>. Wageningen University &amp; Research, Rapport WPR-1089. <a href="https://doi.org/10.18174/567866" target="_blank" rel="noopener">doi:10.18174/567866</a></li>
+          <li>계산 흐름은 충남대학교 김동필 교수의 <a href="https://github.com/vlfrmfla/NutCalcApp" target="_blank" rel="noopener">NutCalcApp</a>(<a href="https://nut-calc-app.vercel.app/" target="_blank" rel="noopener">서비스</a>)을 참고했습니다. 코드와 데이터는 위 원자료에서 따로 작성했습니다.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>확인한 것과 주의할 점</h3>
+        <ul>
+          <li>매뉴얼에 인쇄된 작물별 A·B 탱크 처방 38건을 같은 조건(1,000 L, 100배)에서 그대로 재현하는지 검사했습니다.</li>
+          <li>국내·일본 처방 18건 가운데 15건은 서로 다른 자료 둘 이상에 같은 값으로 실린 것을 확인했고, 농촌진흥청 자료에만 실린 3건(가지 한국 원시액, 수박·애호박 전용액)은 그 자료의 비료량에서 조성을 다시 계산해 맞춰 보았습니다. 자료에 인쇄된 비료량 표 16건도 그대로 재현합니다.</li>
+          <li>자료끼리 값이 다르거나 근거가 한 곳뿐인 처방(서울시립대 토마토·오이·고추·딸기, 원예연 엽채류 전용액 등)은 싣지 않았습니다.</li>
+          <li>EC 는 이온합에서 구한 어림값입니다. 실제 EC 와 pH 는 측정기로 확인하세요.</li>
+          <li>비료 제품의 성분 함량이 표시와 다르면 넣는 양도 달라집니다. 포대의 보증 성분을 확인하세요.</li>
+          <li>이 처방은 참고용입니다. 실제 시비는 분석 기관이나 농업기술센터와 함께 확인하세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>농정나침반 · 양액 계산. 조성은 네덜란드·일본·국내 자료에 실린 표준값이라 품종·기후·재배 방식에 따라 조정이 필요합니다.</span>
+  <span class="mono" id="foot-updated"></span>
+</div></footer>
+
+<script src="data/nutrient.js"></script>
+<script src="nutrient-calc.js"></script>
+<script>
+(function(){
+  'use strict';
+  var NC = window.NutrientCalc, D = window.NUTRIENT_DATA;
+  var $ = function(s, el){ return (el||document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  if(!NC || !D){ $('#result').innerHTML = '<div class="panel box">계산에 필요한 파일(data/nutrient.js, nutrient-calc.js)을 읽지 못했습니다.</div>'; return; }
+
+  var MICRO = NC.MICRO;
+  var NUTR = ['NH4','K','Ca','Mg','NO3','SO4','P','Cl'];                       // 조성에 들어가는 다량 이온
+  var RAW_MAIN = ['HCO3','Ca','Mg','Na','Cl','SO4','K','NO3','P','NH4'];        // 원수 입력 순서 (흔히 값이 있는 것부터)
+  var DRAIN_MAIN = ['NH4','K','Na','Ca','Mg','NO3','Cl','SO4','HCO3','P'];      // 배액 입력 순서 (성적서 순서)
+  var STRENGTH = { low: [10, 15], mid: [12.5, 20], high: [15, 25] };
+  var LAB = { NH4:'NH₄', K:'K', Ca:'Ca', Mg:'Mg', NO3:'NO₃', SO4:'SO₄', P:'P', Cl:'Cl', Na:'Na', HCO3:'HCO₃', Fe:'Fe', Mn:'Mn', Zn:'Zn', B:'B', Cu:'Cu', Mo:'Mo' };
+  var KO = { NH4:'암모늄', K:'칼륨', Ca:'칼슘', Mg:'마그네슘', NO3:'질산', SO4:'황산', P:'인산', Cl:'염소', Na:'나트륨', HCO3:'중탄산', Fe:'철', Mn:'망간', Zn:'아연', B:'붕소', Cu:'구리', Mo:'몰리브덴' };
+  var FERT_LABEL = { ca:'칼슘 비료', caAlt:'보조 칼슘 비료 (NH₄ 를 낮출 때)', nh4:'NH₄ 보충', acid:'중화용 산', cl:'염소 (조성에 Cl 이 있을 때)', Fe:'철 (Fe)', Mn:'망간 (Mn)', Zn:'아연 (Zn)', B:'붕소 (B)', Cu:'구리 (Cu)', Mo:'몰리브덴 (Mo)' };
+
+  /* ---- 저장 ---- */
+  function load(k, d){ try{ var v=localStorage.getItem('ns.'+k); return v? JSON.parse(v) : d; }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem('ns.'+k, JSON.stringify(v)); }catch(e){} }
+  function copy(o){ return JSON.parse(JSON.stringify(o)); }
+  var DEF = { crop:'tomato', medium:'inert', stage:'', tkey:'', ec:'', mult:'', customOn:false, custom:null, cunit:'mmol', disp:'mmol',
+    units:{ raw:'mmol', drain:'mmol' }, bases:{ raw:{ N:'N', P:'P', SO4:'S', HCO3:'HCO3' }, drain:{ N:'N', P:'P', SO4:'S', HCO3:'HCO3' } },   // 원수와 배액은 성적서가 달라 단위·표기를 따로 둔다
+    raw:{}, drainOn:false, kind:'', drain:{}, apply:true, strength:'mid',
+    recirc:false, pct:'30', uv:false, volume:'1000', factor:'100', keep:'0.5', acidPlace:'B', fert:copy(NC.DEFAULT_FERT) };
+  var S = copy(DEF);
+  (function(){ var st = load('state', null); if(!st) return; for(var k in DEF) if(k in st && typeof st[k] === typeof DEF[k]) S[k] = st[k]; if(st.custom) S.custom = st.custom;
+    S.fert = Object.assign(copy(NC.DEFAULT_FERT), S.fert || {}); S.units = Object.assign(copy(DEF.units), S.units || {});
+    ['raw','drain'].forEach(function(k){ S.bases[k] = Object.assign(copy(DEF.bases[k]), (S.bases || {})[k] || {}); }); })();
+  var samples = load('samples', []);     // [{kind:'raw'|'drain', name, unit, basis, values}]
+
+  /* ---- 값 다루기 ---- */
+  function pv(s){ if(s==null) return 0; s=String(s).trim(); if(!s || /^[<≤]/.test(s)) return 0; var v=parseFloat(s.replace(/,/g,'')); return isFinite(v) && v>0 ? v : 0; }
+  function hasAny(set){ for(var k in set) if(pv(set[k])>0) return true; return false; }
+  function basisMap(of){ var b=S.bases[of]; return { NO3: b.N==='ion'?'NO3':'N', NH4: b.N==='ion'?'NH4':'N', P: b.P, SO4: b.SO4, HCO3: b.HCO3 }; }
+  function parseSet(of){ var set=S[of], o={}, bm=basisMap(of); NC.ALL.forEach(function(k){ o[k]=NC.toMolar(k, pv(set[k]), S.units[of], bm); }); o.EC=pv(set.EC); o.pH=pv(set.pH); return o; }
+  function cropById(id){ for(var i=0;i<D.crops.length;i++) if(D.crops[i].id===id) return D.crops[i]; return D.crops[0]; }
+  function curCrop(){ return cropById(S.crop); }
+  // 고른 조성(매뉴얼의 배지별 표 또는 국내·일본 처방)을 계산에 쓰는 모양으로 푼다. 없는 키는 그 작물의 첫 조성으로 바꾼다.
+  function curEntry(){ var e=NC.resolveEntry(D, curCrop(), S.medium, S.stage, S.tkey); S.medium=e.key; S.stage=e.stageKey; S.tkey=e.targetKey; return e; }
+  function stageName(e){ for(var i=0;i<e.stageList.length;i++) if(e.stageList[i].key===e.stageKey) return e.stageList[i]; return null; }
+  function entryTitle(e){ if(e.type==='recipe') return e.recipe.name; var s=stageName(e); return e.name+(s && (e.variant || s.key) ? ' · '+s.name : ''); }
+  function nv(v){ return S.disp==='ppm' ? fx(v*NC.AW.N, 1) : fx(v, 2); }            // 요소태 N (mmol N/L → ppm N). me/L 표시에서도 mmol 로 둔다
+  function iga(w){ var ch=String(w).charCodeAt(String(w).length-1); return ch>=0xAC00 && ch<=0xD7A3 && (ch-0xAC00)%28 ? '이' : '가'; }   // 받침에 따라 조사 이/가
+  function customComp(){ var o={}; NUTR.concat(MICRO).forEach(function(k){ o[k]=NC.toMolar(k, pv(S.custom && S.custom[k]), S.cunit, null); }); return o; }
+  function fx(v, d){ if(v==null || !isFinite(v)) return '–'; var s=Number(v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s==='-0'?'0':s; }
+  function sg(v, d){ if(!(Math.abs(v)>1e-9)) return ''; return (v>0?'+':'−')+fx(Math.abs(v), d==null?2:d); }
+  function comma(s){ var p=String(s).split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+  function dv(ion, v){                                   // 표시 단위로 바꾼 글자
+    var x=NC.fromMolar(ion, v, S.disp, null);
+    if(NC.isMicro(ion)) return S.disp==='ppm' ? fx(x,3) : fx(x,2);
+    return S.disp==='ppm' ? fx(x, x>=100?0:1) : fx(x,2);
+  }
+  function dunit(micro){ return S.disp==='ppm' ? 'mg/L' : micro ? 'µmol/L' : S.disp==='me' ? 'me/L' : 'mmol/L'; }
+  function mass(g, micro){                               // 제품 질량 표시
+    if(micro) return g>=10000 ? comma((g/1000).toFixed(2))+' kg' : g>=100 ? comma(g.toFixed(0))+' g' : g>=10 ? g.toFixed(1)+' g' : g.toFixed(2)+' g';
+    return g>=10000 ? comma((g/1000).toFixed(1))+' kg' : g>=1000 ? (g/1000).toFixed(2)+' kg' : g>=100 ? g.toFixed(0)+' g' : g.toFixed(1)+' g';
+  }
+  function vol(l){ return l>=10 ? comma(l.toFixed(1))+' L' : l>=1 ? l.toFixed(2)+' L' : (l*1000).toFixed(l>=0.1?0:1)+' mL'; }
+  function toast(m){ var t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200); }
+
+  /* ---- 고정 화면 만들기 ---- */
+  function caption(k, of){
+    if(S.units[of]!=='ppm' || !LAB[k]) return LAB[k] || k;
+    var b=S.bases[of];
+    if(k==='NO3') return b.N==='ion' ? 'NO₃' : 'NO₃-N';
+    if(k==='NH4') return b.N==='ion' ? 'NH₄' : 'NH₄-N';
+    if(k==='P') return b.P==='PO4' ? 'PO₄' : b.P==='P2O5' ? 'P₂O₅' : 'P';
+    if(k==='SO4') return b.SO4==='SO4' ? 'SO₄' : 'S';
+    if(k==='HCO3') return b.HCO3==='CaCO3' ? '알칼리도' : 'HCO₃';
+    return LAB[k];
+  }
+  function fieldHTML(set, k, unit){ var id=set+'-'+k; return '<div class="f"><label for="'+id+'"><span data-cap="'+k+'" data-of="'+set+'">'+(k==='EC'||k==='pH'?k:LAB[k])+'</span><small'+(unit?'':' data-ku="'+k+'" data-of="'+set+'"')+'>'+(unit||'')+'</small></label><input type="text" inputmode="decimal" autocomplete="off" id="'+id+'" data-set="'+set+'" data-k="'+k+'"></div>'; }
+  function buildFields(){
+    ['raw','drain'].forEach(function(set){
+      var main = set==='raw' ? RAW_MAIN : DRAIN_MAIN;
+      $('#'+set+'-main').innerHTML = fieldHTML(set,'EC','dS/m') + fieldHTML(set,'pH',' ') + main.map(function(k){ return fieldHTML(set,k); }).join('');
+      $('#'+set+'-micro').innerHTML = MICRO.map(function(k){ return fieldHTML(set,k); }).join('');
+    });
+    $('#custom-fields').innerHTML = NUTR.concat(MICRO).map(function(k){ return fieldHTML('custom',k); }).join('');
+    var cg = {}; D.crops.forEach(function(c){ (cg[c.group]=cg[c.group]||[]).push(c); });
+    var h=''; Object.keys(D.groups).forEach(function(g){ if(!cg[g]) return; h+='<span class="l">'+esc(D.groups[g])+'</span>'; cg[g].forEach(function(c){ h+='<button type="button" data-crop="'+c.id+'">'+esc(c.name)+'</button>'; }); h+='<span class="gap"></span>'; });
+    h+='<button type="button" data-crop="__custom" title="조성을 직접 넣습니다">✎ 조성 직접 입력</button>';
+    $('#crops').innerHTML=h;
+    var fs=''; ['ca','caAlt','nh4','acid','cl','Fe','Mn','Zn','B','Cu','Mo'].forEach(function(key){
+      fs+='<div><label for="fert-'+key+'">'+FERT_LABEL[key]+'</label><select id="fert-'+key+'" data-fert="'+key+'">'+NC.CHOICES[key].map(function(v){ return '<option value="'+v+'">'+esc(v==='none'?'쓰지 않음':NC.FERT[v].name)+'</option>'; }).join('')+'</select></div>';
+      if(key==='acid') fs+='<div><label for="acid-place">산을 넣는 곳</label><select id="acid-place"><option value="B">B 탱크에 함께</option><option value="separate">따로 둔 산 탱크 (pH 조절기)</option></select></div>';
+    });
+    $('#fert-sel').innerHTML=fs;
+  }
+  function setSeg(el, v){ $$('button', el).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); b.setAttribute('aria-pressed', b.getAttribute('data-v')===v ? 'true':'false'); }); }
+
+  /* 상태 → 입력 칸 */
+  function syncInputs(){
+    ['raw','drain'].forEach(function(set){ $$('[data-set="'+set+'"]').forEach(function(inp){ inp.value = S[set][inp.getAttribute('data-k')] || ''; }); });
+    $$('[data-set="custom"]').forEach(function(inp){ inp.value = (S.custom && S.custom[inp.getAttribute('data-k')]) || ''; });
+    $('#ec').value=S.ec; $('#mult').value=S.mult; $('#pct').value=S.pct; $('#volume').value=S.volume; $('#factor').value=S.factor; $('#keep').value=S.keep;
+    $('#drain-on').checked=S.drainOn; $('#apply').checked=S.apply; $('#recirc').checked=S.recirc; $('#uv').checked=S.uv; $('#acid-place').value=S.acidPlace;
+    $$('[data-fert]').forEach(function(sel){ sel.value=S.fert[sel.getAttribute('data-fert')]; });
+    $$('[data-basis]').forEach(function(sel){ sel.value=S.bases[sel.closest('.basis-row').getAttribute('data-of')][sel.getAttribute('data-basis')]; });
+  }
+  function renderSelectors(){
+    var crop=curCrop(), e=curEntry(), isRecipe=e.type==='recipe';
+    $$('#crops button').forEach(function(b){ var id=b.getAttribute('data-crop'); var on = id==='__custom' ? S.customOn : (!S.customOn && id===S.crop); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    $('#preset-rows').hidden=S.customOn; $('#custom-rows').hidden=!S.customOn;
+    function segHTML(list){ return list.map(function(o){ return '<button type="button" data-v="'+esc(o.key)+'">'+esc(o.name)+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</button>'; }).join(''); }
+    function fill(el, key, list){ if(el.getAttribute('data-key')!==key){ el.setAttribute('data-key', key); el.innerHTML=segHTML(list); } }
+    var entries=NC.entryList(D, crop);
+    fill($('#media'), crop.id+':'+entries.map(function(o){ return o.key; }).join(','), entries);
+    setSeg($('#media'), S.medium);
+    $('#stage-row').hidden = !e.stageList.length;
+    fill($('#stages'), crop.id+':'+e.key+':'+e.stageList.map(function(o){ return o.key; }).join(','), e.stageList);
+    setSeg($('#stages'), S.stage);
+    var sn=stageName(e);
+    $('#stage-note').textContent = sn && sn.note ? sn.note : e.variant ? '이 쪽은 시기마다 조성과 목표값이 따로 실려 있습니다.' : '';
+    $('#tkey-row').hidden = e.targetList.length<2;
+    fill($('#tkeys'), crop.id+':'+e.key+':'+e.targetList.map(function(o){ return o.key; }).join(','), e.targetList);
+    setSeg($('#tkeys'), S.tkey);
+    var en=[];
+    if(isRecipe){ en.push(esc(e.recipe.note || '')); en.push('자료에는 근권 목표값이 실려 있지 않아 배액 판정은 하지 않습니다.'); }
+    else { if(e.ebb) en.push('책에 저면관수(ebb/flood) 방식에 맞춰 만든 조성이라고 적혀 있습니다.'); if(e.key==='organicDrain') en.push('책에 표준 비료 처방 없이 배액 분석 결과에 맞춰 모자란 만큼 채우는 방식으로 실린 쪽입니다. 배액 분석값을 넣고 "배액을 다시 씁니다"를 켜서 쓰세요.'); if(e.solution.Urea>0) en.push('요소태 질소 '+fx(e.solution.Urea,1)+' mmol/L 가 들어가는 조성입니다(인쇄 처방에 요소 비료).'); if(e.note) en.push(esc(e.note)); }
+    en=en.filter(Boolean); $('#entry-note').hidden=!en.length; $('#entry-note').innerHTML=en.join(' ');
+    $('#ec-row').hidden = isRecipe && !S.customOn; $('#mult-row').hidden = !(isRecipe && !S.customOn);
+    if(isRecipe) $('#mult-help').innerHTML = '비워 두면 자료의 표준 농도(1배)입니다. 값을 넣으면 다량원소 전체를 그 배율로 늘리거나 줄이고 미량원소는 그대로 둡니다(예: 겨울철 1.5). '+
+      (e.ecPrinted ? '표준 농도의 EC 는 자료에 <b>'+fx(e.ecStd,2)+' dS/m</b> 로 실려 있습니다.' : '표준 농도의 EC 는 자료에 없어 이온합으로 어림하면 약 '+fx(e.ecStd,2)+' dS/m 입니다. EC 가 인쇄된 처방(원시 2.4, 딸기 야마자키 0.8 등)은 이 어림값보다 12~23% 높게 실려 있으니 실제 EC 는 만든 뒤 재서 확인하세요.');
+    setSeg($('#disp'), S.disp); setSeg($('#cunit'), S.cunit); setSeg($('#strength'), S.strength);
+    $$('.unit-seg').forEach(function(el){ setSeg(el, S.units[el.getAttribute('data-of')]); });
+    $$('.basis-row').forEach(function(el){ el.hidden = S.units[el.getAttribute('data-of')]!=='ppm'; });
+    $$('[data-cap]').forEach(function(el){ var k=el.getAttribute('data-cap'), of=el.getAttribute('data-of'); el.textContent = of==='custom' ? LAB[k] : caption(k, of); });
+    $$('[data-ku]').forEach(function(el){ var k=el.getAttribute('data-ku'), of=el.getAttribute('data-of'), mi=NC.isMicro(k), u = of==='custom' ? S.cunit : S.units[of];
+      el.textContent = u==='ppm' ? 'mg/L' : mi ? 'µmol' : u==='me' ? 'me' : 'mmol'; });
+    $$('.micro-unit').forEach(function(el){ el.textContent = S.units[el.getAttribute('data-of')]==='ppm' ? '(mg/L)' : '(µmol/L)'; });
+    var kind = S.kind || e.basis || 'rootzone';
+    setSeg($('#kind'), kind);
+    $('#drain-body').hidden=!S.drainOn; $('#drain-opts').hidden=!S.drainOn; $('#recirc-body').hidden=!S.recirc;
+    $('#drain-demo').hidden = !(S.crop==='tomato' && !S.customOn && !isRecipe);
+    $('#ec').placeholder = fx(S.customOn ? NC.ecFromIons(customComp()) : e.ecStd, 2);
+    renderSaved();
+  }
+  function renderSaved(){
+    ['raw','drain'].forEach(function(kind){
+      var list=samples.filter(function(s){ return s.kind===kind; });
+      $('#'+kind+'-saved').innerHTML = list.length ? '<span class="l">저장한 값</span>'+list.map(function(s){ return '<button type="button" data-load="'+samples.indexOf(s)+'">'+esc(s.name)+'<span class="x" data-del="'+samples.indexOf(s)+'" title="지우기">✕</span></button>'; }).join('') : '';
+    });
+  }
+
+  /* ---- 계산 ---- */
+  function diagnose(crop, e, sol, drain){
+    var kind = S.kind || e.basis || 'rootzone';
+    // 시료 종류에 맞는 목표값: 고른 조성의 기준이 같으면 그 표, 다르면 같은 작물의 다른 배지 표
+    var tmed = NC.targetEntry(D, crop, e, kind, S.stage, S.tkey);
+    if(!tmed) return { unavailable:true, kind:kind, reason: kind==='extract' ? '이 작물은 매뉴얼에 유기배지(1:1.5 추출) 목표값이 없습니다. 시료 종류를 "배액·슬래브 용액"으로 바꾸세요.' : '이 작물은 매뉴얼에 근권 용액 목표값이 없습니다(1:1.5 추출 기준 표만 있음). 시료 종류를 "1:1.5 부피 추출"로 바꾸세요.' };
+    var table = kind==='rootzone' && crop.bas ? D.bas[crop.bas] : null;
+    var ev = table ? NC.evaluateBAS(drain, table) : NC.evaluateGeneric(drain, tmed.target, sol, { kind:kind, strength:STRENGTH[S.strength] || STRENGTH.mid });
+    return { kind:kind, tmed:tmed, table:table, ev:ev };
+  }
+  function compute(){
+    var crop=curCrop(), e=curEntry(), custom=S.customOn;
+    var isRecipe = !custom && e.type==='recipe';
+    var sol = custom ? customComp() : e.solution;
+    var ecStd = custom ? NC.ecFromIons(sol) : e.ecStd;
+    var stage = custom ? null : e.stage;
+    var raw=parseSet('raw'), drain=parseSet('drain');
+    var hasDrain = S.drainOn && hasAny(S.drain);
+    var diag = hasDrain && !custom && !isRecipe ? diagnose(crop, e, sol, drain) : null;
+    var cor = diag && !diag.unavailable && S.apply ? diag.ev.corrections : null;
+    var pct = Math.min(95, pv(S.pct));
+    var recirc = hasDrain && S.recirc && pct>0;
+    // 매뉴얼 조성은 급액 EC 로, 국내·일본 처방은 농도 배율로 세기를 정한다(자료에 EC 가 없는 처방이 많고 "1.5배"처럼 쓰는 것이 관례)
+    var mult = pv(S.mult);
+    var ecTarget = isRecipe ? (mult>0 && Math.abs(mult-1)>1e-9 ? mult*ecStd : undefined) : (pv(S.ec) || undefined);
+    var plan = NC.plan({ solution:sol, stage:stage, corrections:cor, ecStd:ecStd, ecTarget:ecTarget, uniform:isRecipe, raw:raw, drain: recirc ? drain : null, drainFraction: recirc ? pct/100 : 0,
+      hco3Keep: String(S.keep).trim()==='' ? 0.5 : pv(S.keep), countDrainFe: !S.uv, fert:S.fert, volume: pv(S.volume) || 1000, factor: pv(S.factor) || 100, acidPlace:S.acidPlace });
+    return { crop:crop, entry:e, isRecipe:isRecipe, mult: isRecipe && mult>0 ? mult : 1, custom:custom, sol:sol, ecStd:ecStd, stage:stage, raw:raw, drain:drain, hasDrain:hasDrain, diag:diag, cor:cor, recirc:recirc, pct:pct, plan:plan };
+  }
+
+  /* ---- 조성 표 ---- */
+  function renderComp(c){
+    var t=c.plan.target, e=c.entry, hasStage=!!c.stage, hasCor=!!c.cor, rec=c.isRecipe;
+    var tgt = c.custom ? null : e.target, lim = c.custom || !e.target ? null : (e.limit || {});
+    var basis = !tgt ? '' : e.basis==='extract' ? '1:1.5 부피 추출 기준' : '근권(슬래브·배액) 용액 기준';
+    var estEC = rec && !e.ecPrinted;                                             // 자료에 EC 가 없어 이온합으로 어림한 처방
+    $('#comp-title').textContent = c.custom ? '직접 넣은 조성' : c.crop.name+' · '+entryTitle(e)+(rec ? '' : ' 양액 조성');
+    var h='<table class="t"><thead><tr><th>성분</th><th>'+(c.custom?'입력 조성':rec?'자료의 조성':e.variant?'책의 조성':'표준 조성')+'</th>'+(hasStage?'<th>단계 조정</th>':'')+(hasCor?'<th>배액 보정</th>':'')+'<th>급액 목표'+(rec && c.mult!==1?'<small>× '+fx(c.mult,2)+'</small>':'')+'</th>'+(tgt?'<th>근권 목표값<small>'+basis+'</small></th>':'')+'</tr></thead><tbody>';
+    var cols = 3+(hasStage?1:0)+(hasCor?1:0)+(tgt?1:0);
+    var mid = (hasStage?'<td></td>':'')+(hasCor?'<td></td>':'');
+    h+='<tr><td>EC <span class="u">dS/m</span></td><td class="n">'+(estEC?'<span class="muted" title="자료에 EC 가 없어 이온합으로 어림한 값">약 </span>':'')+fx(c.ecStd,2)+'</td>'+mid+'<td class="key">'+(estEC?'약 ':'')+fx(t.ecNutrient,2)+'</td>'+(tgt?'<td class="n">'+fx(tgt.EC,2)+'</td>':'')+'</tr>';
+    var tph = tgt && tgt.pH!=null ? esc(String(tgt.pH).replace('-','–')) : '';
+    if(!c.custom && (e.pH!=null || tph)) h+='<tr><td>pH</td><td class="n">'+(e.pH!=null?fx(e.pH,2):'')+'</td>'+mid+'<td class="key">'+(e.pH!=null?fx(e.pH,2):'')+'</td>'+(tgt?'<td class="n">'+tph+'</td>':'')+'</tr>';
+    function row(k, sep){
+      var std=t.standard[k], stg=t.staged[k]-t.standard[k], cr=t.corrected[k]-t.staged[k], fin=t.target[k];
+      if(k==='Cl' && !(std>0 || fin>0)) return '';
+      return '<tr'+(sep?' class="sep"':'')+'><td>'+LAB[k]+' <span class="u">'+KO[k]+'</span></td><td class="n">'+dv(k,std)+'</td>'+(hasStage?'<td class="d">'+dsg(k,stg)+'</td>':'')+(hasCor?'<td class="d">'+dsg(k,cr)+'</td>':'')+'<td class="key">'+dv(k,fin)+'</td>'+
+        (tgt?'<td class="n">'+(tgt[k]!=null ? dv(k,tgt[k]) : lim && lim[k]!=null ? '&lt; '+dv(k,lim[k]) : '')+'</td>':'')+'</tr>';
+    }
+    function dsg(k, d){ if(!(Math.abs(d)>1e-9)) return ''; return (d>0?'+':'−')+dv(k, Math.abs(d)); }
+    NUTR.forEach(function(k,i){ h+=row(k, i===0); });
+    if(t.urea>0) h+='<tr><td>요소태 N <span class="u">'+(S.disp==='ppm'?'mg/L':'mmol/L')+'</span></td><td class="n">'+nv(t.urea)+'</td>'+mid+'<td class="key">'+nv(t.urea)+'</td>'+(tgt?'<td class="n"></td>':'')+'</tr>';
+    if(tgt) ['Na','HCO3'].concat(t.standard.Cl>0 || t.target.Cl>0 ? [] : ['Cl']).forEach(function(k){ if(lim[k]==null && tgt[k]==null) return; h+='<tr class="dim"><td>'+LAB[k]+' <span class="u">'+KO[k]+'</span></td><td colspan="'+(cols-2)+'"></td><td class="n">'+(tgt[k]!=null?dv(k,tgt[k]):'&lt; '+dv(k,lim[k]))+'</td></tr>'; });
+    MICRO.forEach(function(k,i){ h+=row(k, i===0); });
+    h+='</tbody></table>';
+    $('#comp').innerHTML=h;
+    var n=[];
+    n.push('단위: 다량원소 '+dunit(false)+', 미량원소 '+dunit(true)+(S.disp==='ppm'?' (N·P·S 원소 기준)':S.disp==='me'?' (P 는 3가로 셈)':'')+'.');
+    if(rec){
+      n.push('출처: '+esc(e.recipe.src)+' (약어는 아래 "자료" 참고).');
+      n.push('자료에는 다량원소가 me/L(인은 3가), 미량원소가 ppm 으로 실려 있어, 표시 단위를 me/L·ppm 으로 바꾸면 자료의 숫자와 바로 견줄 수 있습니다.');
+      if(c.mult!==1) n.push('다량원소 전체를 × '+fx(c.mult,2)+' 로 맞췄습니다(미량원소는 그대로).');
+    } else if(!c.custom) n.push('출처: Nutrient Solutions for Greenhouse Crops (2016) '+e.page+'쪽.');
+    if(!rec && t.scaled && (Math.abs(t.catFactor-1)>5e-4 || Math.abs(t.anFactor-1)>5e-4)) n.push((hasCor?'보정 뒤 ':'')+'이온합을 맞추려고 K·Ca·Mg 는 ×'+fx(t.catFactor,3)+', NO₃·SO₄'+(t.target.Cl>0?'·Cl':'')+' 는 ×'+fx(t.anFactor,3)+' 로 조정했습니다(NH₄·P 는 그대로).');
+    if(c.custom){ var bal=NC.ionBalance(c.sol); if(Math.abs(bal.cat-bal.an)>0.05) n.push('<b style="color:var(--warn)">양이온 '+fx(bal.cat,2)+' · 음이온 '+fx(bal.an,2)+' meq/L 로 전하가 맞지 않습니다.</b> 그 차이만큼 NO₃ 가 달라집니다.'); n.push('EC 는 이온합 ÷ 10 으로 어림한 값입니다.'); }
+    $('#comp-note').innerHTML=n.join(' ');
+  }
+
+  /* ---- 원수 판정 ---- */
+  function al(level, icon, title, text){ return '<div class="al '+level+'"><span class="ic" aria-hidden="true">'+icon+'</span><b>'+title+'</b><span>'+text+'</span></div>'; }
+  function renderWater(c){
+    var w=c.raw, h='', any=hasAny(S.raw);
+    var echo=$('#raw-echo');
+    if(S.units.raw==='ppm' && any){ echo.hidden=false; echo.textContent='mmol/L 로 바꾼 값: '+RAW_MAIN.filter(function(k){ return w[k]>0; }).map(function(k){ return LAB[k]+' '+fx(w[k],2); }).join(' · ')+(MICRO.some(function(k){ return w[k]>0; }) ? ' / µmol/L: '+MICRO.filter(function(k){ return w[k]>0; }).map(function(k){ return LAB[k]+' '+fx(w[k],1); }).join(' · ') : ''); }
+    else echo.hidden=true;
+    if(!any){ $('#water-judge').innerHTML=al('info','💧','원수 값이 없습니다','빗물·정수처럼 성분이 없는 물로 보고 계산합니다. 지하수·수돗물은 분석값을 넣어야 칼슘·마그네슘·중탄산이 반영됩니다.'); return; }
+    if(w.EC>0 || w.Na>0 || w.Cl>0){
+      var cls=NC.waterClass(w), m=Math.max(w.Na,w.Cl);
+      var d='EC '+(w.EC>0?fx(w.EC,2):'–')+' dS/m, Na·Cl 중 큰 값 '+fx(m,2)+' mmol/L. ';
+      if(cls===1) h+=al('ok','✅','수질 1등급: 모든 작물에 알맞음', d+'EC 0.5 미만, Na·Cl 1.5 mmol/L 미만입니다.');
+      else if(cls===2) h+=al('warn','⚠️','수질 2등급: 배액 재사용에는 맞지 않음', d+'EC 0.5~1.0 또는 Na·Cl 1.5~2.5 mmol/L 범위입니다. 배액을 버리는 방식에서는 쓸 수 있습니다.');
+      else if(cls===3) h+=al('warn','⚠️','수질 3등급: 염에 약한 작물에는 쓰지 마세요', d+'EC 1.0~1.5 또는 Na·Cl 2.5~4.0 mmol/L 범위입니다.');
+      else h+=al('danger','⛔','수질 기준을 벗어남', d+'EC 1.5 또는 Na·Cl 4.0 mmol/L 를 넘어 수경재배 원수로 알맞지 않습니다. 빗물이나 정수와 섞는 방법을 검토하세요.');
+    }
+    var req=c.plan.request, base=c.plan.mix.base;
+    if(w.HCO3>0){
+      if(req.acid>1e-9){ var ac=c.plan.recipe.acid, fz=NC.FERT[ac.key], ml=NC.gramsPerLiter(ac.key, req.acid)*1000/fz.liquid;
+        h+=al('info','🧪','중탄산 '+fx(req.acid,2)+' mmol/L 를 산으로 중화', (c.recirc?'원수와 배액을 섞은 물의 ':'원수의 ')+'HCO₃ '+fx(base.HCO3,2)+' 중 '+fx(req.hco3Left,2)+' mmol/L 를 남깁니다. '+fz.name+' 만으로는 급액 1,000 L 당 약 '+fx(ml,0)+' mL 입니다. 산과 만나 생기는 이산화탄소가 빠져나가도록 뚜껑 없는 혼합 탱크에서 섞으세요.'); }
+      else h+=al('ok','🧪','중탄산 중화 불필요','HCO₃ '+fx(base.HCO3,2)+' mmol/L 로 남길 양('+fx(req.hco3Keep,2)+') 이하입니다.');
+    }
+    var bal=NC.ionBalance(w);
+    if(bal.cat+bal.an>1){
+      if(Math.abs(bal.diffPct)>10) h+=al('warn','⚖️','분석값의 이온 균형을 확인하세요','양이온 '+fx(bal.cat,2)+' · 음이온 '+fx(bal.an,2)+' meq/L 로 '+fx(Math.abs(bal.diffPct),0)+'% 차이 납니다(10% 미만이 정상). 빠진 항목이나 단위·표기 기준(NO₃-N 인지 NO₃ 인지 등)을 확인하세요.');
+      else if(w.EC>0 && Math.abs(NC.ecFromIons(w)-w.EC)/w.EC>0.35) h+=al('warn','⚖️','EC 와 이온 합이 맞지 않습니다','이온합으로 어림한 EC 는 '+fx(NC.ecFromIons(w),2)+' 인데 적어 넣은 EC 는 '+fx(w.EC,2)+' dS/m 입니다. 단위를 확인하세요.');
+      else h+=al('ok','⚖️','이온 균형 정상','양이온 '+fx(bal.cat,2)+' · 음이온 '+fx(bal.an,2)+' meq/L.');
+    }
+    if(w.Fe>=5) h+=al('warn','🟤','원수에 철이 있습니다','Fe '+fx(w.Fe,1)+' µmol/L. 점적 재배에서는 5 µmol/L 부터 점적구가 막히므로 폭기·여과로 철을 먼저 없애야 합니다. 원수의 철은 작물이 쓰지 못하므로 킬레이트 철은 그대로 넣습니다.');
+    var up=c.crop.uptake;
+    if(up && !c.custom && (w.Na>up.Na || w.Cl>up.Cl)) h+=al(c.recirc?'warn':'info','♻️', c.recirc?'배액을 다시 쓰면 Na·Cl 이 쌓입니다':'배액 재사용 시 Na·Cl 주의', c.crop.name+iga(c.crop.name)+' 흡수하는 양은 Na '+up.Na+' · Cl '+up.Cl+' mmol/L 정도입니다. 원수가 이보다 높으면(Na '+fx(w.Na,2)+', Cl '+fx(w.Cl,2)+') 순환할수록 근권에 쌓이므로 배액 Na 를 지켜보다가 한도('+c.crop.naDischarge+' mmol/L)를 넘으면 일부를 버려야 합니다.');
+    $('#water-judge').innerHTML=h;
+  }
+
+  /* ---- 배액 판정 ---- */
+  function renderDiag(c){
+    var box=$('#diag');
+    var kind = S.kind || c.entry.basis || 'rootzone';
+    $('#kind-note').textContent = kind==='extract' ? '유기배지를 물과 1:1.5 부피로 섞어 거른 액입니다. 환산 없이 목표값과 비교합니다.' : '슬래브·배지에서 주사기로 뽑거나 배액을 받은 용액입니다. 기준 EC 로 환산해 비교합니다.';
+    $('#strength-row').hidden = !(c.diag && !c.diag.unavailable && !c.diag.table);
+    if(!S.drainOn){ box.innerHTML=''; return; }
+    if(c.custom){ box.innerHTML='<p class="hint">직접 넣은 조성에는 근권 목표값이 없어 판정하지 않습니다. 배액 재사용 계산은 그대로 됩니다.</p>'; return; }
+    if(c.isRecipe){ box.innerHTML='<p class="hint">'+esc(c.entry.recipe.name)+'은(는) 자료에 근권 목표값이 실려 있지 않아 판정하지 않습니다. 배액 재사용 계산은 그대로 됩니다. 근권 판정이 필요하면 조성에서 네덜란드 매뉴얼의 배지별 표준 조성을 고르세요.</p>'; return; }
+    if(!c.hasDrain){ box.innerHTML='<p class="hint">분석값을 넣으면 여기에 판정이 나타납니다.</p>'; return; }
+    var dg=c.diag;
+    if(dg.unavailable){ box.innerHTML='<div class="alerts">'+al('warn','ℹ️','판정할 목표값이 없습니다', esc(dg.reason))+'</div>'; return; }
+    var ev=dg.ev, a=c.drain, tgt=dg.tmed.target, lim=dg.tmed.limit, h='', f=ev.factors;
+    var shown = dg.table ? dg.table.target : tgt;          // 등급표를 쓸 때는 목표값도 같은 자료의 값으로 보여 준다
+    var head;
+    if(dg.table) head='판정 기준: Bemestings Adviesbasis Substraten (1999) '+esc(dg.table.title.replace(/^[\d.\s]*A\s*Gewas\s*:\s*/,''))+' 표, '+dg.table.page+'쪽. 기준 EC '+fx(ev.ecRef,1)+' ÷ (분석 EC '+fx(f.ec,2)+(f.measured?'':' <span title="분석값에 EC 가 없어 이온합으로 어림">(어림)</span>')+' − 0.1 × '+fx(f.salt,2)+') = 환산 계수 <b class="mono">'+fx(f.factor,3)+'</b>';
+    // 어느 표의 목표값인지: 배지 이름 + (목표값을 따로 고르는 쪽이면 그 이름, 시기마다 목표값이 다른 쪽이면 시기 이름)
+    var twhich = esc(dg.tmed.name);
+    (function(){ var te=dg.tmed, m=c.crop.media[te.key], s=stageName(te);
+      if(te.targetList.length) te.targetList.forEach(function(o){ if(o.key===te.targetKey) twhich+=' · '+esc(o.name); });
+      else if(s && m && m.variants && m.variants[te.stageKey] && m.variants[te.stageKey].target) twhich+=' · '+esc(s.name); })();
+    if(!dg.table && dg.kind==='extract') head='판정 기준: 2016 매뉴얼 '+dg.tmed.page+'쪽('+twhich+') 목표값, 1:1.5 부피 추출. 환산 없이 바로 비교하고, 목표에서 25% 넘게 벗어나면 1단계, 50% 넘으면 2단계로 봅니다.';
+    else if(!dg.table) head='판정 기준: 2016 매뉴얼 '+dg.tmed.page+'쪽('+twhich+') 목표값. 기준 EC = 목표 EC '+fx(tgt.EC,1)+' − 0.3 = '+fx(ev.ecRef,1)+', 환산 계수 = '+fx(ev.ecRef,1)+' ÷ (분석 EC '+fx(f.ec,2)+' − 0.1 × Na '+fx(f.salt,2)+') = <b class="mono">'+fx(f.factor,3)+'</b>. 목표에서 25% 넘게 벗어나면 1단계, 50% 넘으면 2단계.';
+    h+='<p class="hint" style="margin-top:0">'+head+'</p>';
+    var showConv = dg.kind!=='extract';
+    if(!ev.rows.length) h+='<p class="hint">성분 분석값(K·Ca·Mg·NO₃ 등)을 넣으면 성분별 판정이 나타납니다.</p>';
+    if(ev.rows.length) h+='<div class="tbl-wrap"><table class="t"><thead><tr><th>성분</th><th>분석값</th>'+(showConv?'<th>환산값</th>':'')+'<th>목표값</th><th>알맞은 범위</th><th>판정</th><th>조성 보정</th></tr></thead><tbody>';
+    var TAGC={1:'lo',2:'lo',3:'',4:'hi',5:'vhi'};
+    ev.rows.forEach(function(r, i){
+      var mi=NC.isMicro(r.ion), unit=mi?'µmol/L':'mmol/L';
+      var stepTxt = !r.step ? '' : dg.table ? (mi ? sg(r.step,0)+'%' : sg(r.step,3)+' mmol/L') : (sg(r.pct,1)+'%'+(mi?'':' ('+sg(r.step,2)+')'));
+      h+='<tr'+(mi && i>0 && !NC.isMicro(ev.rows[i-1].ion)?' class="sep"':'')+'><td>'+LAB[r.ion]+' <span class="u">'+unit+'</span></td><td class="n">'+fx(r.measured,2)+'</td>'+(showConv?'<td class="n">'+(r.converted==null?'':'<b>'+fx(r.converted,2)+'</b>')+'</td>':'')+
+        '<td class="n">'+(shown[r.ion]!=null?fx(shown[r.ion],2):r.ion==='Mo'?'0.5':'')+'</td><td class="n">'+esc(String(r.normal).replace(/\s/g,'').replace('-','–'))+'</td><td><span class="tag '+TAGC[r.cls]+(r.cls===3?' plain':'')+'">'+NC.CLASS_NAME[r.cls]+'</span></td><td class="d">'+stepTxt+'</td></tr>';
+    });
+    if(ev.rows.length) h+='</tbody></table></div>';
+    var cor=ev.corrections, n=[];
+    if(ev.kCaApplied) n.push('K·Ca 가 모두 알맞은 범위지만 K/Ca 비가 '+dg.table.kCa.factor+' 을 넘어 K '+sg(dg.table.kCa.dK)+', Ca '+sg(dg.table.kCa.dCa)+' mmol/L 를 더 보정합니다.');
+    if(cor.nh4Extra) n.push('근권 pH 가 높아 NH₄ 를 '+sg(cor.nh4Extra)+' mmol/L 늘립니다.');
+    if(!ev.rows.length) n.push('');
+    else if(!Object.keys(cor.macro).length && !Object.keys(cor.microPct).length && !cor.nh4Extra) n.push('넣은 항목이 모두 알맞은 범위라 조성을 바꾸지 않습니다.');
+    else if(!S.apply) n.push('<b>지금은 보정을 조성에 반영하지 않고 있습니다.</b> 위의 체크를 켜면 반영됩니다.');
+    else n.push('보정한 뒤에는 K·Ca·Mg, NO₃·SO₄ 비율을 유지한 채 이온합을 표준과 같게 되돌립니다. 보정은 보통 2주 이내로 하고 다시 분석하세요.');
+    h+='<p class="hint">'+n.join(' ')+'</p>';
+    // 그 밖의 항목
+    var as='';
+    if(dg.table && ev.nh4.advice) as+=al(ev.nh4.code===3?'info':'warn','🌡️','근권 pH '+fx(a.pH,1)+' · NH₄ '+fx(a.NH4,2)+' · HCO₃ '+fx(a.HCO3,2), esc(ev.nh4.advice)+(ev.nh4.extra? ' (이 작물의 추가량 '+ev.nh4.extra+' mmol/L)':''));
+    else if(a.pH>0 && (tgt.pH!=null || dg.table)){
+      var pr=String(tgt.pH).split('-').map(parseFloat), lo=pr[0], hi=pr[pr.length-1];
+      if(dg.table){ lo=dg.table.phRange[0]; hi=dg.table.phRange[1]; }
+      if(a.pH>hi+0.05) as+=al('warn','🌡️','근권 pH '+fx(a.pH,1)+' : 높음','목표는 '+esc(String(tgt.pH).replace('-','–'))+' 입니다. 급액 pH 와 산 투입량을 확인하고, NH₄ 를 최대 1.5 mmol/L 까지 늘리면 뿌리가 산을 내어 pH 가 내려갑니다. pH 가 6.5 를 넘으면 철 킬레이트는 EDDHA·HBED 가 안전합니다.');
+      else if(a.pH<lo-0.05) as+=al('warn','🌡️','근권 pH '+fx(a.pH,1)+' : 낮음','목표는 '+esc(String(tgt.pH).replace('-','–'))+' 입니다. NH₄ 를 0~0.5 mmol/L 로 줄이고 급액 pH 를 올리세요.');
+      else if(!dg.table || ev.nh4.code===0) as+=al('ok','🌡️','근권 pH '+fx(a.pH,1)+' : 알맞음','목표 '+esc(String(tgt.pH).replace('-','–'))+'.');
+    }
+    if(lim.Na!=null && a.Na>lim.Na) as+=al('danger','⛔','Na '+fx(a.Na,2)+' mmol/L : 한도 '+lim.Na+' 초과','수량·품질이 떨어지기 전에 배지를 씻어 내거나, 순환식이면 도는 양액의 일부를 버리고 새로 채우세요.');
+    else if(a.Na>0 && lim.Na!=null) as+=al('ok','✅','Na '+fx(a.Na,2)+' mmol/L','한도 '+lim.Na+' mmol/L 이내입니다.');
+    if(lim.Cl!=null && a.Cl>lim.Cl) as+=al('warn','⚠️','Cl '+fx(a.Cl,2)+' mmol/L : 한도 '+lim.Cl+' 초과','Na 와 마찬가지로 씻어 내거나 양액 일부를 바꾸세요.');
+    if(dg.kind!=='extract' && a.EC>0){
+      var er = dg.table ? dg.table.ecRange : [tgt.EC*0.7, tgt.EC*1.3];
+      if(dg.table && a.EC<er[0]) as+=al('info','📉','근권 EC '+fx(a.EC,2)+' : 낮음','이 작물의 알맞은 범위는 '+er[0]+'~'+er[1]+' dS/m 입니다. 급액 EC 나 급액량을 확인하세요.');
+      else if(dg.table && a.EC>er[1]) as+=al('warn','📈','근권 EC '+fx(a.EC,2)+' : 높음','이 작물의 알맞은 범위는 '+er[0]+'~'+er[1]+' dS/m 입니다. 급액 EC 를 낮추거나 배액률을 늘리세요.');
+    }
+    if(dg.table){
+      var out=dg.table.out, bad=[];
+      ['K','Ca','Mg','NO3','SO4','P'].forEach(function(k){ var v=ev.converted[k]; if(!(a[k]>0)) return; if(out.low[k]!=null && v<out.low[k]) bad.push(LAB[k]+' '+fx(v,2)+' (< '+out.low[k]+')'); if(out.high[k]!=null && v>out.high[k]) bad.push(LAB[k]+' '+fx(v,2)+' (> '+out.high[k]+')'); });
+      if(a.EC>0 && out.low.EC!=null && a.EC<out.low.EC) bad.push('EC '+fx(a.EC,2)+' (< '+out.low.EC+')');
+      if(a.EC>0 && out.high.EC!=null && a.EC>out.high.EC) bad.push('EC '+fx(a.EC,2)+' (> '+out.high.EC+')');
+      if(bad.length) as+=al('danger','❗','이 방식의 적용 범위를 벗어난 값이 있습니다', bad.join(', ')+'. 시료를 뜬 방법과 분석값·단위를 먼저 확인하고, 자동 보정은 참고만 하세요.');
+    }
+    if(lim.NH4!=null && a.NH4>lim.NH4 && !(dg.table && ev.nh4.advice)) as+=al('info','ℹ️','NH₄ '+fx(a.NH4,2)+' mmol/L','근권 목표는 '+lim.NH4+' 미만입니다. 배지를 적신 직후에 뜬 시료에서는 높게 나올 수 있습니다.');
+    if(as) h+='<div class="alerts" style="margin-top:12px">'+as+'</div>';
+    box.innerHTML=h;
+  }
+
+  /* ---- 처방 결과 ---- */
+  function qty(it){ return it.liters!=null ? '<b>'+vol(it.liters)+'</b><small>'+mass(it.grams, it.micro)+'</small>' : mass(it.grams, it.micro); }
+  function tankHTML(letter, cls, title, sub, items, total){
+    var h='<div class="panel tank '+cls+'"><div class="h"><span class="lt">'+letter+'</span><h3>'+title+'<small>'+sub+'</small></h3></div>';
+    if(!items.length) return h+'<p class="hint">넣을 비료가 없습니다.</p></div>';
+    h+='<table><tbody>'+items.map(function(it){ return '<tr'+(it.micro?' class="mi"':'')+'><td>'+esc(it.name)+(it.formula?'<small class="fm">'+esc(it.formula)+'</small>':'')+'</td><td class="q">'+qty(it)+'</td></tr>'; }).join('')+'</tbody></table>';
+    if(total!=null) h+='<div class="tot"><span>다량 비료 합계</span><span class="mono">'+mass(total*1000,false)+'</span></div>';
+    return h+'</div>';
+  }
+  function summaryText(c){
+    var tk=c.plan.tanks, feed=tk.feedVolume;
+    var name = c.custom ? '직접 넣은 조성' : c.crop.name+' · '+entryTitle(c.entry)+(c.isRecipe ? (c.mult!==1 ? ' · '+fx(c.mult,2)+'배' : '') : (!c.entry.variant && !c.stage ? ' · 표준' : ''));
+    return { name:name, tank: comma(fx(tk.volume,0))+' L × '+fx(tk.factor,0)+'배', feed: feed>=1000 ? comma(fx(feed/1000, feed>=10000?0:1))+' 톤' : comma(fx(feed,0))+' L' };
+  }
+  function renderResult(c){
+    var p=c.plan, tk=p.tanks, t=p.target.target, fin=p.final, sm=summaryText(c), h='';
+    var estEC = c.isRecipe && !c.entry.ecPrinted;                                // 자료에 EC 가 없는 처방: 이온합 어림값임을 밝힌다
+    $('#res-sub').textContent = sm.name+' · 급액 EC '+(estEC?'약 ':'')+fx(p.ec.nutrient,2);
+    h+='<div class="print-only"><h2>양액 처방 · '+esc(sm.name)+'</h2><p>농정나침반 · '+new Date().toLocaleDateString('ko-KR')+' · 급액 EC(양분 기준) '+(estEC?'약 ':'')+fx(p.ec.nutrient,2)+' dS/m'+(c.recirc?' · 배액 '+fx(c.pct,0)+'% 재사용':'')+(c.cor?' · 배액 분석 보정 반영':'')+'</p></div>';
+    h+='<div class="sum"><b>'+esc(sm.tank)+'</b><span class="muted">원액 1 L 를 물 '+fx(tk.factor,0)+' L 로 묽혀 급액 <b>'+sm.feed+'</b> 을 만드는 양입니다'+(tk.factor===1?' (원액 없이 바로 조제)':'')+'</span></div>';
+    h+='<div class="tanks">'+tankHTML('A','a','A 탱크','칼슘 비료 · 킬레이트', tk.A, tk.massA)+tankHTML('B','b','B 탱크','황산염 · 인산염 · 그 밖의 미량원소'+(tk.B.some(function(i){return i.acid;})?' · 산':''), tk.B, tk.massB)+'</div>';
+    if(tk.acid.length){
+      h+='<div class="panel tank c" style="margin-top:16px"><div class="h"><span class="lt">산</span><h3>산 탱크 (따로 넣음)<small>급액 1,000 L 를 만들 때 들어가는 양 · pH 조절기가 넣는 양의 기준값</small></h3></div><table><tbody>'+
+        tk.acid.map(function(it){ return '<tr><td>'+esc(it.name)+'<small class="fm">중탄산 '+fx(it.amount,2)+' mmol/L 중화</small></td><td class="q"><b>'+fx(it.mlPer1000L,0)+' mL</b><small>'+fx(it.gramsPer1000L,0)+' g</small></td></tr>'; }).join('')+'</tbody></table></div>';
+    }
+    // 주의
+    var ws=p.warnings.slice();
+    if(tk.factor>100) ws.push({ level:'info', text:'매뉴얼의 표준 농축 배율은 100배입니다. 그보다 진하면 겨울철 낮은 수온에서 비료가 다 녹지 않을 수 있으니 완전히 녹았는지 확인하세요.' });
+    if(!c.custom && c.stage && p.recipe.amounts.cn_solid && p.recipe.notes.some(function(n){ return n.code==='nh4_over'; })) ws.push({ level:'info', text:'정식 초기·재배 후기처럼 NH₄ 를 낮추는 단계에서는 "보조 칼슘 비료"를 4수염이나 액상 질산칼슘으로 고르면 NH₄ 를 목표대로 맞출 수 있습니다.' });
+    if(ws.length){ h+='<div class="alerts" style="margin-top:16px">'+ws.map(function(w){ return al(w.level==='warn'?'warn':'info', w.level==='warn'?'⚠️':'ℹ️', w.level==='warn'?'확인하세요':'알아 두세요', esc(w.text)); }).join('')+'</div>'; }
+    // 급액 조성 확인
+    var mix=p.mix, rc=p.recirculating;
+    h+='<div class="panel box" style="margin-top:16px"><div class="row"><h3>급액 조성 확인</h3><small>목표와 실제로 만들어지는 급액을 견줍니다 · 다량 '+dunit(false)+', 미량 '+dunit(true)+'</small></div><div class="tbl-wrap"><table class="t"><thead><tr><th>성분</th><th>급액 목표</th><th>원수 몫'+(rc?'<small>'+fx(100-c.pct,0)+'%</small>':'')+'</th>'+(rc?'<th>배액 몫<small>'+fx(c.pct,0)+'%</small></th>':'')+'<th>비료</th><th>만들어지는 급액</th><th>목표와 차이</th></tr></thead><tbody>';
+    function crow(k, sep){
+      var mi=NC.isMicro(k), tv=t[k]||0, rp=mix.rawPart[k]||0, dp=mix.drainPart[k]||0, sp=p.recipe.supplied[k]||0, fv=fin[k]||0;
+      var isNut = (NUTR.indexOf(k)>=0 && !(k==='Cl' && !(tv>1e-9))) || mi;      // 목표에 없는 Cl 은 Na 처럼 염류로 본다
+      if(!isNut && !(rp>1e-9 || dp>1e-9 || fv>1e-9)) return '';
+      var diff=fv-tv, tol = mi ? Math.max(0.05, tv*0.02) : Math.max(0.02, tv*0.01);
+      var rawCell = k==='Fe' && rp>1e-9 ? '<span class="muted" title="원수의 철은 계산에 넣지 않습니다">('+dv(k,rp)+')</span>' : rp>1e-9 ? dv(k,rp) : '';
+      var drCell = k==='Fe' && S.uv && dp>1e-9 ? '<span class="muted" title="UV·오존 소독으로 분해되는 것으로 봅니다">('+dv(k,dp)+')</span>' : dp>1e-9 ? dv(k,dp) : '';
+      var fert = k==='HCO3' ? (p.request.acid>1e-9 ? '<span title="산으로 중화">−'+dv(k,p.request.acid)+'</span>' : '') : sp>1e-9 ? dv(k,sp) : '';
+      return '<tr'+(sep?' class="sep"':'')+(isNut?'':' class="dim"')+'><td>'+LAB[k]+' <span class="u">'+KO[k]+'</span></td><td class="n">'+(isNut?dv(k,tv):'')+'</td><td class="n">'+rawCell+'</td>'+(rc?'<td class="n">'+drCell+'</td>':'')+'<td class="n">'+fert+'</td><td class="key">'+dv(k,fv)+'</td><td class="n'+(isNut && Math.abs(diff)>tol?' off':'')+'">'+(isNut && Math.abs(diff)>tol ? (diff>0?'+':'−')+dv(k,Math.abs(diff)) : isNut ? '<span class="muted">0</span>' : '')+'</td></tr>';
+    }
+    var clNut = t.Cl>1e-9;
+    NUTR.forEach(function(k){ if(k==='Cl' && !clNut) return; h+=crow(k,false); });
+    if(p.target.urea>0) h+='<tr><td>요소태 N <span class="u">요소</span></td><td class="n">'+nv(p.target.urea)+'</td><td class="n"></td>'+(rc?'<td class="n"></td>':'')+'<td class="n">'+nv(fin.Urea)+'</td><td class="key">'+nv(fin.Urea)+'</td><td class="n"><span class="muted">0</span></td></tr>';
+    ['Na'].concat(clNut?[]:['Cl'], ['HCO3']).forEach(function(k,i){ h+=crow(k, i===0); });
+    MICRO.forEach(function(k,i){ h+=crow(k, i===0); });
+    h+='</tbody></table></div>';
+    var ecx=p.ec.extra;
+    h+='<div class="ecline">양분 EC <b>'+(estEC?'약 ':'')+fx(p.ec.nutrient,2)+'</b>'+(Math.abs(ecx)>=0.005 ? ' '+(ecx>0?'+':'−')+' 원수'+(rc?'·배액':'')+'에서 온 Na·Cl·HCO₃ 와 목표를 넘는 성분 <b>'+fx(Math.abs(ecx),2)+'</b> → 급액의 측정 EC 는 약 <b>'+fx(p.ec.meter,2)+' dS/m</b> 로 예상됩니다. 양액기의 EC 는 이 값에 맞추면 양분이 목표대로 들어갑니다.' : ' dS/m. 원수에서 오는 염류가 거의 없어 측정 EC 도 이 값과 비슷합니다.')+
+      ' <span class="muted">EC 는 이온합에서 구한 어림값이니 처음 만든 뒤 측정해 맞추세요.'+
+      (estEC ? ' 이 처방은 자료에 EC 가 실려 있지 않습니다. EC 가 인쇄된 국내·일본 처방은 이 어림값보다 12~23% 높게 실려 있으니, 양액기 설정값은 만든 급액을 재서 정하세요.' : '')+
+      (function(){ var e=c.entry, s=[]; if(c.custom) return ''; if(e.pH!=null) s.push('급액 pH 목표는 '+fx(e.pH,2)); if(e.target && e.target.pH!=null) s.push('근권은 '+esc(String(e.target.pH).replace('-','–'))); return s.length ? ' '+s.join(', ')+' 입니다.' : ''; })()+'</span></div></div>';
+    // 조제 순서
+    h+='<details class="more noprint"><summary>원액을 만드는 순서</summary><div><ol class="steps">'+
+      '<li>탱크에 물을 4분의 3쯤 채웁니다.</li><li>비료를 하나씩 천천히 넣고 저으면서 완전히 녹인 다음 다음 비료를 넣습니다.</li>'+
+      '<li>다량 비료가 모두 녹으면 물을 끝까지 채웁니다.</li><li>원액 pH 를 확인합니다. B 탱크는 5 미만, A 탱크는 3.5~5 가 알맞습니다(킬레이트는 pH 3.5 아래에서 분해됩니다).</li>'+
+      '<li>마지막에 킬레이트 미량원소는 A 탱크에, 킬레이트가 아닌 미량원소는 B 탱크에 넣습니다.</li>'+
+      '<li>칼슘 비료(A)와 황산염·인산염(B)은 원액 상태에서 만나면 굳으므로 절대 한 탱크에 넣지 않습니다.</li>'+
+      '<li>산은 B 탱크에 넣습니다. A 탱크에 나눠 넣더라도 1,000 L 당 몇 L 를 넘기지 마세요.</li></ol>'+
+      '<p class="hint">출처: Nutrient Solutions for Greenhouse Crops (2016) 9장.</p></div></details>';
+    $('#result').innerHTML=h;
+    $('#foot-updated').textContent='조성 데이터 '+D.updated;
+  }
+  function recipeText(c){
+    var p=c.plan, tk=p.tanks, sm=summaryText(c), L=[];
+    L.push('[양액 처방] '+sm.name+' · 급액 EC '+(c.isRecipe && !c.entry.ecPrinted?'약 ':'')+fx(p.ec.nutrient,2)+(Math.abs(p.ec.extra)>=0.005?' (측정 약 '+fx(p.ec.meter,2)+')':''));
+    L.push('탱크 '+sm.tank+' → 급액 '+sm.feed+' 분'+(c.recirc?' · 배액 '+fx(c.pct,0)+'% 재사용':'')+(c.cor?' · 배액 분석 보정 반영':''));
+    function line(it){ return '  '+it.name+': '+(it.liters!=null ? vol(it.liters)+' ('+mass(it.grams,it.micro)+')' : mass(it.grams,it.micro)); }
+    L.push('■ A 탱크'); tk.A.forEach(function(it){ L.push(line(it)); });
+    L.push('■ B 탱크'); tk.B.forEach(function(it){ L.push(line(it)); });
+    if(tk.acid.length){ L.push('■ 산 (급액 1,000 L 당)'); tk.acid.forEach(function(it){ L.push('  '+it.name+': '+fx(it.mlPer1000L,0)+' mL'); }); }
+    L.push('급액 조성(mmol/L): '+NUTR.filter(function(k){ return p.final[k]>1e-9; }).map(function(k){ return LAB[k]+' '+fx(p.final[k],2); }).join(', ')+(p.final.Urea>1e-9 ? ', 요소태 N '+fx(p.final.Urea,2) : ''));
+    L.push('미량(µmol/L): '+MICRO.map(function(k){ return LAB[k]+' '+fx(p.final[k],2); }).join(', '));
+    p.warnings.forEach(function(w){ if(w.level==='warn') L.push('※ '+w.text); });
+    L.push('농정나침반 양액 계산 · 참고용');
+    return L.join('\n');
+  }
+
+  /* ---- 갱신 ---- */
+  var last=null, timer=null;
+  function update(){
+    renderSelectors();
+    var c=compute(); last=c;
+    renderComp(c); renderWater(c); renderDiag(c); renderResult(c);
+    save('state', S);
+  }
+  function later(){ clearTimeout(timer); timer=setTimeout(update, 120); }
+
+  /* ---- 이벤트 ---- */
+  function onSeg(id, fn){ $(id).addEventListener('click', function(e){ var b=e.target.closest('button[data-v]'); if(!b) return; fn(b.getAttribute('data-v')); update(); }); }
+  function seedCustom(){
+    var sol=curEntry().solution, o={};
+    NUTR.concat(MICRO).forEach(function(k){ var v=NC.fromMolar(k, sol[k]||0, S.cunit, null); o[k] = v ? fx(v, S.cunit==='ppm' ? (NC.isMicro(k)?3:1) : 3) : ''; });
+    S.custom=o;
+  }
+  function bind(){
+    $('#crops').addEventListener('click', function(e){ var b=e.target.closest('button[data-crop]'); if(!b) return; var id=b.getAttribute('data-crop');
+      if(id==='__custom'){ S.customOn=!S.customOn; if(S.customOn && !S.custom) seedCustom(); }
+      else { S.customOn=false; if(S.crop!==id){ S.crop=id; S.stage=''; S.tkey=''; S.kind=''; } }
+      S.ec=''; S.mult=''; syncInputs(); update(); });
+    onSeg('#media', function(v){ S.medium=v; S.stage=''; S.tkey=''; S.ec=''; S.mult=''; S.kind=''; $('#ec').value=''; $('#mult').value=''; });
+    onSeg('#stages', function(v){ S.stage=v; });
+    onSeg('#tkeys', function(v){ S.tkey=v; });
+    onSeg('#disp', function(v){ S.disp=v; });
+    onSeg('#strength', function(v){ S.strength=v; });
+    onSeg('#kind', function(v){ S.kind=v; });
+    onSeg('#cunit', function(v){ if(v===S.cunit) return; var m=customComp(); S.cunit=v; var o={}; NUTR.concat(MICRO).forEach(function(k){ var x=NC.fromMolar(k, m[k], v, null); o[k]= x ? fx(x, v==='ppm' ? (NC.isMicro(k)?3:1) : 3) : ''; }); S.custom=o; syncInputs(); });
+    $$('.unit-seg').forEach(function(el){ el.addEventListener('click', function(e){ var b=e.target.closest('button[data-v]'); if(!b) return; S.units[el.getAttribute('data-of')]=b.getAttribute('data-v'); update(); }); });
+    document.addEventListener('input', function(e){ var t=e.target;
+      if(t.matches('[data-set]')){ var set=t.getAttribute('data-set'), k=t.getAttribute('data-k'); if(set==='custom'){ S.custom=S.custom||{}; S.custom[k]=t.value; } else S[set][k]=t.value; later(); }
+      else if(t.id==='ec'){ S.ec=t.value; later(); } else if(t.id==='mult'){ S.mult=t.value; later(); } else if(t.id==='pct'){ S.pct=t.value; later(); } else if(t.id==='volume'){ S.volume=t.value; later(); }
+      else if(t.id==='factor'){ S.factor=t.value; later(); } else if(t.id==='keep'){ S.keep=t.value; later(); } });
+    document.addEventListener('change', function(e){ var t=e.target;
+      if(t.matches('[data-fert]')){ S.fert[t.getAttribute('data-fert')]=t.value; update(); }
+      else if(t.matches('[data-basis]')){ S.bases[t.closest('.basis-row').getAttribute('data-of')][t.getAttribute('data-basis')]=t.value; update(); }
+      else if(t.id==='acid-place'){ S.acidPlace=t.value; update(); }
+      else if(t.id==='drain-on'){ S.drainOn=t.checked; update(); } else if(t.id==='apply'){ S.apply=t.checked; update(); }
+      else if(t.id==='recirc'){ S.recirc=t.checked; update(); } else if(t.id==='uv'){ S.uv=t.checked; update(); } });
+    $('#ec-reset').addEventListener('click', function(){ S.ec=''; $('#ec').value=''; update(); });
+    $('#mult-reset').addEventListener('click', function(){ S.mult=''; $('#mult').value=''; update(); });
+    $('#raw-zero').addEventListener('click', function(){ S.raw={}; syncInputs(); update(); toast('원수 값을 모두 비웠습니다'); });
+    $('#raw-demo').addEventListener('click', function(){ S.units.raw='mmol'; S.raw={ EC:'0.45', pH:'7.4', HCO3:'3.0', Ca:'1.2', Mg:'0.4', Na:'1.0', Cl:'0.6', SO4:'0.3' }; syncInputs(); update(); toast('가상의 지하수 값을 넣었습니다 (예시)'); });
+    $('#drain-demo').addEventListener('click', function(){ S.units.drain='mmol'; S.kind='rootzone';
+      S.drain={ EC:'5.2', pH:'7', NH4:'0.1', K:'6.2', Na:'4.9', Ca:'12.1', Mg:'7.5', NO3:'17.1', Cl:'9.7', SO4:'11', HCO3:'0.5', P:'0.75', Fe:'26.3', Mn:'9.3', Zn:'9.9', B:'5', Cu:'1.2', Mo:'1.1' };
+      syncInputs(); update(); toast('자료의 토마토 예제 분석값을 넣었습니다'); });
+    $('#pct-calc').addEventListener('click', function(){ var pre=pv($('#pre-ec').value), d=parseSet('drain'), w=parseSet('raw');
+      var de = d.EC || NC.ecFromIons(d), we = w.EC || NC.ecFromIons(w);
+      if(!(pre>0) || !(de>we)){ toast('혼합 뒤 EC 와 배액 EC(원수보다 높아야 함)를 넣어 주세요'); return; }
+      var f=NC.drainFractionFromEC(pre, de, we); S.pct=fx(f*100,0); $('#pct').value=S.pct; update(); toast('배액 비율 '+S.pct+'%'); });
+    $('#fert-default').addEventListener('click', function(){ S.fert=copy(NC.DEFAULT_FERT); syncInputs(); update(); });
+    $('#fert-manual').addEventListener('click', function(){ S.fert=copy(NC.MANUAL_FERT); syncInputs(); update(); toast('매뉴얼 인쇄 처방의 비료 조합으로 바꿨습니다'); });
+    $('#fert-kr').addEventListener('click', function(){ S.fert=copy(NC.KR_FERT); syncInputs(); update(); toast('국내 자료의 비료량 표와 같은 비료 조합으로 바꿨습니다'); });
+    $('#reset-all').addEventListener('click', function(){ if(!confirm('입력한 값과 설정을 모두 지울까요? (저장한 분석값 목록은 남습니다)')) return; S=copy(DEF); S.fert=copy(NC.DEFAULT_FERT); syncInputs(); update(); });
+    $('#print').addEventListener('click', function(){ window.print(); });
+    $('#copy').addEventListener('click', function(){ var txt=recipeText(last);
+      function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('처방을 복사했습니다'); }catch(e){ toast('복사하지 못했습니다'); } ta.remove(); }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('처방을 복사했습니다'); }, fallback); else fallback(); });
+    // 분석값 저장·불러오기
+    document.addEventListener('click', function(e){
+      var sv=e.target.closest('[data-save]'), del=e.target.closest('[data-del]'), ld=e.target.closest('[data-load]');
+      if(sv){ var kind=sv.getAttribute('data-save'), inp=$('#'+kind+'-name'), name=inp.value.trim();
+        if(!hasAny(S[kind])){ toast('저장할 값이 없습니다'); return; }
+        if(!name) name=(kind==='raw'?'원수 ':'배액 ')+new Date().toLocaleDateString('ko-KR');
+        samples=samples.filter(function(s){ return !(s.kind===kind && s.name===name); });
+        samples.push({ kind:kind, name:name, unit:S.units[kind], basis:copy(S.bases[kind]), values:copy(S[kind]) }); save('samples', samples); inp.value=''; renderSaved(); toast('"'+name+'" 저장'); }
+      else if(del){ e.stopPropagation(); var i=+del.getAttribute('data-del'); if(samples[i] && confirm('"'+samples[i].name+'" 을(를) 지울까요?')){ samples.splice(i,1); save('samples', samples); renderSaved(); } }
+      else if(ld){ var s=samples[+ld.getAttribute('data-load')]; if(!s) return; S[s.kind]=copy(s.values); S.units[s.kind]=s.unit==='ppm'?'ppm':'mmol'; S.bases[s.kind]=Object.assign(copy(DEF.bases[s.kind]), s.basis||{}); if(s.kind==='drain') S.drainOn=true; syncInputs(); update(); toast('"'+s.name+'" 불러옴'); }
+    });
+  }
+
+  buildFields(); syncInputs(); bind(); update();
+})();
+</script>
+</body>
+</html>
