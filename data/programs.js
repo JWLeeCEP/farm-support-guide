@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
 window.PROGRAMS_UPDATED = "2026-12-23";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 71, "failed": ["namwon_atc", "wanju_atc"]};
+window.PROGRAMS_STATS = {"sources": 20, "notices": 72, "failed": ["namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -2615,6 +2615,37 @@ window.PROGRAMS = [
   "deadline": "2027-02-12",
   "always": false,
   "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580904",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_13543d124a",
+  "name": "2027년 상반기 군산시 학교급식 지역생산 가공품 공급업체 모집 공고",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "교육",
+  "fields": [
+   "market",
+   "risk",
+   "edu"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "전북특별자치도 및 군산시 학교급식 지원 지침에 따라 학교급식 식재료의 원활한 공급을 위하여 지역생산 농·축·수산물 가공품 공급업체를 선정하고자 다음과 같이 공고합니다. 1. 모집공고 가. 공고개요 ○ 공 고 명 : 2027년 상반기 군산시 학교급식 지역생산 가공품 공급업체 모집 ○ 공급기간 : 2027. 3. 1. ~ 2029. 2. 28.(2년) ○ 공급대상 : 관내 유·초·중·고등학교 등 ○ 공급품목 : 군산시에서 생산되어",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-12-23",
+  "deadline": "2027-01-08",
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9837440",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,

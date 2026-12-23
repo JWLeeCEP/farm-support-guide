@@ -3131,6 +3131,33 @@
    "facility": true,
    "last_seen": "2026-12-23",
    "hidden": false
+  },
+  "n_13543d124a": {
+   "id": "n_13543d124a",
+   "source": "gunsan_atc",
+   "title": "2027년 상반기 군산시 학교급식 지역생산 가공품 공급업체 모집 공고",
+   "url": "https://www.gunsan.go.kr/farm/m2435/view/9837440",
+   "posted": "2026-12-23",
+   "first_seen": "2026-12-23",
+   "region": "전북",
+   "sigungu": "군산시",
+   "agency": "군산시 농업기술센터",
+   "agencyType": "local",
+   "deadline": "2027-01-08",
+   "summary": "전북특별자치도 및 군산시 학교급식 지원 지침에 따라 학교급식 식재료의 원활한 공급을 위하여 지역생산 농·축·수산물 가공품 공급업체를 선정하고자 다음과 같이 공고합니다. 1. 모집공고 가. 공고개요 ○ 공 고 명 : 2027년 상반기 군산시 학교급식 지역생산 가공품 공급업체 모집 ○ 공급기간 : 2027. 3. 1. ~ 2029. 2. 28.(2년) ○ 공급대상 : 관내 유·초·중·고등학교 등 ○ 공급품목 : 군산시에서 생산되어",
+   "fields": [
+    "market",
+    "risk",
+    "edu"
+   ],
+   "stages": [
+    "grow"
+   ],
+   "type": "교육",
+   "age": null,
+   "facility": false,
+   "last_seen": "2026-12-23",
+   "hidden": false
   }
  }
 }
