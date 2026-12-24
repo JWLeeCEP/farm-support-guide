@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "notices": {
   "n_5c8f99e68c": {
    "id": "n_5c8f99e68c",
@@ -278,7 +278,7 @@
    "type": "융자",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_07a1b69560": {
@@ -310,7 +310,7 @@
     "max": 39
    },
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_db50142373": {
@@ -342,7 +342,7 @@
     "max": 39
    },
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_9da3a9775c": {
@@ -369,7 +369,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_17b3806a35": {
@@ -553,7 +553,7 @@
    "type": "공고",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_8ba079f41d": {
@@ -634,7 +634,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_c44c63b847": {
@@ -660,7 +660,7 @@
    "type": "교육",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_add53faa0b": {
@@ -688,7 +688,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_cdb32af50f": {
@@ -716,7 +716,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_3f94748da9": {
@@ -745,7 +745,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_d3fdd59f67": {
@@ -771,7 +771,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_1784f2a5ae": {
@@ -799,7 +799,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_758640dc0c": {
@@ -827,7 +827,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_4191224e70": {
@@ -854,7 +854,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_80845ce3c2": {
@@ -882,7 +882,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_ec5aca017e": {
@@ -911,7 +911,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_72f0a3a354": {
@@ -938,7 +938,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_d59ba05250": {
@@ -1099,7 +1099,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_0d9655f4dd": {
@@ -1125,7 +1125,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_eead3b04e9": {
@@ -1205,7 +1205,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_c018a76605": {
@@ -1230,7 +1230,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_3d9334910f": {
@@ -1258,7 +1258,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_9881c8c34e": {
@@ -1587,7 +1587,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_51838a3726": {
@@ -1618,7 +1618,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_080214f88b": {
@@ -1646,7 +1646,7 @@
    "type": "직불",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_9b1ce7a861": {
@@ -1924,7 +1924,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_bcc09a2d47": {
@@ -1950,7 +1950,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_b12a8faded": {
@@ -1976,7 +1976,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_90a972e905": {
@@ -2004,7 +2004,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_c1e000f8b2": {
@@ -2038,7 +2038,7 @@
     "max": 39
    },
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_b8e25be265": {
@@ -2063,7 +2063,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_8c82a42825": {
@@ -2144,7 +2144,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_6cd898468e": {
@@ -2172,7 +2172,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_5c6affe6b9": {
@@ -2198,7 +2198,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_b0ba803da8": {
@@ -2227,7 +2227,7 @@
    "type": "보조",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": true
   },
   "n_87e6c4958a": {
@@ -2255,7 +2255,7 @@
    "type": "융자",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_8fda322544": {
@@ -2313,7 +2313,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_3762f9e1c7": {
@@ -2341,7 +2341,7 @@
    "type": "공모",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_9ef11767b5": {
@@ -2423,7 +2423,7 @@
     "max": 65
    },
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_89bfeadfb9": {
@@ -2450,7 +2450,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_cd8978e5a8": {
@@ -2503,7 +2503,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_2a68549b86": {
@@ -2529,7 +2529,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_bb54b9836d": {
@@ -2746,7 +2746,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_8d77c10151": {
@@ -2775,7 +2775,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_95e2f2a7c6": {
@@ -2859,7 +2859,7 @@
    "type": "공모",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_e8dd4c7db6": {
@@ -2887,7 +2887,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_0c89357115": {
@@ -2916,7 +2916,7 @@
    "type": "보조",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_ca4e34b399": {
@@ -2945,7 +2945,7 @@
    "type": "융자",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_ba3d8309fd": {
@@ -2998,7 +2998,7 @@
    "type": "모집",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_8350effa7e": {
@@ -3024,7 +3024,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_6648ea32d7": {
@@ -3050,7 +3050,7 @@
    "type": "모집",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_48696e1b02": {
@@ -3076,7 +3076,7 @@
    "type": "모집",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_155dd43de2": {
@@ -3103,7 +3103,7 @@
    "type": "교육",
    "age": null,
    "facility": false,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_31764d2049": {
@@ -3129,7 +3129,7 @@
    "type": "모집",
    "age": null,
    "facility": true,
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-24",
    "hidden": false
   },
   "n_13543d124a": {
