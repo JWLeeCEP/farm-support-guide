@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-24";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 72, "failed": ["mafra_notice", "gunsan_atc_support", "gunsan_atc", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-25";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 77, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -2650,5 +2650,162 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-23"
+ },
+ {
+  "id": "n_657494c0a8",
+  "name": "2027년 스마트원예분야 자체사업 신청·접수 안내",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "공고",
+  "fields": [
+   "land",
+   "facility",
+   "crop",
+   "risk"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": true,
+  "target": "",
+  "content": "<2027년 스마트원예분야 자체사업 신청 및 접수 안내> 1 . 사 업 명 : 2027년 스마트원예분야 자체사업 (6 개 사업) 연 번 사 업 명 개소수 ( 면적 ha) 사 업 비 ( 천원 ) 사 업 내 용 계 시비 자부담 1 농산물 소형 저온저장고 지원 19개소 내외 104,720 52,360 52,360 판넬식 소형 저온저장고 설치(농업기계목록집에 등록된 기종 ) 2 비가림하우스 설치 지원 19동 /6,270 ㎡ 223,3",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-12-24",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2500/view/9837449",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-25"
+ },
+ {
+  "id": "n_aef5c0851d",
+  "name": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(청년농업인 육성 분야)",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [
+   "settle"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(청년농업인 육성 분야) 가 . 신청기간 : 2026. 12. 24.( 목 ) ~ 2027. 1. 25.( 월 ) 나 . 사 업 비 : 530.6 백만원 ( 균특 100, 도비 65.1, 시비 269.2, 자부담 96.3) 다 . 사 업 량 : 2 식 1 3 개소 라 . 사업내용 : 붙임 참조 마 . 신청방법 : 주소지 관할 읍 · 면 · 동사무소 접수 → 농촌지원과 ※ 문의",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-24",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1424943",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-25"
+ },
+ {
+  "id": "n_b782fbe2d6",
+  "name": "2027년 농업지원사업 이렇게 추진합니다.",
+  "agency": "무주군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "무주군",
+  "type": "보조",
+  "fields": [
+   "crop"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "공지사항 [농업기술] 2027년 농업지원사업 이렇게 추진합니다. 조회수 : 136 작성자 : 농업지원과 작성일 : 2026-12-24 문의처 : 063-320-2844 첨부파일 2027년도 농업지원사업 안내 책자 내용(홈페이지 공개본).pdf 미리보기 - 2026년도 무주군 농업지원사업을 쉽고 편리하게 신청할 수 있도록 책자를 배부합니다. 본 책자는 2025. 12. 28.(월)부터 각 읍면 행정복지센터에서 배부 받으실 수 있",
+  "limit": "",
+  "apply": "무주군 농업기술센터",
+  "period": "게시 2026-12-24",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.muju.go.kr/planweb/board/view.9is?dataUid=4028a6d2a1f14cc401a2a7077421239e&page=1&contentUid=ff8080816c5f9d47016cbd3ae19f006b&boardUid=ff8080816d135a54016d1ecde9d8001a&searchType=&keyword=&categoryUid1=&categoryUid2=&categoryUid3=",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-25"
+ },
+ {
+  "id": "n_d0b574e4b8",
+  "name": "2027년 농업기술 시범(지원)사업 신청 및 접수 안내",
+  "agency": "장수군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "장수군",
+  "type": "보조",
+  "fields": [
+   "settle",
+   "crop",
+   "income"
+  ],
+  "stages": [
+   "start"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "새로운 농업기술의 현장실증과 신소득 작목 발굴육성으로 농업경쟁력을 강화하고 지역 농업인의 소득증대를 위한 『2027년도 농업기술 시범(지원)사업』신청,접 수 계획을 안내하오니 희망하는 농업인들의 많은 신청 바랍니다. 1. 공고기간 : 2026년 12월 16일 ~ 2027년 1월 15일 2. 신청기간 : 2026년 12월 21일 ~ 2027년 1월 20일 3. 신청장소 : 농업기술센터 및 읍·면 농업인상담소 4. 대상사업 : 청",
+  "limit": "",
+  "apply": "장수군 농업기술센터",
+  "period": "게시 2026-12-16",
+  "deadline": "2027-01-15",
+  "always": false,
+  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580919",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-25"
+ },
+ {
+  "id": "n_b2b8a8207f",
+  "name": "2027년 농업기술센터 농촌지도사업 신청 공고",
+  "agency": "부안군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "부안군",
+  "type": "공고",
+  "fields": [
+   "income"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농업기술센터 농촌지도사업 신청 공고 작성자 : 농업기술센터 작성일 : 2026.12.24 조회수 : 190 제목 2027년 농업기술센터 농촌지도사업 신청 공고 작성자 농업기술센터 2027년 농업기술센터 농촌지도사업 신청을 붙임과 같이 공고합니다. 1. 공고기간 : 2026. 12. 24.(목) ~ 2027. 1. 25.(월) 2. 접 수 처 : 농업기술센터 및 읍면 농업소득상담소 3. 문의전화 : 안내문 붙임 4. ",
+  "limit": "",
+  "apply": "부안군 농업기술센터",
+  "period": "게시 2026-12-24",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373784",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-25"
  }
 ];
