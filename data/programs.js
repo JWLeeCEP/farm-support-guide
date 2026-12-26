@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-25";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 77, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-26";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 76, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -418,16 +418,7 @@ window.PROGRAMS = [
    "신분증",
    "농기계 안전교육 이수(일부 기종)"
   ],
-  "notices": [
-   {
-    "title": "2027년 농기계임대사업(주산지 일관기계화 지원) 2차 신청접수 안내",
-    "url": "https://www.wanju.go.kr/planweb/board/view.9is?dataUid=4028a602a1770b0f01a1f2cdf6ad426d&&contentUid=ff808081898ba9ba0189f1c964a2014d&categoryUid1=ff8080818bc7fa7c018bd69c596z9021&categoryUid2=&boardUid=ff8080818a49961a018ab011af3543bc&page=1",
-    "sigungu": "완주군",
-    "region": "전북",
-    "deadline": "2026-11-25",
-    "posted": "2026-11-19"
-   }
-  ]
+  "notices": []
  },
  {
   "id": "p11",
