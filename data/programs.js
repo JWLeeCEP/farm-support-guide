@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-27";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 76, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-28";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 73, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -1241,68 +1241,6 @@ window.PROGRAMS = [
   "first_seen": "2026-12-01"
  },
  {
-  "id": "n_c44c63b847",
-  "name": "2027년 장수군 농군사관학교 교육생 모집 공고",
-  "agency": "장수군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "장수군",
-  "type": "교육",
-  "fields": [
-   "facility",
-   "edu"
-  ],
-  "stages": [
-   "grow"
-  ],
-  "age": null,
-  "facility": true,
-  "target": "",
-  "content": "모두가 누리는 행복 · 내일이 더 기대되는 장수 실현에 필요한 전문농업인 양성을 위한 「 2027 년 장수군 농군사관학교 」 교육생을 다 음과 같이 모집하오니 , 실과 및 읍면에서는 관심있는 대상은 신청하여 주시기 바랍니다. 1. 모집개요 ○ 모집기간 : 2026. 11 . 2.( 월 ) ~ 11. 27.( 금 ) ○ 모집과정 : 3 과정 ( 스마트팜 토마토 중급 · 심화 , 장수사과 마이스터 양성 ) ○ 모집인원 : 120 ",
-  "limit": "",
-  "apply": "장수군 농업기술센터",
-  "period": "게시 2026-11-02",
-  "deadline": "2026-11-27",
-  "always": false,
-  "link": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=579927",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_cdb32af50f",
-  "name": "2026년 농업인 가공창업 기술교육 「식품 마케팅」 교육생 모집",
-  "agency": "임실군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "임실군",
-  "type": "교육",
-  "fields": [
-   "settle",
-   "market",
-   "edu"
-  ],
-  "stages": [
-   "start",
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "2026년 농업인 가공창업 기술교육 「식품 마케팅」 교육생 모집 작성자 : 농업기술센터 작성일 : 2026.11.23 조회수 : 1371 <2026년 농업인 가공창업 기술교육(심화)「식품 마케팅」교육생 모집> 1. 교육일시: 2026. 12. 1.(화) 12. 2.(수) / 총 2회(4h X 2회), 8시간 교육 2. 교육장소: 농산물가공센터 (성수면 춘향로 2413) 3. 교육인원: 30명(가공센터 이용 농업인, 가공창업 기",
-  "limit": "",
-  "apply": "임실군 농업기술센터",
-  "period": "게시 2026-11-23",
-  "deadline": "2026-11-27",
-  "always": false,
-  "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=154080",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
   "id": "n_1784f2a5ae",
   "name": "2026년 고창농촌개발대학 2차특강 교육안내",
   "agency": "고창군 농업기술센터",
@@ -1546,36 +1484,6 @@ window.PROGRAMS = [
   "deadline": null,
   "always": false,
   "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=361853",
-  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
-  "docs": [],
-  "review": true,
-  "first_seen": "2026-12-01"
- },
- {
-  "id": "n_752f363375",
-  "name": "제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고",
-  "agency": "부안군 농업기술센터",
-  "agencyType": "local",
-  "region": "전북",
-  "sigungu": "부안군",
-  "type": "보조",
-  "fields": [
-   "settle"
-  ],
-  "stages": [
-   "start",
-   "grow"
-  ],
-  "age": null,
-  "facility": false,
-  "target": "",
-  "content": "제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고 작성자 : 농업기술센터 작성일 : 2026.11.19 조회수 : 379 제목 제3차 청년농업인 R&D 기술창업 통합관리 지원사업 모집공고 작성자 농업기술센터 부안군 농업기술센터 농촌지원과 공고 제2026-17호 청년농업인 R&D 기술창업 통합관리 지원사업 제3차 모집공고 공공연구기관의 농업 R&D 기술성과를 청년농업인의 창업 자원으로 활용하여 연구성과 기반의 기술창업",
-  "limit": "",
-  "apply": "부안군 농업기술센터",
-  "period": "게시 2026-11-19",
-  "deadline": "2026-11-27",
-  "always": false,
-  "link": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=372046",
   "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
   "docs": [],
   "review": true,
