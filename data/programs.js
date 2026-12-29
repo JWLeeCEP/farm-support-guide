@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-28";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 73, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-29";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 83, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -36,7 +36,16 @@ window.PROGRAMS = [
    "주민등록등본",
    "소득·재산 증빙(건강보험 자격득실 등)"
   ],
-  "notices": []
+  "notices": [
+   {
+    "title": "2027년 영농정착지원사업(일반형, 청년창업형) 신청 공고",
+    "url": "https://www.iksan.go.kr/farm/board/post/view.do?boardUid=ff80808197387a4f01975cc17fc010e3&menuUid=ff80808197387a4f019753b876160bf6&postUid=4028a611a27f09a801a2bf53efa47abc",
+    "sigungu": "익산시",
+    "region": "전북",
+    "deadline": null,
+    "posted": "2026-12-29"
+   }
+  ]
  },
  {
   "id": "p02",
@@ -110,6 +119,14 @@ window.PROGRAMS = [
     "region": "전북",
     "deadline": "2026-12-31",
     "posted": "2026-12-02"
+   },
+   {
+    "title": "2027년 후계농업경영인(일반형·청년창업형) 신청 안내",
+    "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=841390",
+    "sigungu": "고창군",
+    "region": "전북",
+    "deadline": "2027-01-27",
+    "posted": "2026-12-29"
    },
    {
     "title": "후계농업경영인 육상자금 대출 연장 신청(22년 청창농, 22년 후계농, 25년 우수후계농)",
@@ -519,7 +536,16 @@ window.PROGRAMS = [
    "주민등록초본",
    "영농 계획서"
   ],
-  "notices": []
+  "notices": [
+   {
+    "title": "2027년 신규농업인(귀농귀촌) 현장실습교육생 모집 공고",
+    "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&menuCd=DOM_000000906001000000&paging=ok&startPage=1&dataSid=373937",
+    "sigungu": "부안군",
+    "region": "전북",
+    "deadline": "2027-01-29",
+    "posted": "2026-12-28"
+   }
+  ]
  },
  {
   "id": "p14",
@@ -2706,5 +2732,221 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-25"
+ },
+ {
+  "id": "n_2c090a61e5",
+  "name": "2027년 농식품기업 마케팅 지원사업 모집 공고 안내",
+  "agency": "군산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "군산시",
+  "type": "보조",
+  "fields": [
+   "market"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "관내 우수 농식품 기업의 경쟁력 제고를 위하여 「 2027 년 농식품기업 지원사업 」 대상자를 아래와 같이 모집 공고 하오니 , 사업을 희망하는 기업의 많은 참여 바랍니다 . 1. 대상사업 : 2027 년 농식품기업 마케팅 지원사업 (2 개사업 ) - 2027 년 전통식품 마케팅 활성화 지원사업 - 2027 년 농식품기업 통합마케팅 지원사업 2. 접수기간 : ‘26. 12. 28( 월 ) ~‘27. 01. 21( 목 ) ※ 접",
+  "limit": "",
+  "apply": "군산시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": null,
+  "always": false,
+  "link": "https://www.gunsan.go.kr/farm/m2435/view/9837559",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_f034095248",
+  "name": "2027년 기술보급과 시범사업 추진계획 및 신청 안내",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 기술보급과 시범사업 추진계획 및 신청 안내 1. 신청기간 : 2026. 12. 28.(월) ~ 2027. 1. 27.(수) 2. 신청장소 : 주소지 읍·면·동 행정복지센터 3. 신청방법 : 사업별 신청서 및 구비서류를 작성하여 주소지 읍·면·동 행정복지센터에 제출 ※ 사업별 세부 자격요건과 제출서류는 붙임 추진계획을 확인하시기 바랍니다. 4. 선정방법 : 서류 및 현지심사 후 심의를 거쳐 선정 5. 문의처 : 정읍시",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": "2027-01-27",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425054",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_446d6d2c39",
+  "name": "2027년 농촌지원과 시범사업 추진계획 및 신청안내(농업기계 촉진 및 안전교육 분야)",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "교육",
+  "fields": [
+   "crop",
+   "risk",
+   "edu"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농업기계 촉진 및 안전교육 분야) 1. 신청기간 : 2026. 12. 28.(월) ~ 2027. 1. 27.(수) 2. 신청장소 : 주소지 읍·면·동 행정복지센터 3. 모집사업 : 주산지 일관 기계화사업 1개소 / 200백만원 농업용 드론 전문 자격증반 육성지원 32명 / 80백만원 드론 정비사자격증 취득교육 10명 / 15백만원 소형건설기계자격증 취득교육 70명 / 26.",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": "2027-01-27",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425051",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_e485af844f",
+  "name": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농산물가공 분야)",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [
+   "market"
+  ],
+  "stages": [
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농산물가공 분야) 1. 신청기간 : 2026. 12. 24.(목) ~ 2027. 1. 25.(월) 2. 신청장소 : 주소지 읍·면·동 행정복지센터 3. 모집사업 : 농식품 가공사업장 품질향상 지원사업 1개소 / 80백만원 4. 신청방법 : 사업별 신청서 및 구비서류를 작성하여 주소지 읍·면·동 행정복지센터에 제출 ※ 사업별 세부 자격요건과 제출서류는 붙임 추진계획을 확인하시",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425018",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_3514842a7d",
+  "name": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농촌 체험·안전 분야)",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [
+   "market",
+   "risk"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "농업인의 안전한 영농환경을 조성하고 농촌체험 활성화를 위하여 2027년 농촌 체험·안전 분야 시범사업 대상자를 다음과 같이 모집하오니, 관심 있는 농업인과 단체의 많은 신청 바랍니다. 1. 신청기간 : 2026. 12. 24.(목) ~ 2027. 1. 25.(월) 2. 신청장소 : 주소지 읍·면·동 행정복지센터 3. 모집사업 : 4개 사업, 13개소 / 138백만원 4. 신청방법 : 사업별 신청서 및 구비서류를 작성하여 주소지",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425016",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_5395455951",
+  "name": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농업인 육성 분야)",
+  "agency": "정읍시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "정읍시",
+  "type": "보조",
+  "fields": [],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "2027년 농촌지원과 시범사업 추진계획 및 신청 안내(농업인 육성 분야) 가. 신청기간 : 2026. 12. 24.(목) ~ 2027. 1. 25.(월) 나. 사 업 비 : 73.8백만원(국비 15, 도비 21.9, 시비 36.9) 다. 사 업 량 : 5개사업, 16개소 라. 사업내용 : 붙임 참조 마. 신청방법 : 주소지 관할 읍·면·동사무소 접수 → 농촌지원과 ※ 문의처 : 농촌지원과 지도기획팀( ☏ 539-6251~4) ",
+  "limit": "",
+  "apply": "정읍시 농업기술센터",
+  "period": "게시 2026-12-28",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425013",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_9ac00604ac",
+  "name": "★2027년도 농업기술센터 시범사업 신청안내★",
+  "agency": "임실군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "임실군",
+  "type": "보조",
+  "fields": [
+   "income",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "settle",
+   "grow",
+   "hand"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "★2027년도 농업기술센터 시범사업 신청안내★ 작성자 : 농업기술센터 작성일 : 2026.12.29 조회수 : 43 <2027년도 농업기술센터 시범사업 신청안내> 1. 대상사업: 365 안정 소득 보장 농한기 소득작목 개발 시범 등 총 41개 사업 2. 공고기간: 2026. 12. 24.(목) ~ 2027. 1. 25.(월) [33일간] 3. 접수기간: 2027. 1. 4.(월) ~ 2027. 1. 25.(월) 17:00 까지",
+  "limit": "",
+  "apply": "임실군 농업기술센터",
+  "period": "게시 2026-12-29",
+  "deadline": "2027-01-25",
+  "always": false,
+  "link": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=156153",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-29"
  }
 ];
