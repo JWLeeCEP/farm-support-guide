@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-29";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 83, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2026-12-30";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 86, "failed": ["mafra_notice", "gunsan_atc_support", "gunsan_atc", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -124,6 +124,14 @@ window.PROGRAMS = [
     "title": "2027년 후계농업경영인(일반형·청년창업형) 신청 안내",
     "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=841390",
     "sigungu": "고창군",
+    "region": "전북",
+    "deadline": "2027-01-27",
+    "posted": "2026-12-29"
+   },
+   {
+    "title": "2027년 후계농업경영인(일반형, 청년창업형) 신청 안내",
+    "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1425093",
+    "sigungu": "정읍시",
     "region": "전북",
     "deadline": "2027-01-27",
     "posted": "2026-12-29"
@@ -2948,5 +2956,65 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-29"
+ },
+ {
+  "id": "n_f37d570205",
+  "name": "2027년 농업용 드론 자격증 취득교육 지원 사업 신청 안내",
+  "agency": "익산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "익산시",
+  "type": "교육",
+  "fields": [
+   "edu"
+  ],
+  "stages": [
+   "settle"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "[공지] 2027년 농업용 드론 자격증 취득교육 지원 사업 신청 안내 담당부서 농촌지원과 작성일 2026-12-29 조회수 152 2027년 농업용 드론 자격증 취득교육 지원 사업 대상자를 모집하오니 관심있는 농업인의 많은 신청바랍니다. 가. 대 상 : 관내농업인(농업경영체등록증 , 운전면허증 2종 이상 또는 그에 갈음하는 신체검사 증명) 나. 인 원 : 30명 다. 신청기간 : 2027.1.4.(월) ~ 1.8.(금) - 5",
+  "limit": "",
+  "apply": "익산시 농업기술센터",
+  "period": "게시 2026-12-29",
+  "deadline": "2027-01-08",
+  "always": false,
+  "link": "https://www.iksan.go.kr/farm/board/post/view.do?boardUid=ff80808197387a4f01975cc17fc010e3&menuUid=ff80808197387a4f019753b876160bf6&postUid=4028a611a27f113f01a2c0e5413145ca",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-30"
+ },
+ {
+  "id": "n_e396d677e0",
+  "name": "2027년 지역 맞춤형 소득원 개발 시범사업 신청 안내",
+  "agency": "익산시 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "익산시",
+  "type": "보조",
+  "fields": [
+   "crop",
+   "income"
+  ],
+  "stages": [
+   "settle",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "[공지] 2027년 지역 맞춤형 소득원 개발 시범사업 신청 안내 담당부서 기술보급과 작성일 2026-12-29 조회수 138 1. 사업기간 : 2027. 1. ~ 12월 2. 사업규모 : 4개소 / 개소당 육묘시설 660㎡이상 3. 사 업 비 : 180,000천원(도비 50, 시비 50%) / 개소당 45,000천원 4. 사업내용 : 고구마 우량종서 증식포 운영(국내육성 품종을 관내농가에 공급) 5. 지원범위 : 신품종(호풍미",
+  "limit": "",
+  "apply": "익산시 농업기술센터",
+  "period": "게시 2026-12-29",
+  "deadline": "2027-01-28",
+  "always": false,
+  "link": "https://www.iksan.go.kr/farm/board/post/view.do?boardUid=ff80808197387a4f01975cc17fc010e3&menuUid=ff80808197387a4f019753b876160bf6&postUid=4028a611a27f113f01a2c08811ab32dd",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-30"
  }
 ];
