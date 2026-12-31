@@ -1,5 +1,5 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-30";
+window.PROGRAMS_UPDATED = "2026-12-31";
 window.PROGRAMS_STATS = {"sources": 20, "notices": 86, "failed": ["mafra_notice", "gunsan_atc_support", "gunsan_atc", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
@@ -135,6 +135,14 @@ window.PROGRAMS = [
     "region": "전북",
     "deadline": "2027-01-27",
     "posted": "2026-12-29"
+   },
+   {
+    "title": "2027년 후계농업경영인(일반형, 청년창업형) 신청 안내 공고",
+    "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=581008",
+    "sigungu": "장수군",
+    "region": "전북",
+    "deadline": "2027-01-27",
+    "posted": "2026-12-28"
    },
    {
     "title": "후계농업경영인 육상자금 대출 연장 신청(22년 청창농, 22년 후계농, 25년 우수후계농)",
@@ -586,22 +594,6 @@ window.PROGRAMS = [
    "영농 경력 증빙"
   ],
   "notices": [
-   {
-    "title": "제 10기(`27~`28) 전북농업마이스터대학(청년농과정 포함) 신입생 모집 홍보",
-    "url": "https://www.jeongeup.go.kr/agri/board/view.jeongeup?boardId=BBS_0000073&menuCd=DOM_000000804001000000&paging=ok&startPage=1&dataSid=1422911",
-    "sigungu": "정읍시",
-    "region": "전북",
-    "deadline": "2026-11-30",
-    "posted": "2026-11-20"
-   },
-   {
-    "title": "제10기 전북농업마이스터대학(청년농과정 포함) 신입생 모집 신입생",
-    "url": "https://www.gimje.go.kr/board/view.gimje?boardId=BBS_0000027&menuCd=DOM_000000903001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=376277",
-    "sigungu": "김제시",
-    "region": "전북",
-    "deadline": "2026-11-30",
-    "posted": "2026-11-24"
-   },
    {
     "title": "2027년 임실군농업인대학 교육과정 수요조사 계획",
     "url": "https://www.imsil.go.kr/agri/board/view.imsil?boardId=BBS_0000002&menuCd=DOM_000000606001000000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=154333",
@@ -3016,5 +3008,37 @@ window.PROGRAMS = [
   "docs": [],
   "review": true,
   "first_seen": "2026-12-30"
+ },
+ {
+  "id": "n_25e62ed479",
+  "name": "27농산물 가공창업 아카데미(기본반) 교육생 모집",
+  "agency": "고창군 농업기술센터",
+  "agencyType": "local",
+  "region": "전북",
+  "sigungu": "고창군",
+  "type": "교육",
+  "fields": [
+   "settle",
+   "market",
+   "edu"
+  ],
+  "stages": [
+   "start",
+   "grow"
+  ],
+  "age": null,
+  "facility": false,
+  "target": "",
+  "content": "27농산물 가공창업 아카데미(기본반) 교육생 모집 작성자 : 농업기술센터 작성일 : 2026.12.30 조회수 : 269 신청기간 2027-01-04 ~ 2027-01-29 담당자번호 063-560-8814 - 교육기간 : 2027. 2. 17(수) ~ 4.14(수) 기간중 9회/ 14:00~18:00 - 접수기간 : 2027. 1.4(월) ~ 1. 29(금) - 대상: 농산물 가공을 희망하는 농업인 및 군민 - 모집인원: 3",
+  "limit": "",
+  "apply": "고창군 농업기술센터",
+  "period": "게시 2026-12-30",
+  "deadline": "2027-01-02",
+  "always": false,
+  "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=841512",
+  "basis": "게시판 자동 수집(검수 전) · 원문 확인 필요",
+  "docs": [],
+  "review": true,
+  "first_seen": "2026-12-31"
  }
 ];
