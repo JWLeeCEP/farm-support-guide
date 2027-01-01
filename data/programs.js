@@ -1,6 +1,6 @@
 /* 자동 생성 파일 — collector/collect.py 가 매일 다시 씁니다. 사업 카드 원본은 data/programs.curated.json */
-window.PROGRAMS_UPDATED = "2026-12-31";
-window.PROGRAMS_STATS = {"sources": 20, "notices": 86, "failed": ["mafra_notice", "gunsan_atc_support", "gunsan_atc", "namwon_atc", "wanju_atc"]};
+window.PROGRAMS_UPDATED = "2027-01-01";
+window.PROGRAMS_STATS = {"sources": 20, "notices": 87, "failed": ["mafra_notice", "namwon_atc", "wanju_atc"]};
 window.PROGRAMS = [
  {
   "id": "p01",
@@ -156,6 +156,14 @@ window.PROGRAMS = [
     "title": "2027년 상반기 후계농업경영인 육성자금 연장 신청 알림",
     "url": "https://www.jangsu.go.kr/farming/board/view.jangsu?boardId=BBS_0000028&menuCd=DOM_000000706001000000&paging=ok&startPage=1&dataSid=580319",
     "sigungu": "장수군",
+    "region": "전북",
+    "deadline": null,
+    "posted": "2026-12-31"
+   },
+   {
+    "title": "후계농업경영인 육성자금 상환유예 특별조치 알림",
+    "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000001603001000000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=841592",
+    "sigungu": "고창군",
     "region": "전북",
     "deadline": null,
     "posted": "2026-12-31"
